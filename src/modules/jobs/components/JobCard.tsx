@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { ThumbsUp, X } from 'lucide-react';
 import type { Reaction, Vacancy, VacancyState } from '../types';
@@ -43,10 +44,17 @@ const JobCard = ({
     source,
   } = vacancy;
 
+  const cardRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (selected) cardRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [selected]);
+
   return (
     <article
+      ref={cardRef}
       className={cn(
-        'relative rounded-xl border p-4 transition-colors border-light-200 dark:border-dark-200',
+        'relative scroll-mt-6 scroll-mb-24 lg:scroll-mb-6 rounded-xl border p-4 transition-colors border-light-200 dark:border-dark-200',
         selected
           ? 'bg-light-200 dark:bg-dark-200'
           : 'bg-light-secondary dark:bg-dark-secondary hover:bg-light-200 dark:hover:bg-dark-200',

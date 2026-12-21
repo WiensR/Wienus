@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useHotkeys } from '@/modules/core/hooks/useHotkeys';
 import JobCard from './JobCard';
 import JobFilters from './JobFilters';
 import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
@@ -51,6 +52,25 @@ const JobsView = ({ vacancies }: JobsViewProps) => {
     (v) => v.id === selectedId || matchesFilter(getState(v.id), filter),
   );
 
+  const moveSelection = (step: 1 | -1) => {
+    if (visible.length === 0) return;
+
+    const index = visible.findIndex((v) => v.id === selectedId);
+    const nextIndex =
+      index === -1
+        ? 0
+        : Math.min(Math.max(index + step, 0), visible.length - 1);
+
+    handleSelect(visible[nextIndex].id);
+  };
+
+  useHotkeys({
+    KeyJ: () => moveSelection(1),
+    KeyK: () => moveSelection(-1),
+    KeyL: () => selectedId && handleReact(selectedId, 'like'),
+    KeyX: () => selectedId && handleReact(selectedId, 'not_fit'),
+  });
+
   return (
     <div className="flex flex-col gap-4 pt-6 pb-24 lg:flex-row lg:pb-6">
       <aside className="shrink-0 lg:w-52">
@@ -58,6 +78,14 @@ const JobsView = ({ vacancies }: JobsViewProps) => {
           Фильтры
         </h2>
         <JobFilters value={filter} onChange={handleFilterChange} />
+
+        <p className="mt-6 hidden text-xs leading-6 text-black/50 dark:text-white/50 lg:block">
+          <kbd>J</kbd> / <kbd>K</kbd> вниз и вверх
+          <br />
+          <kbd>L</kbd> нравится
+          <br />
+          <kbd>X</kbd> не подходит
+        </p>
       </aside>
 
       <section className="flex min-w-0 flex-1 flex-col gap-3">
