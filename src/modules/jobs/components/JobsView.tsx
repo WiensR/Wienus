@@ -1,0 +1,104 @@
+'use client';
+
+import { useState } from 'react';
+import JobCard from './JobCard';
+import JobFilters from './JobFilters';
+import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
+
+const DEFAULT_STATE: VacancyState = { isRead: false, reaction: 'none' };
+
+const matchesFilter = (state: VacancyState, filter: JobFilter) => {
+  if (filter === 'all') return true;
+  if (filter === 'unread') return !state.isRead;
+  return state.reaction === filter;
+};
+
+type JobsViewProps = {
+  vacancies: Vacancy[];
+};
+
+const JobsView = ({ vacancies }: JobsViewProps) => {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [filter, setFilter] = useState<JobFilter>('all');
+  const [states, setStates] = useState<Record<string, VacancyState>>({});
+
+  const getState = (id: string) => states[id] ?? DEFAULT_STATE;
+
+  const updateState = (id: string, patch: Partial<VacancyState>) => {
+    setStates((prev) => ({
+      ...prev,
+      [id]: { ...(prev[id] ?? DEFAULT_STATE), ...patch },
+    }));
+  };
+
+  const handleSelect = (id: string) => {
+    setSelectedId(id);
+    updateState(id, { isRead: true });
+  };
+
+  const handleReact = (id: string, reaction: Reaction) => {
+    const isSame = getState(id).reaction === reaction;
+    updateState(id, { reaction: isSame ? 'none' : reaction });
+  };
+
+  const handleFilterChange = (next: JobFilter) => {
+    setFilter(next);
+    setSelectedId(null);
+  };
+
+  const selected = vacancies.find((v) => v.id === selectedId);
+  const visible = vacancies.filter(
+    (v) => v.id === selectedId || matchesFilter(getState(v.id), filter),
+  );
+
+  return (
+    <div className="flex flex-col gap-4 pt-6 pb-24 lg:flex-row lg:pb-6">
+      <aside className="shrink-0 lg:w-52">
+        <h2 className="mb-3 text-sm font-medium text-black/70 dark:text-white/70">
+          Фильтры
+        </h2>
+        <JobFilters value={filter} onChange={handleFilterChange} />
+      </aside>
+
+      <section className="flex min-w-0 flex-1 flex-col gap-3">
+        <h1 className="text-2xl font-medium text-black dark:text-white">
+          Вакансии ({visible.length})
+        </h1>
+        {visible.map((v) => (
+          <JobCard
+            key={v.id}
+            vacancy={v}
+            state={getState(v.id)}
+            selected={v.id === selectedId}
+            onSelect={() => handleSelect(v.id)}
+            onReact={(reaction) => handleReact(v.id, reaction)}
+          />
+        ))}
+        {visible.length === 0 && (
+          <p className="text-sm text-black/50 dark:text-white/50">
+            Здесь пока пусто
+          </p>
+        )}
+      </section>
+
+      <aside className="hidden w-80 shrink-0 self-start rounded-xl border border-light-200 p-4 dark:border-dark-200 xl:block">
+        {selected ? (
+          <>
+            <h2 className="font-medium text-black dark:text-white">
+              {selected.title}
+            </h2>
+            <p className="text-sm text-black/60 dark:text-white/60">
+              {selected.company}
+            </p>
+          </>
+        ) : (
+          <p className="text-sm text-black/50 dark:text-white/50">
+            Выбери вакансию из списка
+          </p>
+        )}
+      </aside>
+    </div>
+  );
+};
+
+export default JobsView;

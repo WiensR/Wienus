@@ -9,3 +9,12 @@ export type Vacancy = {
   publishedAt: string; // ISO-дата
   source: string;
 };
+
+export type Reaction = 'none' | 'like' | 'not_fit';
+
+export type VacancyState = {
+  isRead: boolean;
+  reaction: Reaction;
+};
+
+export type JobFilter = 'all' | 'unread' | 'like' | 'not_fit';

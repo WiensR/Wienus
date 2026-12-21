@@ -1,9 +1,13 @@
 import { cn } from '@/lib/utils';
-import type { Vacancy } from '../types';
+import { ThumbsUp, X } from 'lucide-react';
+import type { Reaction, Vacancy, VacancyState } from '../types';
 
 type JobCardProps = {
   vacancy: Vacancy;
+  state: VacancyState;
   selected?: boolean;
+  onSelect: () => void;
+  onReact: (reaction: Reaction) => void;
 };
 
 const formatSalary = (from?: number, to?: number) => {
@@ -21,7 +25,13 @@ const matchColor = (match: number) => {
   return 'bg-light-200 text-black/60 dark:bg-dark-200 dark:text-white/60';
 };
 
-const JobCard = ({ vacancy, selected = false }: JobCardProps) => {
+const JobCard = ({
+  vacancy,
+  state,
+  selected = false,
+  onSelect,
+  onReact,
+}: JobCardProps) => {
   const {
     title,
     company,
@@ -36,16 +46,28 @@ const JobCard = ({ vacancy, selected = false }: JobCardProps) => {
   return (
     <article
       className={cn(
-        'rounded-xl border p-4 transition-colors border-light-200 dark:border-dark-200',
+        'relative rounded-xl border p-4 transition-colors border-light-200 dark:border-dark-200',
         selected
           ? 'bg-light-200 dark:bg-dark-200'
           : 'bg-light-secondary dark:bg-dark-secondary hover:bg-light-200 dark:hover:bg-dark-200',
+        state.reaction === 'not_fit' && 'opacity-50',
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate font-medium text-black dark:text-white">
-            {title}
+          <h3
+            className={cn(
+              'text-black dark:text-white',
+              state.isRead ? 'font-normal' : 'font-bold',
+            )}
+          >
+            <button
+              type="button"
+              onClick={onSelect}
+              className="block w-full truncate text-left after:absolute after:inset-0 after:rounded-xl"
+            >
+              {title}
+            </button>
           </h3>
           <p className="text-sm text-black/60 dark:text-white/60">{company}</p>
         </div>
@@ -69,6 +91,33 @@ const JobCard = ({ vacancy, selected = false }: JobCardProps) => {
         <time dateTime={publishedAt}>
           {new Date(publishedAt).toLocaleDateString('ru-RU')}
         </time>
+
+        <div className="relative z-10 ml-auto flex gap-1">
+          <button
+            type="button"
+            aria-label="Нравится"
+            aria-pressed={state.reaction === 'like'}
+            onClick={() => onReact('like')}
+            className={cn(
+              'rounded-lg p-1.5 hover:text-green-600',
+              state.reaction === 'like' && 'text-green-600 dark:text-green-400',
+            )}
+          >
+            <ThumbsUp size={16} />
+          </button>
+          <button
+            type="button"
+            aria-label="Не подходит"
+            aria-pressed={state.reaction === 'not_fit'}
+            onClick={() => onReact('not_fit')}
+            className={cn(
+              'rounded-lg p-1.5 hover:text-red-600',
+              state.reaction === 'not_fit' && 'text-red-600 dark:text-red-400',
+            )}
+          >
+            <X size={16} />
+          </button>
+        </div>
       </div>
     </article>
   );
