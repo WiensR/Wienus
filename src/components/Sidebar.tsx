@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils';
 import {
   BookOpenText,
+  Briefcase,
   Home,
   Search,
   SquarePen,
@@ -48,6 +49,12 @@ const Sidebar = ({ children }: { children: React.ReactNode }) => {
       href: '/library',
       active: segments.includes('library'),
       label: 'Library',
+    },
+    {
+      icon: Briefcase,
+      href: '/jobs',
+      active: segments.includes('jobs'),
+      label: 'Jobs',
     },
   ];
 
