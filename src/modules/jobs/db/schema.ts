@@ -68,3 +68,8 @@ export const jobSettings = sqliteTable('job_settings', {
   lastRunAt: text('last_run_at'),
   lastRunInfo: text('last_run_info'),
 });
+
+export const jobSeen = sqliteTable('job_seen', {
+  url: text('url').primaryKey(),
+  seenAt: text('seen_at').notNull(),
+});

@@ -4,12 +4,15 @@ import { JSDOM } from 'jsdom';
 const NOISE = 'script, style, noscript, template, svg, nav, footer';
 const BLOCKS = 'p, div, li, br, h1, h2, h3, h4, section, tr';
 
-export const fetchHtml = async (url: string) => {
+export const fetchText = async (url: string) => {
   const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-  return JSDOM.fragment(await res.text());
+  return res.text();
 };
+
+export const fetchHtml = async (url: string) =>
+  JSDOM.fragment(await fetchText(url));
 
 export const fetchPageText = async (url: string) => {
   try {

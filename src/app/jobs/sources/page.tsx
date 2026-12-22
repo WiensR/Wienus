@@ -13,6 +13,11 @@ const GROUPS: { kind: SourceKind; title: string; hint: string }[] = [
     hint: 'Читаем последние посты и ищем вакансии',
   },
   {
+    kind: 'rss',
+    title: 'Сайты',
+    hint: 'RSS-ленты и поиск на Хабр Карьере',
+  },
+  {
     kind: 'manual',
     title: 'Проверять вручную',
     hint: 'Закрытые каналы и сайты. Раз в неделю напомним заглянуть',
@@ -38,7 +43,7 @@ const Page = () => {
 
       <SourceForm />
 
-      <CollectButton sources={sources.filter((s) => s.kind === 'telegram')} />
+      <CollectButton sources={sources.filter((s) => s.kind !== 'manual')} />
 
       <AutoCollect initialEnabled={autoCollect} />
       {lastRunAt && (

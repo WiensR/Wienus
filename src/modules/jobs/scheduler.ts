@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq, isNotNull, isNull } from 'drizzle-orm';
+import { and, isNotNull, isNull, ne } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type { ModelRef } from '@/modules/core/llm';
 import { getJobSettings, saveJobSettings } from './db/queries';
@@ -14,7 +14,7 @@ const collectAll = async (model: ModelRef) => {
   const sources = workspaceDb
     .select({ id: jobSources.id })
     .from(jobSources)
-    .where(eq(jobSources.kind, 'telegram'))
+    .where(ne(jobSources.kind, 'manual'))
     .all();
   const errors: string[] = [];
   let added = 0;

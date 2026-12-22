@@ -42,7 +42,7 @@ const CollectButton = ({ sources }: CollectButtonProps) => {
       className="mt-4 rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
     >
       {progress
-        ? `Читаю канал ${progress.current} из ${progress.total}. Остановить`
+        ? `Читаю источник ${progress.current} из ${progress.total}. Остановить`
         : 'Собрать вакансии'}
     </button>
   );

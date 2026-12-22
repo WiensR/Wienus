@@ -2,14 +2,22 @@ import 'server-only';
 import { desc, eq } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type { ModelRef } from '@/modules/core/llm';
-import { fetchChannelPosts, type ChannelPost } from '@/modules/core/telegram';
 import { jobSources, vacancies } from '../db/schema';
-import type { CollectResult } from '../types';
+import type { CollectResult, SourceKind } from '../types';
+import { rssAdapter } from './adapters/rss';
+import { telegramAdapter } from './adapters/telegram';
+import type { Adapter, NewPost } from './adapters/types';
 import { createVacancy } from './createVacancy';
 import { isSameText } from './isSameText';
 
 const KEYWORDS = /front-?\s?end|фронт|vue|nuxt/i;
-const isRelevant = (text: string) => text.length >= 100 && KEYWORDS.test(text);
+const MIN_LENGTH = 100;
+
+const ADAPTERS: Record<SourceKind, Adapter | null> = {
+  telegram: telegramAdapter,
+  rss: rssAdapter,
+  manual: null,
+};
 
 const getRecentTexts = () =>
   workspaceDb
@@ -37,53 +45,48 @@ export const collectChannel = async (
     .where(eq(jobSources.id, id))
     .get();
 
-  if (source?.kind !== 'telegram') {
-    return { ok: false, error: 'Это не публичный канал' };
+  const adapter = source && ADAPTERS[source.kind];
+  if (!adapter) {
+    return { ok: false, error: 'Этот источник проверяется вручную' };
   }
 
-  const update = (values: Partial<typeof jobSources.$inferInsert>) =>
-    workspaceDb
-      .update(jobSources)
-      .set(values)
-      .where(eq(jobSources.id, id))
-      .run();
-
-  let posts: ChannelPost[];
+  let posts: NewPost[] | null;
 
   try {
-    posts = await fetchChannelPosts(source.url);
+    posts = await adapter(source);
   } catch (err) {
     console.error(`Failed to read ${source.url}:`, err);
-    return { ok: false, error: `${source.title}: канал не открылся` };
+    return { ok: false, error: `${source.title}: источник не открылся` };
   }
 
-  if (posts.length === 0) {
-    return { ok: false, error: `${source.title}: постов не видно` };
-  }
+  if (!posts) return { ok: false, error: `${source.title}: постов не видно` };
 
-  const fresh = posts
-    .filter((post) => post.id > source.lastPostId)
-    .sort((a, b) => a.id - b.id);
   const knownTexts = getRecentTexts();
   let added = 0;
 
   try {
-    for (const post of fresh) {
-      const isKnown = knownTexts.some((text) => isSameText(text, post.text));
+    for (const post of posts) {
+      if (KEYWORDS.test(post.preview)) {
+        const text = await post.loadText();
+        if (text === null) continue;
 
-      if (isRelevant(post.text) && !isKnown) {
-        const vacancyId = await createVacancy(
-          { ...post, source: source.title },
-          model,
-        ).catch(skipBadAnswer);
+        const isKnown = knownTexts.some((known) => isSameText(known, text));
 
-        if (vacancyId) {
-          added += 1;
-          knownTexts.push(post.text);
+        if (text.length >= MIN_LENGTH && !isKnown) {
+          const { url, source: name, publishedAt } = post;
+          const vacancyId = await createVacancy(
+            { text, url, source: name, publishedAt },
+            model,
+          ).catch(skipBadAnswer);
+
+          if (vacancyId) {
+            added += 1;
+            knownTexts.push(text);
+          }
         }
       }
 
-      update({ lastPostId: post.id });
+      post.markDone();
     }
   } catch (err) {
     console.error(`Failed to parse posts of ${source.url}:`, err);
@@ -93,6 +96,11 @@ export const collectChannel = async (
     };
   }
 
-  update({ checkedAt: new Date().toISOString() });
+  workspaceDb
+    .update(jobSources)
+    .set({ checkedAt: new Date().toISOString() })
+    .where(eq(jobSources.id, id))
+    .run();
+
   return { ok: true, added };
 };

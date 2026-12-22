@@ -36,5 +36,13 @@ export const parseSource = (raw: string): ParsedSource | null => {
     return { kind: 'manual', url: url.href, title: 'Закрытый канал' };
   }
 
+  if (url.hostname === 'career.habr.com' && url.pathname === '/vacancies') {
+    url.pathname = '/vacancies/rss';
+  }
+
+  if (/(rss|feed|\.xml)\/?$/i.test(url.pathname)) {
+    return { kind: 'rss', url: url.href, title: url.hostname };
+  }
+
   return { kind: 'manual', url: url.href, title: url.hostname };
 };

@@ -65,7 +65,7 @@ export type SkillsResult =
 
 export type SaveResult = { ok: true } | { ok: false; error: string };
 
-export const sourceKinds = ['telegram', 'manual'] as const;
+export const sourceKinds = ['telegram', 'rss', 'manual'] as const;
 export type SourceKind = (typeof sourceKinds)[number];
 
 export type CollectResult =
