@@ -2,6 +2,12 @@ import { getFreshness } from '@/modules/core/freshness';
 import type { NewsItem } from '../types';
 import NewsLink from './NewsLink';
 import ReactionBar from './ReactionBar';
+import Link from 'next/link';
+
+const researchHref = (item: NewsItem) => {
+  const prompt = `Разбери подробнее эту статью и расскажи главное: ${item.url}`;
+  return `/?q=${encodeURIComponent(prompt)}`;
+};
 
 type NewsCardProps = {
   item: NewsItem;
@@ -18,8 +24,16 @@ const NewsCard = ({ item }: NewsCardProps) => (
         {item.text}
       </p>
     )}
-    <div className="mt-2">
+    <div className="mt-2 flex items-center justify-between gap-2">
       <ReactionBar item={item} />
+      <Link
+        href={researchHref(item)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-xs text-sky-600 hover:underline dark:text-sky-400"
+      >
+        Исследовать
+      </Link>
     </div>
   </li>
 );
