@@ -10,6 +10,7 @@ import ThemeProvider from '@/components/theme/Provider';
 import configManager from '@/lib/config';
 import SetupWizard from '@/components/Setup/SetupWizard';
 import { ChatProvider } from '@/lib/hooks/useChat';
+import { getNavCounts } from '@/modules/core/navCounts';
 
 const montserrat = Montserrat({
   weight: ['300', '400', '500', '700'],
@@ -30,6 +31,7 @@ export default function RootLayout({
 }>) {
   const setupComplete = configManager.isSetupComplete();
   const configSections = configManager.getUIConfigSections();
+  const navCounts = setupComplete ? getNavCounts() : undefined;
 
   return (
     <html className="h-full" lang="en" suppressHydrationWarning>
@@ -37,7 +39,7 @@ export default function RootLayout({
         <ThemeProvider>
           {setupComplete ? (
             <ChatProvider>
-              <Sidebar>{children}</Sidebar>
+              <Sidebar counts={navCounts}>{children}</Sidebar>
               <Toaster
                 toastOptions={{
                   unstyled: true,

@@ -28,11 +28,32 @@ const VerticalIconContainer = ({ children }: { children: ReactNode }) => {
   return <div className="flex flex-col items-center w-full">{children}</div>;
 };
 
-const Sidebar = ({ children }: { children: React.ReactNode }) => {
+type NavLink = {
+  icon: typeof Home;
+  href: string;
+  active: boolean;
+  label: string;
+  badge?: number;
+  badgeTone?: 'normal' | 'due';
+};
+
+type NavCounts = {
+  newsUnread: number;
+  jobsActive: number;
+  jobsDue: number;
+};
+
+const Sidebar = ({
+  children,
+  counts,
+}: {
+  children: React.ReactNode;
+  counts?: NavCounts;
+}) => {
   const segments = useSelectedLayoutSegments();
   const [isOpen, setIsOpen] = useState<boolean>(true);
 
-  const navLinks = [
+  const navLinks: NavLink[] = [
     {
       icon: Home,
       href: '/',
@@ -56,12 +77,16 @@ const Sidebar = ({ children }: { children: React.ReactNode }) => {
       href: '/jobs',
       active: segments.includes('jobs'),
       label: 'Jobs',
+      badge: counts?.jobsDue ? counts.jobsDue : (counts?.jobsActive ?? 0),
+      badgeTone: counts?.jobsDue ? 'due' : 'normal',
     },
     {
       icon: Newspaper,
       href: '/news',
       active: segments.includes('news'),
       label: 'News',
+      badge: counts?.newsUnread ?? 0,
+      badgeTone: 'normal',
     },
   ];
 
@@ -90,7 +115,7 @@ const Sidebar = ({ children }: { children: React.ReactNode }) => {
                 <div
                   className={cn(
                     link.active && 'bg-light-200 dark:bg-dark-200',
-                    'group rounded-lg hover:bg-light-200 hover:dark:bg-dark-200 transition duration-200',
+                    'group relative rounded-lg hover:bg-light-200 hover:dark:bg-dark-200 transition duration-200',
                   )}
                 >
                   <link.icon
@@ -100,6 +125,18 @@ const Sidebar = ({ children }: { children: React.ReactNode }) => {
                       'transition duration:200 m-1.5',
                     )}
                   />
+                  {!!link.badge && (
+                    <span
+                      className={cn(
+                        'absolute -right-1 -top-1 min-w-4 rounded-full px-1 text-center text-[10px] leading-4 text-white',
+                        link.badgeTone === 'due'
+                          ? 'bg-yellow-600 dark:bg-yellow-500'
+                          : 'bg-sky-600 dark:bg-sky-500',
+                      )}
+                    >
+                      {link.badge > 99 ? '99+' : link.badge}
+                    </span>
+                  )}
                 </div>
                 <p
                   className={cn(
@@ -122,20 +159,51 @@ const Sidebar = ({ children }: { children: React.ReactNode }) => {
       <div className="fixed bottom-0 w-full z-50 flex flex-row items-center gap-x-6 bg-light-secondary dark:bg-dark-secondary px-4 py-4 shadow-sm lg:hidden">
         {navLinks.map((link, i) => (
           <Link
-            href={link.href}
             key={i}
+            href={link.href}
             className={cn(
-              'relative flex flex-col items-center space-y-1 text-center w-full',
+              'relative flex flex-col items-center justify-center space-y-0.5 cursor-pointer w-full py-2 rounded-lg',
               link.active
-                ? 'text-black dark:text-white'
-                : 'text-black dark:text-white/70',
+                ? 'text-black/70 dark:text-white/70 '
+                : 'text-black/60 dark:text-white/60',
             )}
           >
-            {link.active && (
-              <div className="absolute top-0 -mt-4 h-1 w-full rounded-b-lg bg-black dark:bg-white" />
-            )}
-            <link.icon />
-            <p className="text-xs">{link.label}</p>
+            <div
+              className={cn(
+                link.active && 'bg-light-200 dark:bg-dark-200',
+                'group relative rounded-lg hover:bg-light-200 hover:dark:bg-dark-200 transition duration-200',
+              )}
+            >
+              <link.icon
+                size={25}
+                className={cn(
+                  !link.active && 'group-hover:scale-105',
+                  'transition duration:200 m-1.5',
+                )}
+              />
+              {!!link.badge && (
+                <span
+                  className={cn(
+                    'absolute -right-1 -top-1 min-w-4 rounded-full px-1 text-center text-[10px] leading-4 text-white',
+                    link.badgeTone === 'due'
+                      ? 'bg-yellow-600 dark:bg-yellow-500'
+                      : 'bg-sky-600 dark:bg-sky-500',
+                  )}
+                >
+                  {link.badge > 99 ? '99+' : link.badge}
+                </span>
+              )}
+            </div>
+            <p
+              className={cn(
+                link.active
+                  ? 'text-black/80 dark:text-white/80'
+                  : 'text-black/60 dark:text-white/60',
+                'text-[10px]',
+              )}
+            >
+              {link.label}
+            </p>
           </Link>
         ))}
       </div>
