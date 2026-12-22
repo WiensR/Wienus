@@ -2,7 +2,13 @@ import 'server-only';
 import { desc, eq } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type { JobSource, Profile, Vacancy, VacancyState } from '../types';
-import { jobProfile, jobSources, vacancies, vacancyState } from './schema';
+import {
+  jobProfile,
+  jobSettings,
+  jobSources,
+  vacancies,
+  vacancyState,
+} from './schema';
 import { calcTrust } from '../pipeline/calcTrust';
 
 export const getJobs = () => {
@@ -57,3 +63,20 @@ export const getSources = (): JobSource[] =>
         (source.checkedAt === null ||
           Date.now() - Date.parse(source.checkedAt) >= CHECK_EVERY),
     }));
+
+export const getJobSettings = () =>
+  workspaceDb.select().from(jobSettings).get() ?? {
+    autoCollect: false,
+    model: null,
+    lastRunAt: null,
+    lastRunInfo: null,
+  };
+
+export const saveJobSettings = (
+  values: Partial<Omit<typeof jobSettings.$inferInsert, 'id'>>,
+) =>
+  workspaceDb
+    .insert(jobSettings)
+    .values({ id: 1, ...values })
+    .onConflictDoUpdate({ target: jobSettings.id, set: values })
+    .run();

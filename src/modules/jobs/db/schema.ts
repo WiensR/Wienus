@@ -5,6 +5,7 @@ import {
   type WorkFormat,
 } from '../types';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import type { ModelRef } from '@/modules/core/llm';
 
 export const vacancies = sqliteTable(
   'vacancies',
@@ -56,4 +57,14 @@ export const jobSources = sqliteTable('job_sources', {
   checkedAt: text('checked_at'),
   createdAt: text('created_at').notNull(),
   lastPostId: integer('last_post_id').notNull().default(0),
+});
+
+export const jobSettings = sqliteTable('job_settings', {
+  id: integer('id').primaryKey(),
+  autoCollect: integer('auto_collect', { mode: 'boolean' })
+    .notNull()
+    .default(false),
+  model: text('model', { mode: 'json' }).$type<ModelRef>(),
+  lastRunAt: text('last_run_at'),
+  lastRunInfo: text('last_run_info'),
 });

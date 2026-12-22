@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import SourceForm from '@/modules/jobs/components/SourceForm';
 import SourceItem from '@/modules/jobs/components/SourceItem';
-import { getSources } from '@/modules/jobs/db/queries';
 import type { SourceKind } from '@/modules/jobs/types';
 import CollectButton from '@/modules/jobs/components/CollectButton';
+import AutoCollect from '@/modules/jobs/components/AutoCollect';
+import { getJobSettings, getSources } from '@/modules/jobs/db/queries';
 
 const GROUPS: { kind: SourceKind; title: string; hint: string }[] = [
   {
@@ -21,6 +22,8 @@ const GROUPS: { kind: SourceKind; title: string; hint: string }[] = [
 const Page = () => {
   const sources = getSources();
 
+  const { autoCollect, lastRunAt, lastRunInfo } = getJobSettings();
+
   return (
     <div className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
@@ -36,6 +39,14 @@ const Page = () => {
       <SourceForm />
 
       <CollectButton sources={sources.filter((s) => s.kind === 'telegram')} />
+
+      <AutoCollect initialEnabled={autoCollect} />
+      {lastRunAt && (
+        <p className="mt-1 text-xs text-black/50 dark:text-white/50">
+          Последний сбор по расписанию{' '}
+          {new Date(lastRunAt).toLocaleString('ru-RU')}, {lastRunInfo}
+        </p>
+      )}
 
       {GROUPS.map((group) => {
         const items = sources.filter((s) => s.kind === group.kind);

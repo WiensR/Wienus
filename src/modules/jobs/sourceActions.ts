@@ -5,9 +5,9 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { workspaceDb } from '@/modules/core/db';
 import { modelRefSchema } from '@/modules/core/llm';
-import { fetchChannelPosts, type ChannelPost } from '@/modules/core/telegram';
+import { saveJobSettings } from './db/queries';
 import { jobSources } from './db/schema';
-import { createVacancy } from './pipeline/createVacancy';
+import { collectChannel } from './pipeline/collectChannel';
 import { parseSource } from './pipeline/parseSource';
 import type { CollectResult, SaveResult } from './types';
 
@@ -74,16 +74,6 @@ const collectSchema = z.object({
   model: modelRefSchema,
 });
 
-const KEYWORDS = /front-?\s?end|фронт|vue|nuxt/i;
-const isRelevant = (text: string) => text.length >= 100 && KEYWORDS.test(text);
-
-const skipBadAnswer = (err: unknown) => {
-  if (!String(err).includes('Error parsing response')) throw err;
-
-  console.error('Skipped a post, bad model answer:', err);
-  return null;
-};
-
 export const collectSource = async (
   input: z.infer<typeof collectSchema>,
 ): Promise<CollectResult> => {
@@ -92,64 +82,28 @@ export const collectSource = async (
     return { ok: false, error: parsed.error.issues[0].message };
   }
 
-  const { id, model } = parsed.data;
-  const source = workspaceDb
-    .select()
-    .from(jobSources)
-    .where(eq(jobSources.id, id))
-    .get();
-
-  if (source?.kind !== 'telegram') {
-    return { ok: false, error: 'Это не публичный канал' };
-  }
-
-  const update = (values: Partial<typeof jobSources.$inferInsert>) =>
-    workspaceDb
-      .update(jobSources)
-      .set(values)
-      .where(eq(jobSources.id, id))
-      .run();
-
-  let posts: ChannelPost[];
-
-  try {
-    posts = await fetchChannelPosts(source.url);
-  } catch (err) {
-    console.error(`Failed to read ${source.url}:`, err);
-    return { ok: false, error: `${source.title}: канал не открылся` };
-  }
-
-  if (posts.length === 0) {
-    return { ok: false, error: `${source.title}: постов не видно` };
-  }
-
-  const fresh = posts
-    .filter((post) => post.id > source.lastPostId)
-    .sort((a, b) => a.id - b.id);
-  let added = 0;
-
-  try {
-    for (const post of fresh) {
-      if (isRelevant(post.text)) {
-        const vacancyId = await createVacancy(
-          { ...post, source: source.title },
-          model,
-        ).catch(skipBadAnswer);
-        if (vacancyId) added += 1;
-      }
-
-      update({ lastPostId: post.id });
-    }
-  } catch (err) {
-    console.error(`Failed to parse posts of ${source.url}:`, err);
-    refresh();
-    return {
-      ok: false,
-      error: `${source.title}: модель не отвечает, добавлено ${added}`,
-    };
-  }
-
-  update({ checkedAt: new Date().toISOString() });
+  const result = await collectChannel(parsed.data.id, parsed.data.model);
   refresh();
-  return { ok: true, added };
+  return result;
+};
+
+const autoCollectSchema = z.object({
+  enabled: z.boolean(),
+  model: modelRefSchema,
+});
+
+export const setAutoCollect = async (
+  input: z.infer<typeof autoCollectSchema>,
+): Promise<SaveResult> => {
+  const parsed = autoCollectSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0].message };
+  }
+
+  saveJobSettings({
+    autoCollect: parsed.data.enabled,
+    model: parsed.data.model,
+  });
+  refresh();
+  return { ok: true };
 };
