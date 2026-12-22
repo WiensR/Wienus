@@ -34,6 +34,22 @@ const matchesFilter = (state: VacancyState, filter: JobFilter) => {
   return state.reaction === filter;
 };
 
+const askHref = (vacancy: Vacancy) => {
+  const salary =
+    vacancy.salaryFrom || vacancy.salaryTo
+      ? ` Вилка: ${vacancy.salaryFrom ?? '?'} – ${vacancy.salaryTo ?? '?'} ${vacancy.currency}.`
+      : '';
+  const url = vacancy.url ? ` Ссылка: ${vacancy.url}.` : '';
+
+  const prompt =
+    `Разбери эту вакансию: ${vacancy.title} — ${vacancy.company}.` +
+    salary +
+    url +
+    ' Какие ключевые требования, чего мне не хватает по резюме, и какие 5 вопросов зададут на собеседовании?';
+
+  return `/?q=${encodeURIComponent(prompt)}`;
+};
+
 type JobsViewProps = {
   vacancies: Vacancy[];
   initialStates: Record<string, VacancyState>;
@@ -231,16 +247,26 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
               {selected.company}
             </p>
 
-            {selected.url && (
-              <a
-                href={selected.url}
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {selected.url && (
+                <a
+                  href={selected.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+                >
+                  Открыть оригинал
+                </a>
+              )}
+              <Link
+                href={askHref(selected)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-block text-sm text-sky-600 hover:underline dark:text-sky-400"
+                className="text-sm text-sky-600 hover:underline dark:text-sky-400"
               >
-                Открыть оригинал
-              </a>
-            )}
+                Спросить ИИ
+              </Link>
+            </div>
             <StageBlock
               key={selected.id}
               stage={getState(selected.id).stage}
