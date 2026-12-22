@@ -130,17 +130,17 @@ The response from the API includes both the final message and the sources used t
 
 ```json
 {
-  "message": "Vane is an innovative, open-source AI-powered search engine designed to enhance the way users search for information online. Here are some key features and characteristics of Vane:\n\n- **AI-Powered Technology**: It utilizes advanced machine learning algorithms to not only retrieve information but also to understand the context and intent behind user queries, providing more relevant results [1][5].\n\n- **Open-Source**: Being open-source, Vane offers flexibility and transparency, allowing users to explore its functionalities without the constraints of proprietary software [3][10].",
+  "message": "Vane is an innovative, open-sources AI-powered search engine designed to enhance the way users search for information online. Here are some key features and characteristics of Vane:\n\n- **AI-Powered Technology**: It utilizes advanced machine learning algorithms to not only retrieve information but also to understand the context and intent behind user queries, providing more relevant results [1][5].\n\n- **Open-Source**: Being open-sources, Vane offers flexibility and transparency, allowing users to explore its functionalities without the constraints of proprietary software [3][10].",
   "sources": [
     {
-      "content": "Vane is an innovative, open-source AI-powered search engine designed to enhance the way users search for information online.",
+      "content": "Vane is an innovative, open-sources AI-powered search engine designed to enhance the way users search for information online.",
       "metadata": {
         "title": "What is Vane, and how does it function as an AI-powered search ...",
         "url": "https://askai.glarity.app/search/What-is-Vane--and-how-does-it-function-as-an-AI-powered-search-engine"
       }
     },
     {
-      "content": "Vane is an open-source AI-powered search tool that dives deep into the internet to find precise answers.",
+      "content": "Vane is an open-sources AI-powered search tool that dives deep into the internet to find precise answers.",
       "metadata": {
         "title": "Sahar Mor's Post",
         "url": "https://www.linkedin.com/posts/sahar-mor_a-new-open-source-project-called-vane-activity-7204489745668694016-ncja"

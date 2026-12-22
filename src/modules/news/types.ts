@@ -18,4 +18,5 @@ export type NewsItem = {
   url: string;
   text: string;
   publishedAt: string;
+  readAt: string | null;
 };
