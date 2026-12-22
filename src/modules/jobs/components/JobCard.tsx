@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { ThumbsUp, X } from 'lucide-react';
 import type { Reaction, Vacancy, VacancyState, Currency } from '../types';
+import { getFreshness } from '../freshness';
 
 type JobCardProps = {
   vacancy: Vacancy;
@@ -58,6 +59,8 @@ const JobCard = ({
     source,
   } = vacancy;
 
+  const { label, isStale } = getFreshness(publishedAt);
+
   const cardRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -108,10 +111,14 @@ const JobCard = ({
       </p>
 
       <div className="mt-3 flex items-center gap-3 text-xs text-black/50 dark:text-white/50">
-        <span>Доверие: {trust ?? '—'}</span>
+        <span>Доверие: {trust}</span>
         <span>{source}</span>
-        <time dateTime={publishedAt}>
-          {new Date(publishedAt).toLocaleDateString('ru-RU')}
+        <time
+          dateTime={publishedAt}
+          title={new Date(publishedAt).toLocaleDateString('ru-RU')}
+          className={cn(isStale && 'text-yellow-700 dark:text-yellow-400')}
+        >
+          {label}
         </time>
 
         <div className="relative z-10 ml-auto flex gap-1">

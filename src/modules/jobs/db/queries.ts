@@ -3,6 +3,7 @@ import { desc, eq } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type { Profile, Vacancy, VacancyState } from '../types';
 import { jobProfile, vacancies, vacancyState } from './schema';
+import { calcTrust } from '../pipeline/calcTrust';
 
 export const getJobs = () => {
   const rows = workspaceDb
@@ -12,7 +13,10 @@ export const getJobs = () => {
     .orderBy(desc(vacancies.publishedAt), desc(vacancies.createdAt))
     .all();
 
-  const list: Vacancy[] = rows.map((row) => row.vacancies);
+  const list: Vacancy[] = rows.map((row) => ({
+    ...row.vacancies,
+    ...calcTrust(row.vacancies),
+  }));
   const states: Record<string, VacancyState> = {};
 
   rows.forEach((row) => {

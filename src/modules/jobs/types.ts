@@ -14,6 +14,10 @@ export type MatchDetails = {
   minuses: string[];
 };
 
+export const NO_COMPANY = 'Компания не указана';
+
+export type TrustReason = { ok: boolean; text: string };
+
 export type Vacancy = {
   id: string;
   title: string;
@@ -21,7 +25,8 @@ export type Vacancy = {
   salaryFrom?: number | null;
   salaryTo?: number | null;
   match: number | null; // 0–100, null: ещё не оценена
-  trust: number | null; // 0–100
+  trust: number; // 0–100, считается в calcTrust
+  trustReasons: TrustReason[];
   publishedAt: string; // ISO-дата
   source: string;
   url?: string | null;

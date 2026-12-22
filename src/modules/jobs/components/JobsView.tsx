@@ -7,6 +7,8 @@ import JobCard from './JobCard';
 import JobFilters from './JobFilters';
 import ImportForm from './ImportForm';
 import MatchBlock from './MatchBlock';
+import ScoreAllButton from './ScoreAllButton';
+import TrustBlock from './TrustBlock';
 import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
 import { toast } from 'sonner';
 import { deleteVacancy, saveVacancyState } from '../actions';
@@ -27,6 +29,7 @@ type JobsViewProps = {
 const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<JobFilter>('all');
+  const [sort, setSort] = useState<'date' | 'match'>('date');
   const [states, setStates] = useState(initialStates);
 
   const getState = (id: string) => states[id] ?? DEFAULT_STATE;
@@ -77,9 +80,13 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
   };
 
   const selected = vacancies.find((v) => v.id === selectedId);
-  const visible = vacancies.filter(
+  const filtered = vacancies.filter(
     (v) => v.id === selectedId || matchesFilter(getState(v.id), filter),
   );
+  const visible =
+    sort === 'match'
+      ? [...filtered].sort((a, b) => (b.match ?? -1) - (a.match ?? -1))
+      : filtered;
 
   const moveSelection = (step: 1 | -1) => {
     if (visible.length === 0) return;
@@ -129,6 +136,16 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
           Вакансии ({visible.length})
         </h1>
         <ImportForm onImported={handleImported} />
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSort(sort === 'date' ? 'match' : 'date')}
+            className="rounded-lg px-3 py-2 text-sm text-black/70 hover:bg-light-200 dark:text-white/70 dark:hover:bg-dark-200"
+          >
+            {sort === 'date' ? 'Сначала новые' : 'Сначала подходящие'}
+          </button>
+          <ScoreAllButton vacancies={vacancies} />
+        </div>
         {visible.map((v) => (
           <JobCard
             key={v.id}
@@ -167,6 +184,7 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
               </a>
             )}
             <MatchBlock key={selected.id} vacancy={selected} />
+            <TrustBlock vacancy={selected} />
             {selected.description && (
               <p className="mt-4 max-h-[70vh] overflow-y-auto whitespace-pre-line text-sm text-black/80 dark:text-white/80">
                 {selected.description}

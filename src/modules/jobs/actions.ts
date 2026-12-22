@@ -6,7 +6,8 @@ import { z } from 'zod';
 import { workspaceDb } from '@/modules/core/db';
 import { vacancies, vacancyState } from './db/schema';
 import { parseVacancy } from './pipeline/parseVacancy';
-import type { ImportResult, VacancyState } from './types';
+import { findPublishedAt } from './pipeline/findPublishedAt';
+import { NO_COMPANY, type ImportResult, type VacancyState } from './types';
 import { fetchPageText } from '@/modules/core/fetchPage';
 import { modelRefSchema } from '@/modules/core/llm';
 
@@ -104,14 +105,14 @@ export const importVacancy = async (
       .values({
         id,
         title: data.title.trim(),
-        company: data.company?.trim() || 'Компания не указана',
+        company: data.company?.trim() || NO_COMPANY,
         url: url?.href,
         description: text,
         salaryFrom: data.salaryFrom && Math.round(data.salaryFrom),
         salaryTo: data.salaryTo && Math.round(data.salaryTo),
         currency: data.currency ?? 'RUB',
         source: url?.hostname.replace(/^www\./, '') ?? 'Вручную',
-        publishedAt: now.slice(0, 10),
+        publishedAt: findPublishedAt(text) ?? now.slice(0, 10),
         createdAt: now,
       })
       .run();
