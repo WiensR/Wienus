@@ -3,6 +3,7 @@ import { Loader2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { importVacancy } from '../actions';
 import { fieldClass } from '@/modules/core/ui/fieldClass';
+import { getChatModel } from '@/modules/core/chatModel';
 
 type ImportFormProps = {
   onImported: (id: string) => void;
@@ -22,10 +23,7 @@ const ImportForm = ({ onImported }: ImportFormProps) => {
       const result = await importVacancy({
         url: url.trim(),
         text,
-        model: {
-          providerId: localStorage.getItem('chatModelProviderId') ?? '',
-          key: localStorage.getItem('chatModelKey') ?? '',
-        },
+        model: getChatModel(),
       });
 
       if (!result.ok) {

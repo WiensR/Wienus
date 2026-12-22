@@ -3,8 +3,10 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { workspaceDb } from '@/modules/core/db';
+import { modelRefSchema } from '@/modules/core/llm';
 import { jobProfile } from './db/schema';
-import { workFormats, type SaveResult } from './types';
+import { parseResume } from './pipeline/parseResume';
+import { workFormats, type SaveResult, type SkillsResult } from './types';
 
 const profileSchema = z.object({
   resume: z.string().trim().max(50000, 'Резюме слишком длинное'),
@@ -43,4 +45,38 @@ export const saveProfile = async (form: FormData): Promise<SaveResult> => {
 
   revalidatePath('/jobs/profile');
   return { ok: true };
+};
+
+const extractSchema = z.object({
+  resume: z
+    .string()
+    .trim()
+    .min(80, 'Резюме слишком короткое, нужно от 80 символов')
+    .max(50000, 'Резюме слишком длинное'),
+  model: modelRefSchema,
+});
+
+export const extractSkills = async (
+  input: z.infer<typeof extractSchema>,
+): Promise<SkillsResult> => {
+  const parsed = extractSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0].message };
+  }
+
+  try {
+    const skills = await parseResume(parsed.data.resume, parsed.data.model);
+
+    if (skills.length === 0) {
+      return { ok: false, error: 'Модель не нашла навыков в резюме' };
+    }
+
+    return { ok: true, skills };
+  } catch (err) {
+    console.error('Failed to extract skills:', err);
+    return {
+      ok: false,
+      error: 'Модель не справилась. Проверь, запущена ли Ollama',
+    };
+  }
 };

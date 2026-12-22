@@ -8,6 +8,7 @@ import { vacancies, vacancyState } from './db/schema';
 import { parseVacancy } from './pipeline/parseVacancy';
 import type { ImportResult, VacancyState } from './types';
 import { fetchPageText } from '@/modules/core/fetchPage';
+import { modelRefSchema } from '@/modules/core/llm';
 
 const inputSchema = z.object({
   id: z.string().min(1),
@@ -40,10 +41,7 @@ const isHttpUrl = (value: string) =>
 const importSchema = z.object({
   text: z.string().trim().max(50000, 'Текст слишком длинный'),
   url: z.string().refine((v) => v === '' || isHttpUrl(v), 'Проверь ссылку'),
-  model: z.object({
-    providerId: z.string().min(1, 'Выбери модель в чате Vane'),
-    key: z.string().min(1, 'Выбери модель в чате Vane'),
-  }),
+  model: modelRefSchema,
 });
 
 const normalizeUrl = (raw: string) => {
