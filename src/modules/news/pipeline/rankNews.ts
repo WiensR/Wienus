@@ -21,6 +21,17 @@ const average = (vectors: number[][]) => {
   return sum.map((value) => value / vectors.length);
 };
 
+const DISLIKE_WEIGHT = 0.5;
+
+const buildTaste = (liked: number[][], disliked: number[][]) => {
+  const taste = average(liked);
+  const negative = disliked.filter((vector) => vector.length === taste.length);
+  if (negative.length === 0) return taste;
+
+  const mean = average(negative);
+  return taste.map((value, i) => value - mean[i] * DISLIKE_WEIGHT);
+};
+
 export const rankNews = async (model: ModelRef): Promise<SaveResult> => {
   const rows = workspaceDb
     .select({
@@ -36,6 +47,10 @@ export const rankNews = async (model: ModelRef): Promise<SaveResult> => {
     .all();
 
   const liked = rows.filter((row) => row.reaction === 'like' || row.savedAt);
+
+  const disliked = rows.filter(
+    (row) => row.reaction === 'dislike' && !row.savedAt,
+  );
 
   if (liked.length === 0) {
     return {
@@ -73,10 +88,7 @@ export const rankNews = async (model: ModelRef): Promise<SaveResult> => {
       });
     }
 
-    const taste = average(
-      liked.map((row) => vectors.get(row.id)!).filter(Boolean),
-    );
-
+    const taste;
     for (const row of rows) {
       const vector = vectors.get(row.id);
       if (!vector || vector.length !== taste.length) continue;
