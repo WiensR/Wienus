@@ -152,7 +152,20 @@ const Sidebar = ({
             ))}
           </VerticalIconContainer>
 
-          <SettingsButton />
+          <div className="flex flex-col items-center gap-y-3">
+            <Link
+              href="/settings"
+              className={cn(
+                'p-2 rounded-lg text-black/60 hover:bg-light-200 hover:text-black/80 dark:text-white/60 dark:hover:bg-dark-200 dark:hover:text-white/80',
+                segments.includes('settings') &&
+                  'bg-light-200 text-black/80 dark:bg-dark-200 dark:text-white/80',
+              )}
+              aria-label="Модели"
+            >
+              <Settings size={22} />
+            </Link>
+            <SettingsButton />
+          </div>
         </div>
       </div>
 

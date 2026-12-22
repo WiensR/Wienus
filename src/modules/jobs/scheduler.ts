@@ -9,6 +9,7 @@ import { scoreById } from './pipeline/scoreById';
 import { buildJobDigest } from './pipeline/buildJobDigest';
 import { getLatestSnapshotDay } from './market/queries';
 import { snapshotMarket } from './market/snapshot';
+import { getModelSettings } from '@/modules/core/modelSettings';
 
 const g = globalThis as { __jobsSchedulerStarted?: boolean };
 
@@ -48,9 +49,9 @@ const collectAll = async (model: ModelRef) => {
 };
 
 const runIfDue = async () => {
-  const { autoCollect, model, lastRunAt } = getJobSettings();
-  if (!autoCollect || !model) return;
-  if (lastRunAt && Date.now() - Date.parse(lastRunAt) < RUN_EVERY) return;
+  const settings = getJobSettings();
+  const model = settings.model ?? getModelSettings().chatModel;
+  if (!settings.autoCollect || !model) return;
 
   saveJobSettings({
     lastRunAt: new Date().toISOString(),

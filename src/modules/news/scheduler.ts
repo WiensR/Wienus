@@ -3,6 +3,7 @@ import { getFeeds } from './db/queries';
 import { refreshFeed } from './pipeline/refreshFeed';
 import { buildDigest } from './pipeline/buildDigest';
 import { getNewsSettings, saveNewsSettings } from './db/queries';
+import { getModelSettings } from '@/modules/core/modelSettings';
 
 const g = globalThis as { __newsSchedulerStarted?: boolean };
 
@@ -22,10 +23,10 @@ const DAY = 24 * 60 * MINUTE;
 
 const digestDue = async () => {
   const { digestModel, lastDigestAt } = getNewsSettings();
-  if (!digestModel) return;
-  if (lastDigestAt && Date.now() - Date.parse(lastDigestAt) < DAY) return;
+  const model = digestModel ?? getModelSettings().chatModel;
+  if (!model) return;
 
-  const result = await buildDigest(digestModel);
+  const result = await buildDigest(model);
   if (!result.ok) console.warn('Daily digest skipped:', result.error);
 
   saveNewsSettings({ lastDigestAt: new Date().toISOString() });
