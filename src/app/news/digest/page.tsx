@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { getFreshness } from '@/modules/core/freshness';
 import DigestButton from '@/modules/news/components/DigestButton';
-import { getLatestDigest } from '@/modules/news/db/queries';
+import { getLatestDigest, getNewsSettings } from '@/modules/news/db/queries';
+import DigestAuto from '@/modules/news/components/DigestAuto';
+
+const digest = getLatestDigest();
+const { digestModel } = getNewsSettings();
 
 const Page = () => {
   const digest = getLatestDigest();
@@ -19,6 +23,7 @@ const Page = () => {
           Дайджест
         </h1>
         <DigestButton />
+        <DigestAuto initialEnabled={digestModel !== null} />
       </div>
 
       {!digest && (

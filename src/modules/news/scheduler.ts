@@ -1,6 +1,8 @@
 import 'server-only';
 import { getFeeds } from './db/queries';
 import { refreshFeed } from './pipeline/refreshFeed';
+import { buildDigest } from './pipeline/buildDigest';
+import { getNewsSettings, saveNewsSettings } from './db/queries';
 
 const MINUTE = 60 * 1000;
 const REFRESH_EVERY = 3 * 60 * MINUTE;
@@ -14,7 +16,27 @@ const refreshDue = async () => {
   for (const feed of due) await refreshFeed(feed);
 };
 
+const DAY = 24 * 60 * MINUTE;
+
+const digestDue = async () => {
+  const { digestModel, lastDigestAt } = getNewsSettings();
+  if (!digestModel) return;
+  if (lastDigestAt && Date.now() - Date.parse(lastDigestAt) < DAY) return;
+
+  const result = await buildDigest(digestModel);
+  if (!result.ok) console.warn('Daily digest skipped:', result.error);
+
+  saveNewsSettings({ lastDigestAt: new Date().toISOString() });
+};
+
 export const startNewsScheduler = () => {
-  setTimeout(refreshDue, MINUTE);
-  setInterval(refreshDue, 10 * MINUTE);
+  setTimeout(() => {
+    void refreshDue();
+    void digestDue();
+  }, MINUTE);
+
+  setInterval(() => {
+    void refreshDue();
+    void digestDue();
+  }, 10 * MINUTE);
 };

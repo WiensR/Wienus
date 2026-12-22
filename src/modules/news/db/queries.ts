@@ -12,7 +12,8 @@ import {
 } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type { NewsFeed, NewsItem, NewsView, NewsDigest } from '../types';
-import { newsDigests, newsFeeds, newsItems } from './schema';
+import { newsDigests, newsFeeds, newsItems, newsSettings } from './schema';
+import { ModelRef } from '@/modules/core/llm';
 
 const PAGE_SIZE = 100;
 
@@ -67,3 +68,27 @@ export const getLatestDigest = (): NewsDigest | null =>
     .orderBy(desc(newsDigests.createdAt))
     .limit(1)
     .get() ?? null;
+
+export const getNewsSettings = (): {
+  digestModel: ModelRef | null;
+  lastDigestAt: string | null;
+} => {
+  const row = workspaceDb.select().from(newsSettings).get();
+
+  return {
+    digestModel: row?.digestModel
+      ? (JSON.parse(row.digestModel) as ModelRef)
+      : null,
+    lastDigestAt: row?.lastDigestAt ?? null,
+  };
+};
+
+export const saveNewsSettings = (values: {
+  digestModel?: string | null;
+  lastDigestAt?: string | null;
+}) =>
+  workspaceDb
+    .insert(newsSettings)
+    .values({ id: 1, ...values })
+    .onConflictDoUpdate({ target: newsSettings.id, set: values })
+    .run();

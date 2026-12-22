@@ -1,4 +1,4 @@
-import { index, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { index, sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
 import { feedKinds, newsReactions, type DigestItem } from '../types';
 
 export const newsFeeds = sqliteTable('news_feeds', {
@@ -36,4 +36,10 @@ export const newsDigests = sqliteTable('news_digests', {
   id: text('id').primaryKey(),
   createdAt: text('created_at').notNull(),
   items: text('items', { mode: 'json' }).$type<DigestItem[]>().notNull(),
+});
+
+export const newsSettings = sqliteTable('news_settings', {
+  id: integer('id').primaryKey(),
+  digestModel: text('digest_model'),
+  lastDigestAt: text('last_digest_at'),
 });
