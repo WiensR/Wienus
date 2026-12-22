@@ -61,6 +61,12 @@ export type VacancyState = {
   nextStepAt: string | null; // 'ГГГГ-ММ-ДД'
 };
 
+export type VacancyEvent = {
+  id: string;
+  stage: JobStage;
+  createdAt: string;
+};
+
 export type JobFilter = 'all' | 'unread' | 'active' | 'like' | 'not_fit';
 
 export type ImportResult =

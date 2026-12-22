@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, desc, eq, gte } from 'drizzle-orm';
+import { asc, and, desc, eq, gte } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type {
   JobSource,
@@ -7,6 +7,7 @@ import type {
   Vacancy,
   VacancyState,
   JobDigest,
+  VacancyEvent,
 } from '../types';
 import {
   jobProfile,
@@ -15,6 +16,7 @@ import {
   vacancies,
   vacancyState,
   jobDigests,
+  vacancyEvents,
 } from './schema';
 import { calcTrust } from '../pipeline/calcTrust';
 
@@ -120,3 +122,23 @@ export const getLatestJobDigest = (): JobDigest | null =>
     .orderBy(desc(jobDigests.createdAt))
     .limit(1)
     .get() ?? null;
+
+export const getEvents = () => {
+  const rows = workspaceDb
+    .select()
+    .from(vacancyEvents)
+    .orderBy(asc(vacancyEvents.createdAt))
+    .all();
+
+  const byVacancy: Record<string, VacancyEvent[]> = {};
+
+  for (const row of rows) {
+    (byVacancy[row.vacancyId] ??= []).push({
+      id: row.id,
+      stage: row.stage,
+      createdAt: row.createdAt,
+    });
+  }
+
+  return byVacancy;
+};

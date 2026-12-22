@@ -122,3 +122,16 @@ export const marketSnapshots = sqliteTable(
     ),
   ],
 );
+
+export const vacancyEvents = sqliteTable(
+  'vacancy_events',
+  {
+    id: text('id').primaryKey(),
+    vacancyId: text('vacancy_id')
+      .notNull()
+      .references(() => vacancies.id, { onDelete: 'cascade' }),
+    stage: text('stage', { enum: jobStages }).notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (table) => [index('vacancy_events_vacancy_idx').on(table.vacancyId)],
+);

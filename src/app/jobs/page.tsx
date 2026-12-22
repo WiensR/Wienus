@@ -1,5 +1,5 @@
 import JobsView from '@/modules/jobs/components/JobsView';
-import { getJobs, getSources } from '@/modules/jobs/db/queries';
+import { getEvents, getJobs, getSources } from '@/modules/jobs/db/queries';
 
 const Page = () => {
   const { vacancies, states } = getJobs();
@@ -10,6 +10,7 @@ const Page = () => {
     <JobsView
       vacancies={vacancies}
       initialStates={states}
+      initialEvents={getEvents()}
       dueSources={dueSources}
     />
   );

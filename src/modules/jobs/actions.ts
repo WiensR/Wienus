@@ -4,13 +4,18 @@ import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { workspaceDb } from '@/modules/core/db';
-import { vacancies, vacancyState } from './db/schema';
+import { vacancies, vacancyState, vacancyEvents } from './db/schema';
 import { findPublishedAt } from './pipeline/findPublishedAt';
 import { fetchPageText } from '@/modules/core/fetchPage';
 import { modelRefSchema } from '@/modules/core/llm';
 import { createVacancy } from './pipeline/createVacancy';
 import { jobStages } from './types';
-import type { ImportResult, VacancyState, JobStage } from './types';
+import type {
+  ImportResult,
+  VacancyState,
+  JobStage,
+  VacancyEvent,
+} from './types';
 
 const inputSchema = z.object({
   id: z.string().min(1),
@@ -137,7 +142,7 @@ export const saveStage = async (
   id: string,
   stage: JobStage,
   nextStepAt: string | null,
-) => {
+): Promise<VacancyEvent | null> => {
   const input = stageSchema.parse({ id, stage, nextStepAt });
   const now = new Date().toISOString();
 
@@ -147,9 +152,11 @@ export const saveStage = async (
     .where(eq(vacancyState.vacancyId, input.id))
     .get();
 
+  const previousStage = existing?.stage ?? 'none';
+
   const values = {
     stage: input.stage,
-    stageAt: existing?.stage === input.stage ? (existing.stageAt ?? now) : now,
+    stageAt: previousStage === input.stage ? (existing?.stageAt ?? now) : now,
     nextStepAt: input.nextStepAt,
     updatedAt: now,
   };
@@ -160,5 +167,17 @@ export const saveStage = async (
     .onConflictDoUpdate({ target: vacancyState.vacancyId, set: values })
     .run();
 
+  let event: VacancyEvent | null = null;
+
+  if (previousStage !== input.stage) {
+    event = { id: crypto.randomUUID(), stage: input.stage, createdAt: now };
+
+    workspaceDb
+      .insert(vacancyEvents)
+      .values({ ...event, vacancyId: input.id })
+      .run();
+  }
+
   revalidatePath('/jobs');
+  return event;
 };

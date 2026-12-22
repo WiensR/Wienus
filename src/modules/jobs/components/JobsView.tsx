@@ -15,10 +15,12 @@ import type {
   Vacancy,
   VacancyState,
   JobStage,
+  VacancyEvent,
 } from '../types';
 import { toast } from 'sonner';
 import { deleteVacancy, saveStage, saveVacancyState } from '../actions';
 import StageBlock from './StageBlock';
+import EventLog from './EventLog';
 
 const DEFAULT_STATE: VacancyState = {
   isRead: false,
@@ -66,14 +68,21 @@ const askHref = (vacancy: Vacancy) => {
 type JobsViewProps = {
   vacancies: Vacancy[];
   initialStates: Record<string, VacancyState>;
+  initialEvents: Record<string, VacancyEvent[]>;
   dueSources: number;
 };
 
-const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
+const JobsView = ({
+  vacancies,
+  initialStates,
+  initialEvents,
+  dueSources,
+}: JobsViewProps) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<JobFilter>('all');
   const [sort, setSort] = useState<'date' | 'match'>('date');
   const [states, setStates] = useState(initialStates);
+  const [events, setEvents] = useState(initialEvents);
   const [query, setQuery] = useState('');
   const [minMatch, setMinMatch] = useState(0);
   const [minTrust, setMinTrust] = useState(0);
@@ -117,7 +126,14 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
     }));
 
     try {
-      await saveStage(id, stage, nextStepAt);
+      const event = await saveStage(id, stage, nextStepAt);
+
+      if (event) {
+        setEvents((prev) => ({
+          ...prev,
+          [id]: [...(prev[id] ?? []), event],
+        }));
+      }
     } catch {
       setStates((prev) => ({ ...prev, [id]: previous }));
       toast.error('Не удалось сохранить этап');
@@ -333,14 +349,14 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
               </Link>
             </div>
             <StageBlock
-              key={selected.id}
               stage={getState(selected.id).stage}
               nextStepAt={getState(selected.id).nextStepAt}
               onChange={(stage, nextStepAt) =>
                 handleStage(selected.id, stage, nextStepAt)
               }
             />
-            <MatchBlock key={selected.id} vacancy={selected} />
+            <EventLog events={events[selected.id] ?? []} />
+            <MatchBlock vacancy={selected} />
             <TrustBlock vacancy={selected} />
             {selected.description && (
               <p className="mt-4 max-h-[70vh] overflow-y-auto whitespace-pre-line text-sm text-black/80 dark:text-white/80">
