@@ -1,13 +1,13 @@
 'use server';
 
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { workspaceDb } from '@/modules/core/db';
 import { toUrl } from '@/modules/core/links';
 import type { SaveResult } from '@/modules/core/types';
 import { getFeeds } from './db/queries';
-import { newsFeeds } from './db/schema';
+import { newsFeeds, newsItems } from './db/schema';
 import { findFeed } from './pipeline/findFeed';
 import { refreshFeed } from './pipeline/refreshFeed';
 
@@ -53,6 +53,39 @@ export const addFeed = async (form: FormData): Promise<SaveResult> => {
   return { ok: true };
 };
 
+const topicSchema = z
+  .string()
+  .trim()
+  .min(2, 'Напиши тему, хотя бы два символа')
+  .max(100, 'Тема слишком длинная');
+
+export const addTopic = async (
+  _previous: string | null,
+  form: FormData,
+): Promise<string | null> => {
+  const parsed = topicSchema.safeParse(form.get('topic'));
+  if (!parsed.success) return parsed.error.issues[0].message;
+
+  const feed = workspaceDb
+    .insert(newsFeeds)
+    .values({
+      id: crypto.randomUUID(),
+      kind: 'topic',
+      title: parsed.data,
+      url: `/?q=${encodeURIComponent(parsed.data)}`,
+      createdAt: new Date().toISOString(),
+    })
+    .onConflictDoNothing()
+    .returning()
+    .get();
+
+  if (!feed) return 'За этой темой ты уже следишь';
+
+  await refreshFeed(feed);
+  revalidatePath('/news', 'layout');
+  return null;
+};
+
 export const deleteFeed = async (id: string) => {
   workspaceDb
     .delete(newsFeeds)
@@ -64,5 +97,29 @@ export const deleteFeed = async (id: string) => {
 
 export const refreshNews = async () => {
   await Promise.all(getFeeds().map(refreshFeed));
+  revalidatePath('/news', 'layout');
+};
+
+export const markRead = async (id: string) => {
+  workspaceDb
+    .update(newsItems)
+    .set({ readAt: new Date().toISOString() })
+    .where(eq(newsItems.id, z.string().parse(id)))
+    .run();
+
+  revalidatePath('/news', 'layout');
+};
+
+export const markAllRead = async (feedId?: string) => {
+  const id = z.string().optional().parse(feedId);
+
+  workspaceDb
+    .update(newsItems)
+    .set({ readAt: new Date().toISOString() })
+    .where(
+      and(isNull(newsItems.readAt), id ? eq(newsItems.feedId, id) : undefined),
+    )
+    .run();
+
   revalidatePath('/news', 'layout');
 };

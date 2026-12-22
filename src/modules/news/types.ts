@@ -1,4 +1,4 @@
-export const feedKinds = ['rss', 'telegram'] as const;
+export const feedKinds = ['rss', 'telegram', 'topic'] as const;
 export type FeedKind = (typeof feedKinds)[number];
 
 export type NewsFeed = {

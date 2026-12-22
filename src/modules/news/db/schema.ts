@@ -22,6 +22,7 @@ export const newsItems = sqliteTable(
     url: text('url').notNull().unique(),
     text: text('text').notNull(),
     publishedAt: text('published_at').notNull(),
+    readAt: text('read_at'),
   },
   (table) => [index('news_items_published_at_idx').on(table.publishedAt)],
 );

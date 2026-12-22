@@ -1,37 +1,39 @@
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { newsHref } from '../newsHref';
 import type { NewsFeed } from '../types';
 
 type FeedFilterProps = {
   feeds: NewsFeed[];
+  unread: Record<string, number>;
   activeId?: string;
+  showAll: boolean;
 };
 
-const FeedFilter = ({ feeds, activeId }: FeedFilterProps) => {
+const FeedFilter = ({ feeds, unread, activeId, showAll }: FeedFilterProps) => {
+  const total = Object.values(unread).reduce((sum, count) => sum + count, 0);
+
   const links = [
-    { href: '/news', title: 'Все', isActive: !activeId },
-    ...feeds.map((feed) => ({
-      href: `/news?feed=${feed.id}`,
-      title: feed.title,
-      isActive: feed.id === activeId,
-    })),
+    { id: undefined, title: 'Все', count: total },
+    ...feeds.map(({ id, title }) => ({ id, title, count: unread[id] ?? 0 })),
   ];
 
   return (
-    <nav className="mb-6 flex flex-wrap gap-2">
-      {links.map(({ href, title, isActive }) => (
+    <nav className="mb-4 flex flex-wrap gap-2">
+      {links.map(({ id, title, count }) => (
         <Link
-          key={href}
-          href={href}
-          aria-current={isActive ? 'page' : undefined}
+          key={id ?? 'all'}
+          href={newsHref(id, showAll)}
+          aria-current={id === activeId ? 'page' : undefined}
           className={cn(
             'rounded-full border px-3 py-1 text-sm',
-            isActive
+            id === activeId
               ? 'border-sky-600 bg-sky-600 text-white'
               : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
           )}
         >
           {title}
+          {count > 0 && ` ${count}`}
         </Link>
       ))}
     </nav>
