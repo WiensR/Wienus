@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { ThumbsUp, X } from 'lucide-react';
 import type { Reaction, Vacancy, VacancyState, Currency } from '../types';
-import { getFreshness } from '../freshness';
+import { getFreshness } from '../../core/freshness';
 
 type JobCardProps = {
   vacancy: Vacancy;

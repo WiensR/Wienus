@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import SourceForm from '@/modules/jobs/components/SourceForm';
+import LinkForm from '@/modules/core/ui/LinkForm';
+import { addSource } from '@/modules/jobs/sourceActions';
 import SourceItem from '@/modules/jobs/components/SourceItem';
 import type { SourceKind } from '@/modules/jobs/types';
 import CollectButton from '@/modules/jobs/components/CollectButton';
@@ -41,7 +42,7 @@ const Page = () => {
         Источники
       </h1>
 
-      <SourceForm />
+      <LinkForm saveAction={addSource} />
 
       <CollectButton sources={sources.filter((s) => s.kind !== 'manual')} />
 

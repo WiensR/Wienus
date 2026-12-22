@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { getFreshness } from '../freshness';
+import { getFreshness } from '../../core/freshness';
 import { deleteSource, markSourceChecked } from '../sourceActions';
 import type { JobSource } from '../types';
 

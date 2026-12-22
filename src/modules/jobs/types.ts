@@ -63,7 +63,7 @@ export type SkillsResult =
   | { ok: true; skills: string[] }
   | { ok: false; error: string };
 
-export type SaveResult = { ok: true } | { ok: false; error: string };
+export type { SaveResult } from '@/modules/core/types';
 
 export const sourceKinds = ['telegram', 'rss', 'manual'] as const;
 export type SourceKind = (typeof sourceKinds)[number];

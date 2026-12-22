@@ -2,10 +2,14 @@
 
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
-import { fieldClass } from '@/modules/core/ui/fieldClass';
-import { addSource } from '../sourceActions';
+import type { SaveResult } from '../types';
+import { fieldClass } from './fieldClass';
 
-const SourceForm = () => {
+type LinkFormProps = {
+  saveAction: (form: FormData) => Promise<SaveResult>;
+};
+
+const LinkForm = ({ saveAction }: LinkFormProps) => {
   const [isPending, setIsPending] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -15,7 +19,7 @@ const SourceForm = () => {
     setIsPending(true);
 
     try {
-      const result = await addSource(form);
+      const result = await saveAction(form);
 
       if (result.ok) formEl.reset();
       else toast.error(result.error);
@@ -55,4 +59,4 @@ const SourceForm = () => {
   );
 };
 
-export default SourceForm;
+export default LinkForm;
