@@ -16,11 +16,14 @@ import type {
   VacancyState,
   JobStage,
   VacancyEvent,
+  CompanyInfo,
 } from '../types';
 import { toast } from 'sonner';
 import { deleteVacancy, saveStage, saveVacancyState } from '../actions';
 import StageBlock from './StageBlock';
 import EventLog from './EventLog';
+import CompanyBlock from './CompanyBlock';
+import { normalizeCompany } from '../company/normalize';
 
 const DEFAULT_STATE: VacancyState = {
   isRead: false,
@@ -69,6 +72,7 @@ type JobsViewProps = {
   vacancies: Vacancy[];
   initialStates: Record<string, VacancyState>;
   initialEvents: Record<string, VacancyEvent[]>;
+  companies: Record<string, CompanyInfo>;
   dueSources: number;
 };
 
@@ -76,6 +80,7 @@ const JobsView = ({
   vacancies,
   initialStates,
   initialEvents,
+  companies,
   dueSources,
 }: JobsViewProps) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -354,6 +359,11 @@ const JobsView = ({
               onChange={(stage, nextStepAt) =>
                 handleStage(selected.id, stage, nextStepAt)
               }
+            />
+            <CompanyBlock
+              key={selected.id}
+              company={selected.company}
+              initial={companies[normalizeCompany(selected.company)] ?? null}
             />
             <EventLog events={events[selected.id] ?? []} />
             <MatchBlock vacancy={selected} />

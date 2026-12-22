@@ -119,3 +119,16 @@ export type JobDigest = {
   createdAt: string;
   items: JobDigestItem[];
 };
+
+export type CompanySource = {
+  title: string;
+  url: string;
+  content: string;
+};
+
+export type CompanyInfo = {
+  name: string;
+  summary: string;
+  sources: CompanySource[];
+  fetchedAt: string;
+};

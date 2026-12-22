@@ -5,6 +5,7 @@ import {
   type JobDigestItem,
   type MatchDetails,
   type WorkFormat,
+  type CompanySource,
 } from '../types';
 import {
   index,
@@ -135,3 +136,11 @@ export const vacancyEvents = sqliteTable(
   },
   (table) => [index('vacancy_events_vacancy_idx').on(table.vacancyId)],
 );
+
+export const companies = sqliteTable('companies', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  summary: text('summary').notNull(),
+  sources: text('sources', { mode: 'json' }).$type<CompanySource[]>().notNull(),
+  fetchedAt: text('fetched_at').notNull(),
+});
