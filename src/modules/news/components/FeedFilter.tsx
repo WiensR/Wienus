@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { newsHref } from '../newsHref';
-import type { NewsFeed } from '../types';
+import type { NewsFeed, NewsView } from '../types';
 
 type FeedFilterProps = {
   feeds: NewsFeed[];
   unread: Record<string, number>;
   activeId?: string;
-  showAll: boolean;
+  view: NewsView;
 };
 
-const FeedFilter = ({ feeds, unread, activeId, showAll }: FeedFilterProps) => {
+const FeedFilter = ({ feeds, unread, activeId, view }: FeedFilterProps) => {
   const total = Object.values(unread).reduce((sum, count) => sum + count, 0);
 
   const links = [
@@ -23,7 +23,7 @@ const FeedFilter = ({ feeds, unread, activeId, showAll }: FeedFilterProps) => {
       {links.map(({ id, title, count }) => (
         <Link
           key={id ?? 'all'}
-          href={newsHref(id, showAll)}
+          href={newsHref(id, view)}
           aria-current={id === activeId ? 'page' : undefined}
           className={cn(
             'rounded-full border px-3 py-1 text-sm',

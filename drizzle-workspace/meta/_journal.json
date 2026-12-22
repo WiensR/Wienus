@@ -71,6 +71,13 @@
       "when": 1797954379654,
       "tag": "0009_read",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797957144985,
+      "tag": "0010_outstanding_scarlet_witch",
+      "breakpoints": true
     }
   ]
 }

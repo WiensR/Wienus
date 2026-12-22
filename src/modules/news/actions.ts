@@ -10,6 +10,7 @@ import { getFeeds } from './db/queries';
 import { newsFeeds, newsItems } from './db/schema';
 import { findFeed } from './pipeline/findFeed';
 import { refreshFeed } from './pipeline/refreshFeed';
+import { newsReactions, type NewsReaction } from './types';
 
 const addSchema = z.object({
   link: z.string().trim().min(1, 'Вставь ссылку или @имя канала').max(500),
@@ -119,6 +120,35 @@ export const markAllRead = async (feedId?: string) => {
     .where(
       and(isNull(newsItems.readAt), id ? eq(newsItems.feedId, id) : undefined),
     )
+    .run();
+
+  revalidatePath('/news', 'layout');
+};
+
+export const setReaction = async (id: string, reaction: NewsReaction) => {
+  workspaceDb
+    .update(newsItems)
+    .set({ reaction: z.enum(newsReactions).parse(reaction) })
+    .where(eq(newsItems.id, z.string().parse(id)))
+    .run();
+
+  revalidatePath('/news', 'layout');
+};
+
+export const toggleSaved = async (id: string) => {
+  const itemId = z.string().parse(id);
+  const row = workspaceDb
+    .select({ savedAt: newsItems.savedAt })
+    .from(newsItems)
+    .where(eq(newsItems.id, itemId))
+    .get();
+
+  if (!row) return;
+
+  workspaceDb
+    .update(newsItems)
+    .set({ savedAt: row.savedAt ? null : new Date().toISOString() })
+    .where(eq(newsItems.id, itemId))
     .run();
 
   revalidatePath('/news', 'layout');

@@ -1,6 +1,7 @@
 import { getFreshness } from '@/modules/core/freshness';
 import type { NewsItem } from '../types';
 import NewsLink from './NewsLink';
+import ReactionBar from './ReactionBar';
 
 type NewsCardProps = {
   item: NewsItem;
@@ -17,6 +18,9 @@ const NewsCard = ({ item }: NewsCardProps) => (
         {item.text}
       </p>
     )}
+    <div className="mt-2">
+      <ReactionBar item={item} />
+    </div>
   </li>
 );
 

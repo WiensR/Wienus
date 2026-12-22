@@ -1,6 +1,12 @@
 export const feedKinds = ['rss', 'telegram', 'topic'] as const;
 export type FeedKind = (typeof feedKinds)[number];
 
+export const newsReactions = ['none', 'like', 'dislike'] as const;
+export type NewsReaction = (typeof newsReactions)[number];
+
+export const newsViews = ['unread', 'all', 'liked', 'saved'] as const;
+export type NewsView = (typeof newsViews)[number];
+
 export type NewsFeed = {
   id: string;
   kind: FeedKind;
@@ -19,4 +25,6 @@ export type NewsItem = {
   text: string;
   publishedAt: string;
   readAt: string | null;
+  reaction: NewsReaction;
+  savedAt: string | null;
 };

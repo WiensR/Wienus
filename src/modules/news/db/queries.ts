@@ -6,10 +6,11 @@ import {
   desc,
   eq,
   getTableColumns,
+  isNotNull,
   isNull,
 } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
-import type { NewsFeed, NewsItem } from '../types';
+import type { NewsFeed, NewsItem, NewsView } from '../types';
 import { newsFeeds, newsItems } from './schema';
 
 const PAGE_SIZE = 100;
@@ -17,7 +18,10 @@ const PAGE_SIZE = 100;
 export const getFeeds = (): NewsFeed[] =>
   workspaceDb.select().from(newsFeeds).orderBy(asc(newsFeeds.title)).all();
 
-export const getNews = (feedId?: string, showAll = false): NewsItem[] =>
+export const getNews = (
+  feedId?: string,
+  view: NewsView = 'unread',
+): NewsItem[] =>
   workspaceDb
     .select({ ...getTableColumns(newsItems), feedTitle: newsFeeds.title })
     .from(newsItems)
@@ -25,7 +29,9 @@ export const getNews = (feedId?: string, showAll = false): NewsItem[] =>
     .where(
       and(
         feedId ? eq(newsItems.feedId, feedId) : undefined,
-        showAll ? undefined : isNull(newsItems.readAt),
+        view === 'unread' ? isNull(newsItems.readAt) : undefined,
+        view === 'liked' ? eq(newsItems.reaction, 'like') : undefined,
+        view === 'saved' ? isNotNull(newsItems.savedAt) : undefined,
       ),
     )
     .orderBy(desc(newsItems.publishedAt))
