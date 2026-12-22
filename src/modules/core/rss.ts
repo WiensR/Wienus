@@ -11,6 +11,24 @@ export type FeedItem = {
   title: string;
   description: string;
   publishedAt: string;
+  imageUrl?: string | null;
+};
+
+const readImage = (item: Element, fragment: DocumentFragment) => {
+  const enclosure = item.getElementsByTagName('enclosure')[0];
+  const media = item.getElementsByTagName('media:content')[0];
+  const thumb = item.getElementsByTagName('media:thumbnail')[0];
+
+  const candidates = [
+    enclosure?.getAttribute('type')?.startsWith('image/')
+      ? enclosure.getAttribute('url')
+      : null,
+    media?.getAttribute('url') ?? null,
+    thumb?.getAttribute('url') ?? null,
+    fragment.querySelector('img')?.getAttribute('src') ?? null,
+  ];
+
+  return candidates.find((src) => src && /^https?:\/\//.test(src)) ?? null;
 };
 
 export const fetchFeed = async (feedUrl: string): Promise<FeedItem[]> => {
@@ -28,12 +46,14 @@ export const fetchFeed = async (feedUrl: string): Promise<FeedItem[]> => {
     if (!/^https?:\/\//.test(url)) return [];
 
     const html = read('description, summary, content');
+    const fragment = JSDOM.fragment(html);
 
     return {
       url,
       title: read('title'),
-      description: JSDOM.fragment(html).textContent?.trim() ?? '',
+      description: fragment.textContent?.trim() ?? '',
       publishedAt: new Date(date || Date.now()).toISOString(),
+      imageUrl: readImage(item, fragment),
     };
   });
 };

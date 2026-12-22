@@ -11,6 +11,8 @@ const answerSchema = z.object({
       title: z.string(),
       content: z.string().nullish(),
       publishedDate: z.string().nullish(),
+      img_src: z.string().nullish(),
+      thumbnail_src: z.string().nullish(),
     }),
   ),
 });
@@ -35,6 +37,7 @@ export const searchNews = async (query: string): Promise<FeedItem[]> => {
         title: result.title,
         description: result.content ?? '',
         publishedAt: new Date(date).toISOString(),
+        imageUrl: result.img_src ?? result.thumbnail_src ?? null,
       },
     ];
   });

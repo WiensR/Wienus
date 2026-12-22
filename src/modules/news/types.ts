@@ -23,6 +23,7 @@ export type NewsItem = {
   title: string;
   url: string;
   text: string;
+  imageUrl: string | null;
   publishedAt: string;
   readAt: string | null;
   reaction: NewsReaction;

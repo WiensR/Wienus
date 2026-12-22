@@ -9,6 +9,7 @@ export type ChannelPost = {
   url: string;
   text: string;
   publishedAt: string;
+  imageUrl: string | null;
 };
 
 export const fetchChannelPosts = async (
@@ -24,6 +25,11 @@ export const fetchChannelPosts = async (
     const time = el.querySelector('time[datetime]');
     if (!id || !body) return [];
 
+    const style = el
+      .querySelector('.tgme_widget_message_photo_wrap')
+      ?.getAttribute('style');
+    const imageUrl = style?.match(/url\(\s*['"]?([^'")]+)/)?.[1] ?? null;
+
     body.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
 
     return {
@@ -31,6 +37,7 @@ export const fetchChannelPosts = async (
       url: `${origin}/${post}`,
       text: body.textContent?.trim() ?? '',
       publishedAt: time?.getAttribute('datetime') ?? new Date().toISOString(),
+      imageUrl,
     };
   });
 };

@@ -1,5 +1,5 @@
 import 'server-only';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import { fetchFeed, type FeedItem } from '@/modules/core/rss';
 import { searchNews } from '@/modules/core/searchNews';
@@ -31,11 +31,19 @@ const saveItems = (feed: NewsFeed, items: FeedItem[]) => {
       title: item.title.slice(0, TITLE_LENGTH),
       text: item.description.slice(0, TEXT_LENGTH),
       publishedAt: new Date(item.publishedAt).toISOString(),
+      imageUrl: item.imageUrl ?? null,
     }));
 
   if (rows.length === 0) return;
 
-  workspaceDb.insert(newsItems).values(rows).onConflictDoNothing().run();
+  workspaceDb
+    .insert(newsItems)
+    .values(rows)
+    .onConflictDoUpdate({
+      target: newsItems.url,
+      set: { imageUrl: sql`excluded.image_url` },
+    })
+    .run();
 };
 
 export const refreshFeed = async (feed: NewsFeed) => {

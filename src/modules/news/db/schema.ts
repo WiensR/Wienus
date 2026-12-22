@@ -21,6 +21,7 @@ export const newsItems = sqliteTable(
     title: text('title').notNull(),
     url: text('url').notNull().unique(),
     text: text('text').notNull(),
+    imageUrl: text('image_url'),
     publishedAt: text('published_at').notNull(),
     readAt: text('read_at'),
     reaction: text('reaction', { enum: newsReactions })
