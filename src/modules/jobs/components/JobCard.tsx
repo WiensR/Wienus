@@ -11,7 +11,7 @@ type JobCardProps = {
   onReact: (reaction: Reaction) => void;
 };
 
-const formatSalary = (from?: number, to?: number) => {
+const formatSalary = (from?: number | null, to?: number | null) => {
   const fmt = (n: number) => n.toLocaleString('ru-RU');
   if (from && to) return `${fmt(from)} – ${fmt(to)} ₽`;
   if (from) return `от ${fmt(from)} ₽`;
@@ -82,10 +82,10 @@ const JobCard = ({
         <span
           className={cn(
             'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium',
-            matchColor(match),
+            matchColor(match ?? 0),
           )}
         >
-          {match}%
+          {match === null ? '—' : `${match}%`}
         </span>
       </div>
 
@@ -94,7 +94,7 @@ const JobCard = ({
       </p>
 
       <div className="mt-3 flex items-center gap-3 text-xs text-black/50 dark:text-white/50">
-        <span>Доверие: {trust}</span>
+        <span>Доверие: {trust ?? '—'}</span>
         <span>{source}</span>
         <time dateTime={publishedAt}>
           {new Date(publishedAt).toLocaleDateString('ru-RU')}

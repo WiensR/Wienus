@@ -5,6 +5,8 @@ import { useHotkeys } from '@/modules/core/hooks/useHotkeys';
 import JobCard from './JobCard';
 import JobFilters from './JobFilters';
 import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
+import { toast } from 'sonner';
+import { saveVacancyState } from '../actions';
 
 const DEFAULT_STATE: VacancyState = { isRead: false, reaction: 'none' };
 
@@ -16,25 +18,33 @@ const matchesFilter = (state: VacancyState, filter: JobFilter) => {
 
 type JobsViewProps = {
   vacancies: Vacancy[];
+  initialStates: Record<string, VacancyState>;
 };
 
-const JobsView = ({ vacancies }: JobsViewProps) => {
+const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<JobFilter>('all');
   const [states, setStates] = useState<Record<string, VacancyState>>({});
 
   const getState = (id: string) => states[id] ?? DEFAULT_STATE;
 
-  const updateState = (id: string, patch: Partial<VacancyState>) => {
-    setStates((prev) => ({
-      ...prev,
-      [id]: { ...(prev[id] ?? DEFAULT_STATE), ...patch },
-    }));
+  const updateState = async (id: string, patch: Partial<VacancyState>) => {
+    const previous = getState(id);
+    const next = { ...previous, ...patch };
+
+    setStates((prev) => ({ ...prev, [id]: next }));
+
+    try {
+      await saveVacancyState(id, next);
+    } catch {
+      setStates((prev) => ({ ...prev, [id]: previous }));
+      toast.error('Не удалось сохранить статус');
+    }
   };
 
   const handleSelect = (id: string) => {
     setSelectedId(id);
-    updateState(id, { isRead: true });
+    if (!getState(id).isRead) updateState(id, { isRead: true });
   };
 
   const handleReact = (id: string, reaction: Reaction) => {
