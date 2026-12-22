@@ -1,6 +1,7 @@
 import {
   currencies,
   sourceKinds,
+  jobStages,
   type JobDigestItem,
   type MatchDetails,
   type WorkFormat,
@@ -37,6 +38,9 @@ export const vacancyState = sqliteTable('vacancy_state', {
   reaction: text('reaction', { enum: ['none', 'like', 'not_fit'] })
     .notNull()
     .default('none'),
+  stage: text('stage', { enum: jobStages }).notNull().default('none'),
+  stageAt: text('stage_at'),
+  nextStepAt: text('next_step_at'),
   updatedAt: text('updated_at').notNull(),
 });
 

@@ -9,15 +9,28 @@ import ImportForm from './ImportForm';
 import MatchBlock from './MatchBlock';
 import ScoreAllButton from './ScoreAllButton';
 import TrustBlock from './TrustBlock';
-import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
+import type {
+  JobFilter,
+  Reaction,
+  Vacancy,
+  VacancyState,
+  JobStage,
+} from '../types';
 import { toast } from 'sonner';
-import { deleteVacancy, saveVacancyState } from '../actions';
+import { deleteVacancy, saveStage, saveVacancyState } from '../actions';
+import StageBlock from './StageBlock';
 
-const DEFAULT_STATE: VacancyState = { isRead: false, reaction: 'none' };
+const DEFAULT_STATE: VacancyState = {
+  isRead: false,
+  reaction: 'none',
+  stage: 'none',
+  nextStepAt: null,
+};
 
 const matchesFilter = (state: VacancyState, filter: JobFilter) => {
   if (filter === 'all') return true;
   if (filter === 'unread') return !state.isRead;
+  if (filter === 'active') return state.stage !== 'none';
   return state.reaction === filter;
 };
 
@@ -57,6 +70,26 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
   const handleReact = (id: string, reaction: Reaction) => {
     const isSame = getState(id).reaction === reaction;
     updateState(id, { reaction: isSame ? 'none' : reaction });
+  };
+
+  const handleStage = async (
+    id: string,
+    stage: JobStage,
+    nextStepAt: string | null,
+  ) => {
+    const previous = getState(id);
+
+    setStates((prev) => ({
+      ...prev,
+      [id]: { ...(prev[id] ?? DEFAULT_STATE), stage, nextStepAt },
+    }));
+
+    try {
+      await saveStage(id, stage, nextStepAt);
+    } catch {
+      setStates((prev) => ({ ...prev, [id]: previous }));
+      toast.error('Не удалось сохранить этап');
+    }
   };
 
   const handleFilterChange = (next: JobFilter) => {
@@ -106,6 +139,9 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
     KeyK: () => moveSelection(-1),
     KeyL: () => selectedId && handleReact(selectedId, 'like'),
     KeyX: () => selectedId && handleReact(selectedId, 'not_fit'),
+    KeyA: () =>
+      selectedId &&
+      handleStage(selectedId, 'applied', getState(selectedId).nextStepAt),
   });
 
   return (
@@ -148,6 +184,8 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
           <kbd>L</kbd> нравится
           <br />
           <kbd>X</kbd> не подходит
+          <br />
+          <kbd>A</kbd> откликнулся
         </p>
       </aside>
 
@@ -203,6 +241,14 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
                 Открыть оригинал
               </a>
             )}
+            <StageBlock
+              key={selected.id}
+              stage={getState(selected.id).stage}
+              nextStepAt={getState(selected.id).nextStepAt}
+              onChange={(stage, nextStepAt) =>
+                handleStage(selected.id, stage, nextStepAt)
+              }
+            />
             <MatchBlock key={selected.id} vacancy={selected} />
             <TrustBlock vacancy={selected} />
             {selected.description && (

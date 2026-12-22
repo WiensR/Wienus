@@ -37,12 +37,31 @@ export type Vacancy = {
 
 export type Reaction = 'none' | 'like' | 'not_fit';
 
+export const jobStages = [
+  'none',
+  'applied',
+  'interview',
+  'offer',
+  'rejected',
+] as const;
+export type JobStage = (typeof jobStages)[number];
+
+export const stageLabels: Record<JobStage, string> = {
+  none: 'Не в работе',
+  applied: 'Откликнулся',
+  interview: 'Собеседование',
+  offer: 'Оффер',
+  rejected: 'Отказ',
+};
+
 export type VacancyState = {
   isRead: boolean;
   reaction: Reaction;
+  stage: JobStage;
+  nextStepAt: string | null; // 'ГГГГ-ММ-ДД'
 };
 
-export type JobFilter = 'all' | 'unread' | 'like' | 'not_fit';
+export type JobFilter = 'all' | 'unread' | 'active' | 'like' | 'not_fit';
 
 export type ImportResult =
   | { ok: true; id: string }

@@ -6,6 +6,7 @@ const FILTERS: { value: JobFilter; label: string }[] = [
   { value: 'unread', label: 'Непрочитанные' },
   { value: 'like', label: 'Понравились' },
   { value: 'not_fit', label: 'Не подходят' },
+  { value: 'active', label: 'В работе' },
 ];
 
 type JobFiltersProps = {

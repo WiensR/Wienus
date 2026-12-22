@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { ThumbsUp, X } from 'lucide-react';
+import { stageLabels } from '../types';
 import type { Reaction, Vacancy, VacancyState, Currency } from '../types';
 import { getFreshness } from '../../core/freshness';
 
@@ -112,6 +113,11 @@ const JobCard = ({
 
       <div className="mt-3 flex items-center gap-3 text-xs text-black/50 dark:text-white/50">
         <span>Доверие: {trust}</span>
+        {state.stage !== 'none' && (
+          <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-sky-700 dark:text-sky-400">
+            {stageLabels[state.stage]}
+          </span>
+        )}
         <span>{source}</span>
         <time
           dateTime={publishedAt}

@@ -38,6 +38,8 @@ export const getJobs = () => {
     states[row.vacancies.id] = {
       isRead: row.vacancy_state.readAt !== null,
       reaction: row.vacancy_state.reaction,
+      stage: row.vacancy_state.stage,
+      nextStepAt: row.vacancy_state.nextStepAt,
     };
   });
 

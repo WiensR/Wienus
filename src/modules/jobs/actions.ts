@@ -9,7 +9,8 @@ import { findPublishedAt } from './pipeline/findPublishedAt';
 import { fetchPageText } from '@/modules/core/fetchPage';
 import { modelRefSchema } from '@/modules/core/llm';
 import { createVacancy } from './pipeline/createVacancy';
-import type { ImportResult, VacancyState } from './types';
+import { jobStages } from './types';
+import type { ImportResult, VacancyState, JobStage } from './types';
 
 const inputSchema = z.object({
   id: z.string().min(1),
@@ -119,6 +120,45 @@ export const deleteVacancy = async (id: string) => {
   const vacancyId = z.string().min(1).parse(id);
 
   workspaceDb.delete(vacancies).where(eq(vacancies.id, vacancyId)).run();
+
+  revalidatePath('/jobs');
+};
+
+const stageSchema = z.object({
+  id: z.string().min(1),
+  stage: z.enum(jobStages),
+  nextStepAt: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Дата в формате ГГГГ-ММ-ДД')
+    .nullable(),
+});
+
+export const saveStage = async (
+  id: string,
+  stage: JobStage,
+  nextStepAt: string | null,
+) => {
+  const input = stageSchema.parse({ id, stage, nextStepAt });
+  const now = new Date().toISOString();
+
+  const existing = workspaceDb
+    .select()
+    .from(vacancyState)
+    .where(eq(vacancyState.vacancyId, input.id))
+    .get();
+
+  const values = {
+    stage: input.stage,
+    stageAt: existing?.stage === input.stage ? (existing.stageAt ?? now) : now,
+    nextStepAt: input.nextStepAt,
+    updatedAt: now,
+  };
+
+  workspaceDb
+    .insert(vacancyState)
+    .values({ vacancyId: input.id, ...values })
+    .onConflictDoUpdate({ target: vacancyState.vacancyId, set: values })
+    .run();
 
   revalidatePath('/jobs');
 };

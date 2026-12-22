@@ -127,6 +127,13 @@
       "when": 1797966980754,
       "tag": "0017_dazzling_ultron",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1797967998447,
+      "tag": "0018_minor_giant_girl",
+      "breakpoints": true
     }
   ]
 }
