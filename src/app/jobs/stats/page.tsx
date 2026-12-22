@@ -3,9 +3,25 @@ import { stageLabels, jobStages } from '@/modules/jobs/types';
 import {
   getDailyCounts,
   getMatchValues,
+  getSalaryValues,
   getSourceCounts,
   getStageCounts,
 } from '@/modules/jobs/db/stats';
+import { getProfile } from '@/modules/jobs/db/queries';
+
+const salaryMid = (from: number | null, to: number | null): number | null => {
+  const a = from && from > 0 ? from : null;
+  const b = to && to > 0 ? to : null;
+  if (a === null && b === null) return null;
+  if (a !== null && b !== null) return Math.round((a + b) / 2);
+  return a ?? b;
+};
+
+const quantile = (sorted: number[], p: number) =>
+  sorted[Math.round((sorted.length - 1) * p)];
+
+const money = (value: number, currency: string) =>
+  `${new Intl.NumberFormat('ru-RU').format(value)} ${currency}`;
 
 type PageProps = {
   searchParams: Promise<{ q?: string }>;
@@ -84,6 +100,30 @@ const Page = async ({ searchParams }: PageProps) => {
     .filter((s) => s.total > 0);
   const maxStage = Math.max(...stages.map((s) => s.total), 1);
 
+  const salaryGroups = new Map<string, number[]>();
+  for (const row of getSalaryValues(query)) {
+    const mid = salaryMid(row.salaryFrom, row.salaryTo);
+    if (mid === null) continue;
+    salaryGroups.set(row.currency, [
+      ...(salaryGroups.get(row.currency) ?? []),
+      mid,
+    ]);
+  }
+  const salaries = [...salaryGroups.entries()]
+    .map(([currency, values]) => {
+      const sorted = [...values].sort((a, b) => a - b);
+      return {
+        currency,
+        count: sorted.length,
+        median: quantile(sorted, 0.5),
+        low: quantile(sorted, 0.25),
+        high: quantile(sorted, 0.75),
+      };
+    })
+    .sort((a, b) => b.count - a.count);
+
+  const profile = getProfile();
+  const rub = salaries.find((s) => s.currency === 'RUB');
   return (
     <div className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
@@ -165,6 +205,46 @@ const Page = async ({ searchParams }: PageProps) => {
               />
             ))}
           </div>
+        </>
+      )}
+
+      {salaries.length > 0 && (
+        <>
+          <h2 className="mt-8 mb-3 text-sm font-medium text-black/70 dark:text-white/70">
+            Зарплаты (медиана вилок)
+          </h2>
+          <div className="flex flex-col gap-2">
+            {salaries.map((s) => (
+              <div
+                key={s.currency}
+                className="flex items-baseline gap-3 text-sm"
+              >
+                <span className="font-medium text-black dark:text-white">
+                  {money(s.median, s.currency)}
+                </span>
+                <span className="text-black/60 dark:text-white/60">
+                  {money(s.low, s.currency)} — {money(s.high, s.currency)}
+                </span>
+                <span className="ml-auto text-xs text-black/50 dark:text-white/50">
+                  {s.count} вакансий с вилкой
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {profile.salaryFrom && rub && (
+            <p className="mt-3 text-sm text-black/60 dark:text-white/60">
+              Твой ориентир — {money(profile.salaryFrom, 'RUB')}. Медиана по RUB
+              — {money(rub.median, 'RUB')} (
+              {profile.salaryFrom >= rub.median ? 'выше на ' : 'ниже на '}
+              {Math.abs(
+                Math.round(
+                  ((profile.salaryFrom - rub.median) / rub.median) * 100,
+                ),
+              )}
+              %).
+            </p>
+          )}
         </>
       )}
     </div>

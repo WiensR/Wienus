@@ -45,3 +45,14 @@ export const getMatchValues = (q?: string) =>
     .from(vacancies)
     .where(titleFilter(q))
     .all();
+
+export const getSalaryValues = (q?: string) =>
+  workspaceDb
+    .select({
+      salaryFrom: vacancies.salaryFrom,
+      salaryTo: vacancies.salaryTo,
+      currency: vacancies.currency,
+    })
+    .from(vacancies)
+    .where(titleFilter(q))
+    .all();
