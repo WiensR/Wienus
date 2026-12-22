@@ -24,7 +24,7 @@ type JobsViewProps = {
 const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<JobFilter>('all');
-  const [states, setStates] = useState<Record<string, VacancyState>>({});
+  const [states, setStates] = useState(initialStates);
 
   const getState = (id: string) => states[id] ?? DEFAULT_STATE;
 
