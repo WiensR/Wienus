@@ -34,6 +34,19 @@ const matchesFilter = (state: VacancyState, filter: JobFilter) => {
   return state.reaction === filter;
 };
 
+const matchesQuery = (v: Vacancy, query: string) => {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return true;
+
+  const text = `${v.title} ${v.company} ${v.description ?? ''}`.toLowerCase();
+  return words.every((word) => text.includes(word));
+};
+
+const matchesThresholds = (v: Vacancy, minMatch: number, minTrust: number) => {
+  const matchOk = minMatch === 0 || (v.match ?? -1) >= minMatch;
+  return matchOk && v.trust >= minTrust;
+};
+
 const askHref = (vacancy: Vacancy) => {
   const salary =
     vacancy.salaryFrom || vacancy.salaryTo
@@ -61,6 +74,9 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
   const [filter, setFilter] = useState<JobFilter>('all');
   const [sort, setSort] = useState<'date' | 'match'>('date');
   const [states, setStates] = useState(initialStates);
+  const [query, setQuery] = useState('');
+  const [minMatch, setMinMatch] = useState(0);
+  const [minTrust, setMinTrust] = useState(0);
 
   const getState = (id: string) => states[id] ?? DEFAULT_STATE;
 
@@ -131,7 +147,11 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
 
   const selected = vacancies.find((v) => v.id === selectedId);
   const filtered = vacancies.filter(
-    (v) => v.id === selectedId || matchesFilter(getState(v.id), filter),
+    (v) =>
+      v.id === selectedId ||
+      (matchesFilter(getState(v.id), filter) &&
+        matchesQuery(v, query) &&
+        matchesThresholds(v, minMatch, minTrust)),
   );
   const visible =
     sort === 'match'
@@ -168,6 +188,32 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
         </h2>
         <JobFilters value={filter} onChange={handleFilterChange} />
 
+        <label className="mt-4 flex items-center justify-between gap-2 px-3 text-xs text-black/60 dark:text-white/60">
+          Подходящесть
+          <select
+            value={minMatch}
+            onChange={(e) => setMinMatch(Number(e.target.value))}
+            className="rounded border border-light-200 bg-transparent px-1 py-0.5 text-black/80 dark:border-dark-200 dark:text-white/80"
+          >
+            <option value={0}>любая</option>
+            <option value={40}>от 40</option>
+            <option value={70}>от 70</option>
+          </select>
+        </label>
+
+        <label className="mt-2 flex items-center justify-between gap-2 px-3 text-xs text-black/60 dark:text-white/60">
+          Доверие
+          <select
+            value={minTrust}
+            onChange={(e) => setMinTrust(Number(e.target.value))}
+            className="rounded border border-light-200 bg-transparent px-1 py-0.5 text-black/80 dark:border-dark-200 dark:text-white/80"
+          >
+            <option value={0}>любое</option>
+            <option value={50}>от 50</option>
+            <option value={70}>от 70</option>
+          </select>
+        </label>
+
         <Link
           href="/jobs/profile"
           className="mt-4 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
@@ -193,6 +239,19 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
         >
           Дайджест
         </Link>
+        <Link
+          href="/jobs/stats"
+          className="mt-2 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
+        >
+          Статистика
+        </Link>
+
+        <Link
+          href="/jobs/market"
+          className="mt-2 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
+        >
+          Рынок
+        </Link>
 
         <p className="mt-6 hidden text-xs leading-6 text-black/50 dark:text-white/50 lg:block">
           <kbd>J</kbd> / <kbd>K</kbd> вниз и вверх
@@ -210,6 +269,12 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
           Вакансии ({visible.length})
         </h1>
         <ImportForm onImported={handleImported} />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Поиск: название, компания, описание"
+          className="w-full rounded-lg border border-light-200 bg-transparent px-3 py-2 text-sm text-black placeholder:text-black/40 focus:outline-none dark:border-dark-200 dark:text-white dark:placeholder:text-white/40"
+        />
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -296,19 +361,6 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
           </p>
         )}
       </aside>
-
-      <Link
-        href="/jobs/stats"
-        className="mt-2 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
-      >
-        Статистика
-      </Link>
-      <Link
-        href="/jobs/market"
-        className="mt-2 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
-      >
-        Рынок
-      </Link>
     </div>
   );
 };
