@@ -6,6 +6,8 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import SmallNewsCard from '@/components/Discover/SmallNewsCard';
 import MajorNewsCard from '@/components/Discover/MajorNewsCard';
+import { getChatModel } from '@/modules/core/chatModel';
+import { translateDiscover } from '@/modules/discover/translateAction';
 
 export interface Discover {
   title: string;
@@ -15,26 +17,11 @@ export interface Discover {
 }
 
 const topics: { key: string; display: string }[] = [
-  {
-    display: 'Tech & Science',
-    key: 'tech',
-  },
-  {
-    display: 'Finance',
-    key: 'finance',
-  },
-  {
-    display: 'Art & Culture',
-    key: 'art',
-  },
-  {
-    display: 'Sports',
-    key: 'sports',
-  },
-  {
-    display: 'Entertainment',
-    key: 'entertainment',
-  },
+  { display: 'Технологии и наука', key: 'tech' },
+  { display: 'Финансы', key: 'finance' },
+  { display: 'Искусство и культура', key: 'art' },
+  { display: 'Спорт', key: 'sports' },
+  { display: 'Развлечения', key: 'entertainment' },
 ];
 
 const Page = () => {
@@ -55,12 +42,25 @@ const Page = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message);
+        toast.error(data.message ?? 'Error fetching data');
+        return;
       }
 
-      data.blogs = data.blogs.filter((blog: Discover) => blog.thumbnail);
+      const blogs: Discover[] = data.blogs.filter(
+        (blog: Discover) => blog.thumbnail,
+      );
 
-      setDiscover(data.blogs);
+      setDiscover(blogs);
+
+      try {
+        const translated = await translateDiscover({
+          items: blogs,
+          model: getChatModel(),
+        });
+        setDiscover(translated);
+      } catch (err) {
+        console.warn('Failed to translate discover items:', err);
+      }
     } catch (err: any) {
       console.error('Error fetching data:', err.message);
       toast.error('Error fetching data');
@@ -68,9 +68,8 @@ const Page = () => {
       setLoading(false);
     }
   };
-
   useEffect(() => {
-    fetchArticles(activeTopic);
+    void fetchArticles(activeTopic);
   }, [activeTopic]);
 
   return (
@@ -84,7 +83,7 @@ const Page = () => {
                 className="text-5xl font-normal p-2"
                 style={{ fontFamily: 'PP Editorial, serif' }}
               >
-                Discover
+                Discovery
               </h1>
             </div>
             <div className="flex flex-row items-center space-x-2 overflow-x-auto">
