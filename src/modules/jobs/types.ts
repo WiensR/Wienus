@@ -8,6 +8,8 @@ export type Vacancy = {
   trust: number | null; // 0–100
   publishedAt: string; // ISO-дата
   source: string;
+  url?: string | null;
+  description?: string | null;
 };
 
 export type Reaction = 'none' | 'like' | 'not_fit';
@@ -18,3 +20,7 @@ export type VacancyState = {
 };
 
 export type JobFilter = 'all' | 'unread' | 'like' | 'not_fit';
+
+export type ImportResult =
+  | { ok: true; id: string }
+  | { ok: false; error: string };

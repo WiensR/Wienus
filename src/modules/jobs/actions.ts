@@ -1,10 +1,12 @@
 'use server';
 
+import { eq } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { workspaceDb } from '@/modules/core/db';
-import { vacancyState } from './db/schema';
-import type { VacancyState } from './types';
+import { vacancies, vacancyState } from './db/schema';
+import { parseVacancy } from './pipeline/parseVacancy';
+import type { ImportResult, VacancyState } from './types';
 
 const inputSchema = z.object({
   id: z.string().min(1),
@@ -29,4 +31,81 @@ export const saveVacancyState = async (id: string, state: VacancyState) => {
     .run();
 
   revalidatePath('/jobs');
+};
+
+const isHttpUrl = (value: string) =>
+  /^https?:\/\//.test(value) && URL.canParse(value);
+
+const importSchema = z.object({
+  text: z.string().trim().min(50, 'Текст слишком короткий').max(50000),
+  url: z.string().refine((v) => v === '' || isHttpUrl(v), 'Проверь ссылку'),
+  model: z.object({
+    providerId: z.string().min(1, 'Выбери модель в чате Vane'),
+    key: z.string().min(1, 'Выбери модель в чате Vane'),
+  }),
+});
+
+const normalizeUrl = (raw: string) => {
+  const url = new URL(raw);
+  url.hash = '';
+  if (/(^|\.)hh\.ru$/.test(url.hostname)) url.search = '';
+  return url;
+};
+
+export const importVacancy = async (
+  input: z.infer<typeof importSchema>,
+): Promise<ImportResult> => {
+  const parsed = importSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0].message };
+  }
+
+  const { text, model } = parsed.data;
+  const url = parsed.data.url ? normalizeUrl(parsed.data.url) : null;
+
+  if (url) {
+    const existing = workspaceDb
+      .select({ id: vacancies.id })
+      .from(vacancies)
+      .where(eq(vacancies.url, url.href))
+      .get();
+
+    if (existing) return { ok: false, error: 'Эта вакансия уже добавлена' };
+  }
+
+  try {
+    const data = await parseVacancy(text, model);
+
+    if (!data.isVacancy || !data.title.trim()) {
+      return { ok: false, error: 'Не похоже на текст вакансии' };
+    }
+
+    const id = crypto.randomUUID();
+    const now = new Date().toISOString();
+
+    workspaceDb
+      .insert(vacancies)
+      .values({
+        id,
+        title: data.title.trim(),
+        company: data.company?.trim() || 'Компания не указана',
+        url: url?.href,
+        description: text,
+        salaryFrom: data.salaryFrom && Math.round(data.salaryFrom),
+        salaryTo: data.salaryTo && Math.round(data.salaryTo),
+        source: url?.hostname.replace(/^www\./, '') ?? 'Вручную',
+        publishedAt: now.slice(0, 10),
+        createdAt: now,
+      })
+      .run();
+
+    revalidatePath('/jobs');
+    return { ok: true, id };
+  } catch (err) {
+    console.error('Failed to import vacancy:', err);
+    return {
+      ok: false,
+      error: 'Модель не справилась. Проверь, запущена ли Ollama',
+    };
+  }
 };

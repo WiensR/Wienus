@@ -9,7 +9,7 @@ export const getJobs = () => {
     .select()
     .from(vacancies)
     .leftJoin(vacancyState, eq(vacancyState.vacancyId, vacancies.id))
-    .orderBy(desc(vacancies.publishedAt))
+    .orderBy(desc(vacancies.publishedAt), desc(vacancies.createdAt))
     .all();
 
   const list: Vacancy[] = rows.map((row) => row.vacancies);

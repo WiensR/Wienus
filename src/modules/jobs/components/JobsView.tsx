@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useHotkeys } from '@/modules/core/hooks/useHotkeys';
 import JobCard from './JobCard';
 import JobFilters from './JobFilters';
+import ImportForm from './ImportForm';
 import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
 import { toast } from 'sonner';
 import { saveVacancyState } from '../actions';
@@ -57,6 +58,11 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
     setSelectedId(null);
   };
 
+  const handleImported = (id: string) => {
+    setFilter('all');
+    setSelectedId(id);
+  };
+
   const selected = vacancies.find((v) => v.id === selectedId);
   const visible = vacancies.filter(
     (v) => v.id === selectedId || matchesFilter(getState(v.id), filter),
@@ -102,6 +108,7 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
         <h1 className="text-2xl font-medium text-black dark:text-white">
           Вакансии ({visible.length})
         </h1>
+        <ImportForm onImported={handleImported} />
         {visible.map((v) => (
           <JobCard
             key={v.id}
@@ -128,6 +135,22 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
             <p className="text-sm text-black/60 dark:text-white/60">
               {selected.company}
             </p>
+
+            {selected.url && (
+              <a
+                href={selected.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-sm text-sky-600 hover:underline dark:text-sky-400"
+              >
+                Открыть оригинал
+              </a>
+            )}
+            {selected.description && (
+              <p className="mt-4 max-h-[70vh] overflow-y-auto whitespace-pre-line text-sm text-black/80 dark:text-white/80">
+                {selected.description}
+              </p>
+            )}
           </>
         ) : (
           <p className="text-sm text-black/50 dark:text-white/50">
