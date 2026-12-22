@@ -88,7 +88,23 @@ export const rankNews = async (model: ModelRef): Promise<SaveResult> => {
       });
     }
 
-    const taste;
+    const likedVectors = liked
+      .map((row) => vectors.get(row.id))
+      .filter((vector): vector is number[] => Boolean(vector));
+
+    if (likedVectors.length === 0) {
+      return {
+        ok: false,
+        error: 'Не удалось посчитать эмбеддинги для лайкнутых новостей',
+      };
+    }
+
+    const dislikedVectors = disliked
+      .map((row) => vectors.get(row.id))
+      .filter((vector): vector is number[] => Boolean(vector));
+
+    const taste = buildTaste(likedVectors, dislikedVectors);
+
     for (const row of rows) {
       const vector = vectors.get(row.id);
       if (!vector || vector.length !== taste.length) continue;
