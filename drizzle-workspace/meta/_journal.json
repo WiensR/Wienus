@@ -134,6 +134,13 @@
       "when": 1797967998447,
       "tag": "0018_minor_giant_girl",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1797970065707,
+      "tag": "0019_silly_terror",
+      "breakpoints": true
     }
   ]
 }

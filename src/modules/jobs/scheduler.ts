@@ -7,6 +7,8 @@ import { jobSources, vacancies } from './db/schema';
 import { collectChannel } from './pipeline/collectChannel';
 import { scoreById } from './pipeline/scoreById';
 import { buildJobDigest } from './pipeline/buildJobDigest';
+import { getLatestSnapshotDay } from './market/queries';
+import { snapshotMarket } from './market/snapshot';
 
 const g = globalThis as { __jobsSchedulerStarted?: boolean };
 
@@ -74,6 +76,18 @@ const digestDue = () => {
   if (count > 0) console.log(`Job digest: ${count} вакансий`);
 };
 
+const marketDue = async () => {
+  const today = new Date().toISOString().slice(0, 10);
+  if (getLatestSnapshotDay() === today) return;
+
+  try {
+    const saved = await snapshotMarket();
+    if (saved > 0) console.log(`Market snapshots: ${saved}`);
+  } catch (err) {
+    console.error('Market snapshot failed:', err);
+  }
+};
+
 export const startJobsScheduler = () => {
   if (g.__jobsSchedulerStarted) return;
   g.__jobsSchedulerStarted = true;
@@ -81,10 +95,12 @@ export const startJobsScheduler = () => {
   setTimeout(() => {
     void runIfDue();
     digestDue();
+    void marketDue();
   }, MINUTE);
 
   setInterval(() => {
     void runIfDue();
     digestDue();
+    void marketDue();
   }, 10 * MINUTE);
 };

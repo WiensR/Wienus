@@ -6,7 +6,13 @@ import {
   type MatchDetails,
   type WorkFormat,
 } from '../types';
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import {
+  index,
+  integer,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from 'drizzle-orm/sqlite-core';
 import type { ModelRef } from '@/modules/core/llm';
 
 export const vacancies = sqliteTable(
@@ -85,3 +91,34 @@ export const jobDigests = sqliteTable('job_digests', {
   createdAt: text('created_at').notNull(),
   items: text('items', { mode: 'json' }).$type<JobDigestItem[]>().notNull(),
 });
+
+export const marketWatch = sqliteTable(
+  'market_watch',
+  {
+    id: text('id').primaryKey(),
+    label: text('label').notNull(),
+    keyword: text('keyword').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (table) => [uniqueIndex('market_watch_keyword_idx').on(table.keyword)],
+);
+
+export const marketSnapshots = sqliteTable(
+  'market_snapshots',
+  {
+    id: text('id').primaryKey(),
+    watchId: text('watch_id')
+      .notNull()
+      .references(() => marketWatch.id, { onDelete: 'cascade' }),
+    source: text('source').notNull(),
+    total: integer('total').notNull(),
+    day: text('day').notNull(),
+  },
+  (table) => [
+    uniqueIndex('market_snapshots_unique_idx').on(
+      table.watchId,
+      table.source,
+      table.day,
+    ),
+  ],
+);
