@@ -7,6 +7,8 @@ import { jobSources, vacancies } from './db/schema';
 import { collectChannel } from './pipeline/collectChannel';
 import { scoreById } from './pipeline/scoreById';
 
+const g = globalThis as { __jobsSchedulerStarted?: boolean };
+
 const MINUTE = 60 * 1000;
 const RUN_EVERY = 6 * 60 * MINUTE;
 
@@ -61,6 +63,9 @@ const runIfDue = async () => {
 };
 
 export const startJobsScheduler = () => {
+  if (g.__jobsSchedulerStarted) return;
+  g.__jobsSchedulerStarted = true;
+
   setTimeout(runIfDue, MINUTE);
   setInterval(runIfDue, 10 * MINUTE);
 };

@@ -4,6 +4,8 @@ import { refreshFeed } from './pipeline/refreshFeed';
 import { buildDigest } from './pipeline/buildDigest';
 import { getNewsSettings, saveNewsSettings } from './db/queries';
 
+const g = globalThis as { __newsSchedulerStarted?: boolean };
+
 const MINUTE = 60 * 1000;
 const REFRESH_EVERY = 3 * 60 * MINUTE;
 
@@ -30,6 +32,9 @@ const digestDue = async () => {
 };
 
 export const startNewsScheduler = () => {
+  if (g.__newsSchedulerStarted) return;
+  g.__newsSchedulerStarted = true;
+
   setTimeout(() => {
     void refreshDue();
     void digestDue();
