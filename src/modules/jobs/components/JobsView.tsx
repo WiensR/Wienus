@@ -270,6 +270,13 @@ const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
           </p>
         )}
       </aside>
+
+      <Link
+        href="/jobs/stats"
+        className="mt-2 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
+      >
+        Статистика
+      </Link>
     </div>
   );
 };
