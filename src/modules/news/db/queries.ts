@@ -6,9 +6,11 @@ import {
   desc,
   eq,
   getTableColumns,
+  gte,
   isNotNull,
   isNull,
-  gte,
+  like,
+  or,
 } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type { NewsFeed, NewsItem, NewsView, NewsDigest } from '../types';
@@ -23,8 +25,11 @@ export const getFeeds = (): NewsFeed[] =>
 export const getNews = (
   feedId?: string,
   view: NewsView = 'unread',
-): NewsItem[] =>
-  workspaceDb
+  query = '',
+): NewsItem[] => {
+  const needle = query.replace(/[%_]/g, '').trim();
+
+  return workspaceDb
     .select({ ...getTableColumns(newsItems), feedTitle: newsFeeds.title })
     .from(newsItems)
     .innerJoin(newsFeeds, eq(newsFeeds.id, newsItems.feedId))
@@ -34,11 +39,18 @@ export const getNews = (
         view === 'unread' ? isNull(newsItems.readAt) : undefined,
         view === 'liked' ? eq(newsItems.reaction, 'like') : undefined,
         view === 'saved' ? isNotNull(newsItems.savedAt) : undefined,
+        needle
+          ? or(
+              like(newsItems.title, `%${needle}%`),
+              like(newsItems.text, `%${needle}%`),
+            )
+          : undefined,
       ),
     )
     .orderBy(desc(newsItems.publishedAt))
     .limit(PAGE_SIZE)
     .all();
+};
 
 export const getUnreadCounts = (): Record<string, number> => {
   const rows = workspaceDb

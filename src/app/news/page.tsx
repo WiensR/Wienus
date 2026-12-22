@@ -9,7 +9,7 @@ import { newsHref, parseNewsView } from '@/modules/news/newsHref';
 import type { NewsView } from '@/modules/news/types';
 
 type PageProps = {
-  searchParams: Promise<{ feed?: string; view?: string }>;
+  searchParams: Promise<{ feed?: string; view?: string; q?: string }>;
 };
 
 const linkClass = 'text-sm text-sky-600 hover:underline dark:text-sky-400';
@@ -29,10 +29,11 @@ const emptyText: Record<NewsView, string> = {
 };
 
 const Page = async ({ searchParams }: PageProps) => {
-  const { feed: feedId, view: viewParam } = await searchParams;
+  const { feed: feedId, view: viewParam, q } = await searchParams;
   const view = parseNewsView(viewParam);
+  const query = q?.trim() ?? '';
   const feeds = getFeeds();
-  const news = getNews(feedId, view);
+  const news = getNews(feedId, view, query);
 
   return (
     <div className="mx-auto max-w-2xl pt-6 pb-24">
@@ -56,13 +57,14 @@ const Page = async ({ searchParams }: PageProps) => {
         unread={getUnreadCounts()}
         activeId={feedId}
         view={view}
+        query={query}
       />
 
       <nav className="mb-4 flex flex-wrap gap-2">
         {views.map(({ id, title }) => (
           <Link
             key={id}
-            href={newsHref(feedId, id)}
+            href={newsHref({ feedId, view: id, query })}
             aria-current={id === view ? 'page' : undefined}
             className={cn(
               'rounded-full border px-3 py-1 text-sm',
@@ -82,11 +84,26 @@ const Page = async ({ searchParams }: PageProps) => {
         </form>
       </div>
 
+      <form method="get" action="/news" className="mb-4 flex gap-2">
+        {feedId && <input type="hidden" name="feed" value={feedId} />}
+        {view !== 'unread' && <input type="hidden" name="view" value={view} />}
+        <input
+          type="search"
+          name="q"
+          defaultValue={query}
+          placeholder="Поиск по заголовку и тексту"
+          className="min-w-0 flex-1 rounded-lg border border-light-200 px-3 py-2 text-sm bg-white dark:border-dark-200 dark:bg-dark-200 dark:text-white"
+        />
+        <SubmitButton pendingText="Ищу…">Найти</SubmitButton>
+      </form>
+
       {news.length === 0 && (
         <p className="text-sm text-black/60 dark:text-white/60">
-          {feeds.length === 0
-            ? 'Пока пусто. Добавь тему, сайт или канал на странице подписок.'
-            : emptyText[view]}
+          {query
+            ? `По запросу «${query}» ничего не нашлось.`
+            : feeds.length === 0
+              ? 'Пока пусто. Добавь тему, сайт или канал на странице подписок.'
+              : emptyText[view]}
         </p>
       )}
       <ul className="flex flex-col gap-3">

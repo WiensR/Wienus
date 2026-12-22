@@ -8,9 +8,16 @@ type FeedFilterProps = {
   unread: Record<string, number>;
   activeId?: string;
   view: NewsView;
+  query?: string;
 };
 
-const FeedFilter = ({ feeds, unread, activeId, view }: FeedFilterProps) => {
+const FeedFilter = ({
+  feeds,
+  unread,
+  activeId,
+  view,
+  query,
+}: FeedFilterProps) => {
   const total = Object.values(unread).reduce((sum, count) => sum + count, 0);
 
   const links = [
@@ -23,7 +30,7 @@ const FeedFilter = ({ feeds, unread, activeId, view }: FeedFilterProps) => {
       {links.map(({ id, title, count }) => (
         <Link
           key={id ?? 'all'}
-          href={newsHref(id, view)}
+          href={newsHref({ feedId: id, view, query })}
           aria-current={id === activeId ? 'page' : undefined}
           className={cn(
             'rounded-full border px-3 py-1 text-sm',
