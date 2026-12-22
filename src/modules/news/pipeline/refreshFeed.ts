@@ -33,10 +33,7 @@ const saveItems = (feed: NewsFeed, items: FeedItem[]) => {
       publishedAt: new Date(item.publishedAt).toISOString(),
     }));
 
-  if (rows.length === 0) {
-    if (feed.kind === 'topic') return;
-    throw new Error('No items');
-  }
+  if (rows.length === 0) return;
 
   workspaceDb.insert(newsItems).values(rows).onConflictDoNothing().run();
 };

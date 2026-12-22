@@ -25,14 +25,17 @@ export const searchNews = async (query: string): Promise<FeedItem[]> => {
   const text = await fetchText(`${getSearxngURL()}/search?${params}`);
   const { results } = answerSchema.parse(JSON.parse(text));
 
-  return results.map((result) => {
+  return results.flatMap((result) => {
     const date = Date.parse(result.publishedDate ?? '');
+    if (Number.isNaN(date)) return [];
 
-    return {
-      url: result.url,
-      title: result.title,
-      description: result.content ?? '',
-      publishedAt: new Date(date || Date.now()).toISOString(),
-    };
+    return [
+      {
+        url: result.url,
+        title: result.title,
+        description: result.content ?? '',
+        publishedAt: new Date(date).toISOString(),
+      },
+    ];
   });
 };
