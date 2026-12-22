@@ -1,0 +1,31 @@
+import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+
+export const vacancies = sqliteTable(
+  'vacancies',
+  {
+    id: text('id').primaryKey(),
+    title: text('title').notNull(),
+    company: text('company').notNull(),
+    url: text('url').unique(),
+    description: text('description'),
+    salaryFrom: integer('salary_from'),
+    salaryTo: integer('salary_to'),
+    match: integer('match'),
+    trust: integer('trust'),
+    source: text('source').notNull(),
+    publishedAt: text('published_at').notNull(),
+    createdAt: text('created_at').notNull(),
+  },
+  (table) => [index('vacancies_published_at_idx').on(table.publishedAt)],
+);
+
+export const vacancyState = sqliteTable('vacancy_state', {
+  vacancyId: text('vacancy_id')
+    .primaryKey()
+    .references(() => vacancies.id, { onDelete: 'cascade' }),
+  readAt: text('read_at'),
+  reaction: text('reaction', { enum: ['none', 'like', 'not_fit'] })
+    .notNull()
+    .default('none'),
+  updatedAt: text('updated_at').notNull(),
+});

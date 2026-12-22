@@ -9,5 +9,12 @@ export const register = async () => {
     }
 
     await import('./lib/config/index');
+
+    try {
+      const { bootWorkspace } = await import('./modules/core/boot');
+      bootWorkspace();
+    } catch (error) {
+      console.error('Failed to start workspace:', error);
+    }
   }
 };
