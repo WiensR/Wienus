@@ -49,10 +49,11 @@ const docsSearchAction: ResearchAction<typeof schema> = {
     ) as ResearchBlock | undefined;
 
     if (!researchBlock) throw new Error('Failed to retrieve research block');
+    const perQuery = Math.max(1, Math.floor(MAX_QUERIES / queries.length));
 
-    const docsQueries = queries
-      .flatMap((q) => DOCS_DOMAINS.map((domain) => `site:${domain} ${q}`))
-      .slice(0, MAX_QUERIES);
+    const docsQueries = queries.flatMap((q) =>
+      DOCS_DOMAINS.slice(0, perQuery).map((domain) => `site:${domain} ${q}`),
+    );
 
     const results = await executeSearch({
       llm: additionalConfig.llm,
