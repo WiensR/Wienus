@@ -4,7 +4,7 @@ export type FeedKind = (typeof feedKinds)[number];
 export const newsReactions = ['none', 'like', 'dislike'] as const;
 export type NewsReaction = (typeof newsReactions)[number];
 
-export const newsViews = ['unread', 'all', 'liked', 'saved'] as const;
+export const newsViews = ['unread', 'all', 'ranked', 'liked', 'saved'] as const;
 export type NewsView = (typeof newsViews)[number];
 
 export type NewsFeed = {
@@ -28,6 +28,7 @@ export type NewsItem = {
   readAt: string | null;
   reaction: NewsReaction;
   savedAt: string | null;
+  rank: number | null;
 };
 
 export type DigestItem = {

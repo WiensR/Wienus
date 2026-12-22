@@ -7,6 +7,7 @@ import NewsCard from '@/modules/news/components/NewsCard';
 import { getFeeds, getNews, getUnreadCounts } from '@/modules/news/db/queries';
 import { newsHref, parseNewsView } from '@/modules/news/newsHref';
 import type { NewsView } from '@/modules/news/types';
+import RankButton from '@/modules/news/components/RankButton';
 
 type PageProps = {
   searchParams: Promise<{ feed?: string; view?: string; q?: string }>;
@@ -19,6 +20,7 @@ const views: { id: NewsView; title: string }[] = [
   { id: 'all', title: 'Все' },
   { id: 'liked', title: 'Понравившиеся' },
   { id: 'saved', title: 'Сохранённые' },
+  { id: 'ranked', title: 'По интересам' },
 ];
 
 const emptyText: Record<NewsView, string> = {
@@ -26,6 +28,7 @@ const emptyText: Record<NewsView, string> = {
   all: 'Здесь пока пусто.',
   liked: 'Пока ничего не понравилось.',
   saved: 'Пока ничего не сохранено.',
+  ranked: 'Пока нечего показать. Нажми «Подобрать по интересам».',
 };
 
 const Page = async ({ searchParams }: PageProps) => {
@@ -78,7 +81,8 @@ const Page = async ({ searchParams }: PageProps) => {
         ))}
       </nav>
 
-      <div className="mb-6 flex items-center justify-end">
+      <div className="mb-6 flex items-center justify-end gap-2">
+        <RankButton />
         <form action={markAllRead.bind(null, feedId)}>
           <SubmitButton pendingText="Отмечаю…">Прочитать все</SubmitButton>
         </form>

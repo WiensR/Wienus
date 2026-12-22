@@ -1,4 +1,10 @@
-import { index, sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import {
+  blob,
+  index,
+  sqliteTable,
+  text,
+  integer,
+} from 'drizzle-orm/sqlite-core';
 import { feedKinds, newsReactions, type DigestItem } from '../types';
 
 export const newsFeeds = sqliteTable('news_feeds', {
@@ -22,6 +28,8 @@ export const newsItems = sqliteTable(
     url: text('url').notNull().unique(),
     text: text('text').notNull(),
     imageUrl: text('image_url'),
+    embedding: blob('embedding'),
+    rank: integer('rank'),
     publishedAt: text('published_at').notNull(),
     readAt: text('read_at'),
     reaction: text('reaction', { enum: newsReactions })

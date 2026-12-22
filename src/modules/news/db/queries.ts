@@ -11,6 +11,7 @@ import {
   isNull,
   like,
   or,
+  sql,
 } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
 import type { NewsFeed, NewsItem, NewsView, NewsDigest } from '../types';
@@ -22,6 +23,20 @@ const PAGE_SIZE = 100;
 export const getFeeds = (): NewsFeed[] =>
   workspaceDb.select().from(newsFeeds).orderBy(asc(newsFeeds.title)).all();
 
+const newsColumns = {
+  id: newsItems.id,
+  feedId: newsItems.feedId,
+  title: newsItems.title,
+  url: newsItems.url,
+  text: newsItems.text,
+  imageUrl: newsItems.imageUrl,
+  publishedAt: newsItems.publishedAt,
+  readAt: newsItems.readAt,
+  reaction: newsItems.reaction,
+  savedAt: newsItems.savedAt,
+  rank: newsItems.rank,
+};
+
 export const getNews = (
   feedId?: string,
   view: NewsView = 'unread',
@@ -30,7 +45,7 @@ export const getNews = (
   const needle = query.replace(/[%_]/g, '').trim();
 
   return workspaceDb
-    .select({ ...getTableColumns(newsItems), feedTitle: newsFeeds.title })
+    .select({ ...newsColumns, feedTitle: newsFeeds.title })
     .from(newsItems)
     .innerJoin(newsFeeds, eq(newsFeeds.id, newsItems.feedId))
     .where(
@@ -39,6 +54,7 @@ export const getNews = (
         view === 'unread' ? isNull(newsItems.readAt) : undefined,
         view === 'liked' ? eq(newsItems.reaction, 'like') : undefined,
         view === 'saved' ? isNotNull(newsItems.savedAt) : undefined,
+        view === 'ranked' ? isNotNull(newsItems.rank) : undefined,
         needle
           ? or(
               like(newsItems.title, `%${needle}%`),
@@ -47,7 +63,11 @@ export const getNews = (
           : undefined,
       ),
     )
-    .orderBy(desc(newsItems.publishedAt))
+    .orderBy(
+      ...(view === 'ranked'
+        ? [desc(newsItems.rank), desc(newsItems.publishedAt)]
+        : [desc(newsItems.publishedAt)]),
+    )
     .limit(PAGE_SIZE)
     .all();
 };
@@ -65,7 +85,7 @@ export const getUnreadCounts = (): Record<string, number> => {
 
 export const getDigestCandidates = (since: string, limit: number) =>
   workspaceDb
-    .select({ ...getTableColumns(newsItems), feedTitle: newsFeeds.title })
+    .select({ ...newsColumns, feedTitle: newsFeeds.title })
     .from(newsItems)
     .innerJoin(newsFeeds, eq(newsFeeds.id, newsItems.feedId))
     .where(gte(newsItems.publishedAt, since))
