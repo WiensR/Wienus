@@ -5,13 +5,10 @@ import { workspaceDb } from '@/modules/core/db';
 import { loadEmbeddingModel, type ModelRef } from '@/modules/core/llm';
 import type { SaveResult } from '@/modules/core/types';
 import { newsItems } from '../db/schema';
-import { fromBlob, toBlob } from './embeddings';
+import { fromBlob, itemText, toBlob } from './embeddings';
 
 const BATCH = 16;
 const LIMIT = 500;
-
-const itemText = (title: string, text: string) =>
-  `${title}. ${text.slice(0, 300)}`;
 
 const average = (vectors: number[][]) => {
   const sum = new Array(vectors[0].length).fill(0);

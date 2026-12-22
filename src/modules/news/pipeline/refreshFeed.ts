@@ -6,6 +6,8 @@ import { searchNews } from '@/modules/core/searchNews';
 import { fetchChannelPosts } from '@/modules/core/telegram';
 import { newsFeeds, newsItems } from '../db/schema';
 import type { NewsFeed } from '../types';
+import { getNewsSettings } from '../db/queries';
+import { embedNews } from './embedNews';
 
 const TITLE_LENGTH = 120;
 const TEXT_LENGTH = 1000;
@@ -61,4 +63,14 @@ export const refreshFeed = async (feed: NewsFeed) => {
     .set({ error, checkedAt: new Date().toISOString() })
     .where(eq(newsFeeds.id, feed.id))
     .run();
+
+  const { embedModel } = getNewsSettings();
+
+  if (embedModel) {
+    try {
+      await embedNews(embedModel);
+    } catch (err) {
+      console.warn('Failed to embed news:', err);
+    }
+  }
 };

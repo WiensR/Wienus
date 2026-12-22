@@ -1,0 +1,1 @@
+ALTER TABLE `news_settings` ADD `embed_model` text;

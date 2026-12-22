@@ -4,14 +4,21 @@ import SubmitButton from '@/modules/core/ui/SubmitButton';
 import { markAllRead, refreshNews } from '@/modules/news/actions';
 import FeedFilter from '@/modules/news/components/FeedFilter';
 import NewsCard from '@/modules/news/components/NewsCard';
-import { getFeeds, getNews, getUnreadCounts } from '@/modules/news/db/queries';
 import { newsHref, parseNewsView } from '@/modules/news/newsHref';
 import type { NewsView } from '@/modules/news/types';
 import RankButton from '@/modules/news/components/RankButton';
+import EmbedAuto from '@/modules/news/components/EmbedAuto';
+import {
+  getFeeds,
+  getNews,
+  getNewsSettings,
+  getUnreadCounts,
+} from '@/modules/news/db/queries';
 
 type PageProps = {
   searchParams: Promise<{ feed?: string; view?: string; q?: string }>;
 };
+const { embedModel } = getNewsSettings();
 
 const linkClass = 'text-sm text-sky-600 hover:underline dark:text-sky-400';
 
@@ -86,6 +93,10 @@ const Page = async ({ searchParams }: PageProps) => {
         <form action={markAllRead.bind(null, feedId)}>
           <SubmitButton pendingText="Отмечаю…">Прочитать все</SubmitButton>
         </form>
+      </div>
+
+      <div className="mb-4">
+        <EmbedAuto initialEnabled={embedModel !== null} />
       </div>
 
       <form method="get" action="/news" className="mb-4 flex gap-2">

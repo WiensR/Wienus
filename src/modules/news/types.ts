@@ -1,3 +1,5 @@
+import type { ModelRef } from '@/modules/core/llm';
+
 export const feedKinds = ['rss', 'telegram', 'topic'] as const;
 export type FeedKind = (typeof feedKinds)[number];
 
@@ -43,4 +45,10 @@ export type NewsDigest = {
   id: string;
   createdAt: string;
   items: DigestItem[];
+};
+
+export type NewsSettings = {
+  digestModel: ModelRef | null;
+  lastDigestAt: string | null;
+  embedModel: ModelRef | null;
 };

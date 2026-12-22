@@ -50,4 +50,5 @@ export const newsSettings = sqliteTable('news_settings', {
   id: integer('id').primaryKey(),
   digestModel: text('digest_model'),
   lastDigestAt: text('last_digest_at'),
+  embedModel: text('embed_model'),
 });

@@ -9,3 +9,6 @@ export const fromBlob = (blob: Uint8Array) =>
       blob.buffer.slice(blob.byteOffset, blob.byteOffset + blob.byteLength),
     ),
   );
+
+export const itemText = (title: string, text: string) =>
+  `${title}. ${text.slice(0, 300)}`;

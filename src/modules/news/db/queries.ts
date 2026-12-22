@@ -14,7 +14,13 @@ import {
   sql,
 } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
-import type { NewsFeed, NewsItem, NewsView, NewsDigest } from '../types';
+import type {
+  NewsFeed,
+  NewsItem,
+  NewsView,
+  NewsDigest,
+  NewsSettings,
+} from '../types';
 import { newsDigests, newsFeeds, newsItems, newsSettings } from './schema';
 import { ModelRef } from '@/modules/core/llm';
 
@@ -101,10 +107,7 @@ export const getLatestDigest = (): NewsDigest | null =>
     .limit(1)
     .get() ?? null;
 
-export const getNewsSettings = (): {
-  digestModel: ModelRef | null;
-  lastDigestAt: string | null;
-} => {
+export const getNewsSettings = (): NewsSettings => {
   const row = workspaceDb.select().from(newsSettings).get();
 
   return {
@@ -112,12 +115,16 @@ export const getNewsSettings = (): {
       ? (JSON.parse(row.digestModel) as ModelRef)
       : null,
     lastDigestAt: row?.lastDigestAt ?? null,
+    embedModel: row?.embedModel
+      ? (JSON.parse(row.embedModel) as ModelRef)
+      : null,
   };
 };
 
 export const saveNewsSettings = (values: {
   digestModel?: string | null;
   lastDigestAt?: string | null;
+  embedModel?: string | null;
 }) =>
   workspaceDb
     .insert(newsSettings)
