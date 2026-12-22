@@ -6,6 +6,7 @@ import { getJobSettings, saveJobSettings } from './db/queries';
 import { jobSources, vacancies } from './db/schema';
 import { collectChannel } from './pipeline/collectChannel';
 import { scoreById } from './pipeline/scoreById';
+import { buildJobDigest } from './pipeline/buildJobDigest';
 
 const g = globalThis as { __jobsSchedulerStarted?: boolean };
 
@@ -62,10 +63,28 @@ const runIfDue = async () => {
   }
 };
 
+const DAY = 24 * 60 * MINUTE;
+
+const digestDue = () => {
+  const { lastDigestAt } = getJobSettings();
+  if (lastDigestAt && Date.now() - Date.parse(lastDigestAt) < DAY) return;
+
+  const count = buildJobDigest();
+  saveJobSettings({ lastDigestAt: new Date().toISOString() });
+  if (count > 0) console.log(`Job digest: ${count} вакансий`);
+};
+
 export const startJobsScheduler = () => {
   if (g.__jobsSchedulerStarted) return;
   g.__jobsSchedulerStarted = true;
 
-  setTimeout(runIfDue, MINUTE);
-  setInterval(runIfDue, 10 * MINUTE);
+  setTimeout(() => {
+    void runIfDue();
+    digestDue();
+  }, MINUTE);
+
+  setInterval(() => {
+    void runIfDue();
+    digestDue();
+  }, 10 * MINUTE);
 };

@@ -1,6 +1,7 @@
 import {
   currencies,
   sourceKinds,
+  type JobDigestItem,
   type MatchDetails,
   type WorkFormat,
 } from '../types';
@@ -67,9 +68,16 @@ export const jobSettings = sqliteTable('job_settings', {
   model: text('model', { mode: 'json' }).$type<ModelRef>(),
   lastRunAt: text('last_run_at'),
   lastRunInfo: text('last_run_info'),
+  lastDigestAt: text('last_digest_at'),
 });
 
 export const jobSeen = sqliteTable('job_seen', {
   url: text('url').primaryKey(),
   seenAt: text('seen_at').notNull(),
+});
+
+export const jobDigests = sqliteTable('job_digests', {
+  id: text('id').primaryKey(),
+  createdAt: text('created_at').notNull(),
+  items: text('items', { mode: 'json' }).$type<JobDigestItem[]>().notNull(),
 });

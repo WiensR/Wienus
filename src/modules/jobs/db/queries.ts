@@ -1,13 +1,20 @@
 import 'server-only';
-import { desc, eq } from 'drizzle-orm';
+import { and, desc, eq, gte } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
-import type { JobSource, Profile, Vacancy, VacancyState } from '../types';
+import type {
+  JobSource,
+  Profile,
+  Vacancy,
+  VacancyState,
+  JobDigest,
+} from '../types';
 import {
   jobProfile,
   jobSettings,
   jobSources,
   vacancies,
   vacancyState,
+  jobDigests,
 } from './schema';
 import { calcTrust } from '../pipeline/calcTrust';
 
@@ -70,6 +77,7 @@ export const getJobSettings = () =>
     model: null,
     lastRunAt: null,
     lastRunInfo: null,
+    lastDigestAt: null,
   };
 
 export const saveJobSettings = (
@@ -80,3 +88,33 @@ export const saveJobSettings = (
     .values({ id: 1, ...values })
     .onConflictDoUpdate({ target: jobSettings.id, set: values })
     .run();
+
+export const DIGEST_THRESHOLD = 40;
+
+export const getDigestCandidates = (since: string) =>
+  workspaceDb
+    .select({
+      vacancyId: vacancies.id,
+      title: vacancies.title,
+      company: vacancies.company,
+      match: vacancies.match,
+      url: vacancies.url,
+    })
+    .from(vacancies)
+    .where(
+      and(
+        gte(vacancies.createdAt, since),
+        gte(vacancies.match, DIGEST_THRESHOLD),
+      ),
+    )
+    .orderBy(desc(vacancies.match))
+    .limit(10)
+    .all();
+
+export const getLatestJobDigest = (): JobDigest | null =>
+  workspaceDb
+    .select()
+    .from(jobDigests)
+    .orderBy(desc(jobDigests.createdAt))
+    .limit(1)
+    .get() ?? null;

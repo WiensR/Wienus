@@ -80,3 +80,17 @@ export type JobSource = {
   checkedAt: string | null;
   isDue: boolean; // пора проверить вручную
 };
+
+export type JobDigestItem = {
+  vacancyId: string;
+  title: string;
+  company: string;
+  match: number;
+  url: string | null;
+};
+
+export type JobDigest = {
+  id: string;
+  createdAt: string;
+  items: JobDigestItem[];
+};
