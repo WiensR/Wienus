@@ -1,0 +1,27 @@
+import { index, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { feedKinds } from '../types';
+
+export const newsFeeds = sqliteTable('news_feeds', {
+  id: text('id').primaryKey(),
+  kind: text('kind', { enum: feedKinds }).notNull(),
+  title: text('title').notNull(),
+  url: text('url').notNull().unique(),
+  error: text('error'),
+  checkedAt: text('checked_at'),
+  createdAt: text('created_at').notNull(),
+});
+
+export const newsItems = sqliteTable(
+  'news_items',
+  {
+    id: text('id').primaryKey(),
+    feedId: text('feed_id')
+      .notNull()
+      .references(() => newsFeeds.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    url: text('url').notNull().unique(),
+    text: text('text').notNull(),
+    publishedAt: text('published_at').notNull(),
+  },
+  (table) => [index('news_items_published_at_idx').on(table.publishedAt)],
+);

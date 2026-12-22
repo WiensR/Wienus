@@ -10,6 +10,7 @@ import {
   Settings,
   Plus,
   ArrowLeft,
+  Newspaper,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSelectedLayoutSegments } from 'next/navigation';
@@ -55,6 +56,12 @@ const Sidebar = ({ children }: { children: React.ReactNode }) => {
       href: '/jobs',
       active: segments.includes('jobs'),
       label: 'Jobs',
+    },
+    {
+      icon: Newspaper,
+      href: '/news',
+      active: segments.includes('news'),
+      label: 'News',
     },
   ];
 
