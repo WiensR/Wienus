@@ -85,6 +85,13 @@
       "when": 1797959016711,
       "tag": "0011_volatile_justice",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1797959775034,
+      "tag": "0012_uneven_grandmaster",
+      "breakpoints": true
     }
   ]
 }

@@ -8,10 +8,11 @@ import {
   getTableColumns,
   isNotNull,
   isNull,
+  gte,
 } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
-import type { NewsFeed, NewsItem, NewsView } from '../types';
-import { newsFeeds, newsItems } from './schema';
+import type { NewsFeed, NewsItem, NewsView, NewsDigest } from '../types';
+import { newsDigests, newsFeeds, newsItems } from './schema';
 
 const PAGE_SIZE = 100;
 
@@ -48,3 +49,21 @@ export const getUnreadCounts = (): Record<string, number> => {
 
   return Object.fromEntries(rows.map((row) => [row.feedId, row.count]));
 };
+
+export const getDigestCandidates = (since: string, limit: number) =>
+  workspaceDb
+    .select({ ...getTableColumns(newsItems), feedTitle: newsFeeds.title })
+    .from(newsItems)
+    .innerJoin(newsFeeds, eq(newsFeeds.id, newsItems.feedId))
+    .where(gte(newsItems.publishedAt, since))
+    .orderBy(desc(newsItems.publishedAt))
+    .limit(limit)
+    .all();
+
+export const getLatestDigest = (): NewsDigest | null =>
+  workspaceDb
+    .select()
+    .from(newsDigests)
+    .orderBy(desc(newsDigests.createdAt))
+    .limit(1)
+    .get() ?? null;

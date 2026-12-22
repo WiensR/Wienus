@@ -1,5 +1,5 @@
 import { index, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { feedKinds, newsReactions } from '../types';
+import { feedKinds, newsReactions, type DigestItem } from '../types';
 
 export const newsFeeds = sqliteTable('news_feeds', {
   id: text('id').primaryKey(),
@@ -31,3 +31,9 @@ export const newsItems = sqliteTable(
   },
   (table) => [index('news_items_published_at_idx').on(table.publishedAt)],
 );
+
+export const newsDigests = sqliteTable('news_digests', {
+  id: text('id').primaryKey(),
+  createdAt: text('created_at').notNull(),
+  items: text('items', { mode: 'json' }).$type<DigestItem[]>().notNull(),
+});

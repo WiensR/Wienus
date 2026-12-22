@@ -43,6 +43,9 @@ const Page = async ({ searchParams }: PageProps) => {
         <Link href="/news/feeds" className={linkClass}>
           Подписки ({feeds.length})
         </Link>
+        <Link href="/news/digest" className={linkClass}>
+          Дайджест
+        </Link>
         <form action={refreshNews}>
           <SubmitButton pendingText="Обновляю…">Обновить</SubmitButton>
         </form>

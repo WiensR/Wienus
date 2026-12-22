@@ -29,3 +29,17 @@ export type NewsItem = {
   reaction: NewsReaction;
   savedAt: string | null;
 };
+
+export type DigestItem = {
+  itemId: string;
+  title: string;
+  url: string;
+  feedTitle: string;
+  note: string;
+};
+
+export type NewsDigest = {
+  id: string;
+  createdAt: string;
+  items: DigestItem[];
+};
