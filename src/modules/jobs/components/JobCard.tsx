@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { ThumbsUp, X } from 'lucide-react';
-import type { Reaction, Vacancy, VacancyState } from '../types';
+import type { Reaction, Vacancy, VacancyState, Currency } from '../types';
 
 type JobCardProps = {
   vacancy: Vacancy;
@@ -11,11 +11,24 @@ type JobCardProps = {
   onReact: (reaction: Reaction) => void;
 };
 
-const formatSalary = (from?: number | null, to?: number | null) => {
+const currencySymbols: Record<Currency, string> = {
+  RUB: '₽',
+  USD: '$',
+  EUR: '€',
+  KZT: '₸',
+  BYN: 'Br',
+};
+
+const formatSalary = (
+  currency: Currency,
+  from?: number | null,
+  to?: number | null,
+) => {
   const fmt = (n: number) => n.toLocaleString('ru-RU');
-  if (from && to) return `${fmt(from)} – ${fmt(to)} ₽`;
-  if (from) return `от ${fmt(from)} ₽`;
-  if (to) return `до ${fmt(to)} ₽`;
+  const symbol = currencySymbols[currency];
+  if (from && to) return `${fmt(from)} – ${fmt(to)} ${symbol}`;
+  if (from) return `от ${fmt(from)} ${symbol}`;
+  if (to) return `до ${fmt(to)} ${symbol}`;
   return 'Вилка не указана';
 };
 
@@ -38,6 +51,7 @@ const JobCard = ({
     company,
     salaryFrom,
     salaryTo,
+    currency,
     match,
     trust,
     publishedAt,
@@ -90,7 +104,7 @@ const JobCard = ({
       </div>
 
       <p className="mt-2 text-sm text-black/80 dark:text-white/80">
-        {formatSalary(salaryFrom, salaryTo)}
+        {formatSalary(currency, salaryFrom, salaryTo)}
       </p>
 
       <div className="mt-3 flex items-center gap-3 text-xs text-black/50 dark:text-white/50">

@@ -7,6 +7,7 @@ import { workspaceDb } from '@/modules/core/db';
 import { vacancies, vacancyState } from './db/schema';
 import { parseVacancy } from './pipeline/parseVacancy';
 import type { ImportResult, VacancyState } from './types';
+import { fetchPageText } from '@/modules/core/fetchPage';
 
 const inputSchema = z.object({
   id: z.string().min(1),
@@ -37,7 +38,7 @@ const isHttpUrl = (value: string) =>
   /^https?:\/\//.test(value) && URL.canParse(value);
 
 const importSchema = z.object({
-  text: z.string().trim().min(50, 'Текст слишком короткий').max(50000),
+  text: z.string().trim().max(50000, 'Текст слишком длинный'),
   url: z.string().refine((v) => v === '' || isHttpUrl(v), 'Проверь ссылку'),
   model: z.object({
     providerId: z.string().min(1, 'Выбери модель в чате Vane'),
@@ -60,7 +61,7 @@ export const importVacancy = async (
     return { ok: false, error: parsed.error.issues[0].message };
   }
 
-  const { text, model } = parsed.data;
+  const { model } = parsed.data;
   const url = parsed.data.url ? normalizeUrl(parsed.data.url) : null;
 
   if (url) {
@@ -73,11 +74,28 @@ export const importVacancy = async (
     if (existing) return { ok: false, error: 'Эта вакансия уже добавлена' };
   }
 
+  let text = parsed.data.text;
+
+  if (!text && url) {
+    const pageText = await fetchPageText(url.href);
+    if (!pageText) {
+      return { ok: false, error: 'Сайт не отдал страницу. Вставь текст' };
+    }
+    text = pageText.slice(0, 50000);
+  }
+
+  if (text.length < 50) {
+    return { ok: false, error: 'Нужна ссылка или текст от 50 символов' };
+  }
+
   try {
     const data = await parseVacancy(text, model);
 
     if (!data.isVacancy || !data.title.trim()) {
-      return { ok: false, error: 'Не похоже на текст вакансии' };
+      return {
+        ok: false,
+        error: 'Вакансия не нашлась. Вставь её текст целиком',
+      };
     }
 
     const id = crypto.randomUUID();
@@ -93,6 +111,7 @@ export const importVacancy = async (
         description: text,
         salaryFrom: data.salaryFrom && Math.round(data.salaryFrom),
         salaryTo: data.salaryTo && Math.round(data.salaryTo),
+        currency: data.currency ?? 'RUB',
         source: url?.hostname.replace(/^www\./, '') ?? 'Вручную',
         publishedAt: now.slice(0, 10),
         createdAt: now,
@@ -108,4 +127,12 @@ export const importVacancy = async (
       error: 'Модель не справилась. Проверь, запущена ли Ollama',
     };
   }
+};
+
+export const deleteVacancy = async (id: string) => {
+  const vacancyId = z.string().min(1).parse(id);
+
+  workspaceDb.delete(vacancies).where(eq(vacancies.id, vacancyId)).run();
+
+  revalidatePath('/jobs');
 };

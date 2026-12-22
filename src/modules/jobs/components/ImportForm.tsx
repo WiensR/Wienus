@@ -67,17 +67,16 @@ const ImportForm = ({ onImported }: ImportFormProps) => {
       <input
         type="url"
         aria-label="Ссылка на вакансию"
-        placeholder="Ссылка (необязательно)"
+        placeholder="Ссылка на вакансию"
         value={url}
         onChange={(e) => setUrl(e.target.value)}
         disabled={isPending}
         className={fieldClass}
       />
       <textarea
-        required
         rows={8}
         aria-label="Текст вакансии"
-        placeholder="Вставь текст вакансии целиком"
+        placeholder="Текст вакансии, если сайт не открывается по ссылке"
         value={text}
         onChange={(e) => setText(e.target.value)}
         disabled={isPending}

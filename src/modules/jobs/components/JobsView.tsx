@@ -7,7 +7,7 @@ import JobFilters from './JobFilters';
 import ImportForm from './ImportForm';
 import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
 import { toast } from 'sonner';
-import { saveVacancyState } from '../actions';
+import { deleteVacancy, saveVacancyState } from '../actions';
 
 const DEFAULT_STATE: VacancyState = { isRead: false, reaction: 'none' };
 
@@ -61,6 +61,17 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
   const handleImported = (id: string) => {
     setFilter('all');
     setSelectedId(id);
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!window.confirm('Удалить вакансию вместе с отметками?')) return;
+
+    try {
+      await deleteVacancy(id);
+      setSelectedId(null);
+    } catch {
+      toast.error('Не удалось удалить вакансию');
+    }
   };
 
   const selected = vacancies.find((v) => v.id === selectedId);
@@ -151,6 +162,13 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
                 {selected.description}
               </p>
             )}
+            <button
+              type="button"
+              onClick={() => handleDelete(selected.id)}
+              className="mt-4 text-sm text-red-600 hover:underline dark:text-red-400"
+            >
+              Удалить
+            </button>
           </>
         ) : (
           <p className="text-sm text-black/50 dark:text-white/50">

@@ -1,0 +1,1 @@
+ALTER TABLE `vacancies` ADD `currency` text DEFAULT 'RUB' NOT NULL;

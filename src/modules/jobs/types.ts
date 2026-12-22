@@ -1,3 +1,6 @@
+export const currencies = ['RUB', 'USD', 'EUR', 'KZT', 'BYN'] as const;
+export type Currency = (typeof currencies)[number];
+
 export type Vacancy = {
   id: string;
   title: string;
@@ -10,6 +13,7 @@ export type Vacancy = {
   source: string;
   url?: string | null;
   description?: string | null;
+  currency: Currency;
 };
 
 export type Reaction = 'none' | 'like' | 'not_fit';
