@@ -8,6 +8,7 @@ import {
   getStageCounts,
 } from '@/modules/jobs/db/stats';
 import { getProfile } from '@/modules/jobs/db/queries';
+import { cn } from '@/lib/utils';
 
 const salaryMid = (from: number | null, to: number | null): number | null => {
   const a = from && from > 0 ? from : null;
@@ -151,6 +152,36 @@ const Page = async ({ searchParams }: PageProps) => {
           Показать
         </button>
       </form>
+
+      {profile.skills.length > 0 && (
+        <div className="mb-6 flex flex-wrap gap-2">
+          <Link
+            href="/jobs/stats"
+            className={cn(
+              'rounded-full border px-3 py-1 text-sm',
+              query === ''
+                ? 'border-sky-600 bg-sky-600 text-white'
+                : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
+            )}
+          >
+            Все
+          </Link>
+          {profile.skills.slice(0, 6).map((skill) => (
+            <Link
+              key={skill}
+              href={`/jobs/stats?q=${encodeURIComponent(skill)}`}
+              className={cn(
+                'rounded-full border px-3 py-1 text-sm',
+                query.toLowerCase() === skill.toLowerCase()
+                  ? 'border-sky-600 bg-sky-600 text-white'
+                  : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
+              )}
+            >
+              {skill}
+            </Link>
+          ))}
+        </div>
+      )}
 
       <h2 className="mb-3 text-sm font-medium text-black/70 dark:text-white/70">
         Вакансии по дням (30 дней, всего{' '}
