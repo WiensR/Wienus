@@ -1,5 +1,6 @@
-import { currencies, type WorkFormat } from '../types';
+import { currencies, type MatchDetails, type WorkFormat } from '../types';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+
 export const vacancies = sqliteTable(
   'vacancies',
   {
@@ -12,6 +13,7 @@ export const vacancies = sqliteTable(
     salaryTo: integer('salary_to'),
     currency: text('currency', { enum: currencies }).notNull().default('RUB'),
     match: integer('match'),
+    matchDetails: text('match_details', { mode: 'json' }).$type<MatchDetails>(),
     trust: integer('trust'),
     source: text('source').notNull(),
     publishedAt: text('published_at').notNull(),

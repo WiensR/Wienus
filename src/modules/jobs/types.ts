@@ -1,6 +1,19 @@
 export const currencies = ['RUB', 'USD', 'EUR', 'KZT', 'BYN'] as const;
 export type Currency = (typeof currencies)[number];
 
+export const fits = ['yes', 'partial', 'no'] as const;
+
+export type Requirement = {
+  name: string;
+  important: boolean;
+  fit: (typeof fits)[number];
+};
+
+export type MatchDetails = {
+  requirements: Requirement[];
+  minuses: string[];
+};
+
 export type Vacancy = {
   id: string;
   title: string;
@@ -13,6 +26,7 @@ export type Vacancy = {
   source: string;
   url?: string | null;
   description?: string | null;
+  matchDetails?: MatchDetails | null;
   currency: Currency;
 };
 

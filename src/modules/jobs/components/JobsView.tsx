@@ -6,6 +6,7 @@ import { useHotkeys } from '@/modules/core/hooks/useHotkeys';
 import JobCard from './JobCard';
 import JobFilters from './JobFilters';
 import ImportForm from './ImportForm';
+import MatchBlock from './MatchBlock';
 import type { JobFilter, Reaction, Vacancy, VacancyState } from '../types';
 import { toast } from 'sonner';
 import { deleteVacancy, saveVacancyState } from '../actions';
@@ -165,6 +166,7 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
                 Открыть оригинал
               </a>
             )}
+            <MatchBlock key={selected.id} vacancy={selected} />
             {selected.description && (
               <p className="mt-4 max-h-[70vh] overflow-y-auto whitespace-pre-line text-sm text-black/80 dark:text-white/80">
                 {selected.description}
