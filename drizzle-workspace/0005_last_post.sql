@@ -1,0 +1,1 @@
+ALTER TABLE `job_sources` ADD `last_post_id` integer DEFAULT 0 NOT NULL;

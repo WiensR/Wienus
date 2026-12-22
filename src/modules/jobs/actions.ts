@@ -5,11 +5,11 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { workspaceDb } from '@/modules/core/db';
 import { vacancies, vacancyState } from './db/schema';
-import { parseVacancy } from './pipeline/parseVacancy';
 import { findPublishedAt } from './pipeline/findPublishedAt';
-import { NO_COMPANY, type ImportResult, type VacancyState } from './types';
 import { fetchPageText } from '@/modules/core/fetchPage';
 import { modelRefSchema } from '@/modules/core/llm';
+import { createVacancy } from './pipeline/createVacancy';
+import type { ImportResult, VacancyState } from './types';
 
 const inputSchema = z.object({
   id: z.string().min(1),
@@ -60,7 +60,6 @@ export const importVacancy = async (
     return { ok: false, error: parsed.error.issues[0].message };
   }
 
-  const { model } = parsed.data;
   const url = parsed.data.url ? normalizeUrl(parsed.data.url) : null;
 
   if (url) {
@@ -88,34 +87,22 @@ export const importVacancy = async (
   }
 
   try {
-    const data = await parseVacancy(text, model);
+    const id = await createVacancy(
+      {
+        text,
+        url: url?.href,
+        source: url?.hostname.replace(/^www\./, '') ?? 'Вручную',
+        publishedAt: findPublishedAt(text) ?? new Date().toISOString(),
+      },
+      parsed.data.model,
+    );
 
-    if (!data.isVacancy || !data.title.trim()) {
+    if (!id) {
       return {
         ok: false,
         error: 'Вакансия не нашлась. Вставь её текст целиком',
       };
     }
-
-    const id = crypto.randomUUID();
-    const now = new Date().toISOString();
-
-    workspaceDb
-      .insert(vacancies)
-      .values({
-        id,
-        title: data.title.trim(),
-        company: data.company?.trim() || NO_COMPANY,
-        url: url?.href,
-        description: text,
-        salaryFrom: data.salaryFrom && Math.round(data.salaryFrom),
-        salaryTo: data.salaryTo && Math.round(data.salaryTo),
-        currency: data.currency ?? 'RUB',
-        source: url?.hostname.replace(/^www\./, '') ?? 'Вручную',
-        publishedAt: findPublishedAt(text) ?? now.slice(0, 10),
-        createdAt: now,
-      })
-      .run();
 
     revalidatePath('/jobs');
     return { ok: true, id };

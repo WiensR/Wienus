@@ -3,12 +3,13 @@ import SourceForm from '@/modules/jobs/components/SourceForm';
 import SourceItem from '@/modules/jobs/components/SourceItem';
 import { getSources } from '@/modules/jobs/db/queries';
 import type { SourceKind } from '@/modules/jobs/types';
+import CollectButton from '@/modules/jobs/components/CollectButton';
 
 const GROUPS: { kind: SourceKind; title: string; hint: string }[] = [
   {
     kind: 'telegram',
     title: 'Публичные каналы',
-    hint: 'Их будем читать автоматически',
+    hint: 'Читаем последние посты и ищем вакансии',
   },
   {
     kind: 'manual',
@@ -33,6 +34,8 @@ const Page = () => {
       </h1>
 
       <SourceForm />
+
+      <CollectButton sources={sources.filter((s) => s.kind === 'telegram')} />
 
       {GROUPS.map((group) => {
         const items = sources.filter((s) => s.kind === group.kind);

@@ -68,6 +68,10 @@ export type SaveResult = { ok: true } | { ok: false; error: string };
 export const sourceKinds = ['telegram', 'manual'] as const;
 export type SourceKind = (typeof sourceKinds)[number];
 
+export type CollectResult =
+  | { ok: true; added: number }
+  | { ok: false; error: string };
+
 export type JobSource = {
   id: string;
   kind: SourceKind;

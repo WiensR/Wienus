@@ -55,4 +55,5 @@ export const jobSources = sqliteTable('job_sources', {
   url: text('url').notNull().unique(),
   checkedAt: text('checked_at'),
   createdAt: text('created_at').notNull(),
+  lastPostId: integer('last_post_id').notNull().default(0),
 });
