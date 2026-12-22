@@ -4,6 +4,7 @@ import { refreshFeed } from './pipeline/refreshFeed';
 import { buildDigest } from './pipeline/buildDigest';
 import { getNewsSettings, saveNewsSettings } from './db/queries';
 import { getModelSettings } from '@/modules/core/modelSettings';
+import { rankNews } from './pipeline/rankNews';
 
 const g = globalThis as { __newsSchedulerStarted?: boolean };
 
@@ -17,6 +18,19 @@ const refreshDue = async () => {
   );
 
   for (const feed of due) await refreshFeed(feed);
+
+  return due.length;
+};
+
+const rankDue = async (refreshed: number) => {
+  if (refreshed === 0) return;
+
+  const { embedModel } = getNewsSettings();
+  const model = embedModel ?? getModelSettings().embeddingModel;
+  if (!model) return;
+
+  const result = await rankNews(model);
+  if (!result.ok) console.warn('Auto rank skipped:', result.error);
 };
 
 const DAY = 24 * 60 * MINUTE;
@@ -37,12 +51,12 @@ export const startNewsScheduler = () => {
   g.__newsSchedulerStarted = true;
 
   setTimeout(() => {
-    void refreshDue();
+    void refreshDue().then(rankDue);
     void digestDue();
   }, MINUTE);
 
   setInterval(() => {
-    void refreshDue();
+    void refreshDue().then(rankDue);
     void digestDue();
   }, 10 * MINUTE);
 };
