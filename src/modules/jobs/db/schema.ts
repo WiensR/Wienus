@@ -1,4 +1,4 @@
-import { currencies } from '../types';
+import { currencies, type WorkFormat } from '../types';
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 export const vacancies = sqliteTable(
   'vacancies',
@@ -28,5 +28,15 @@ export const vacancyState = sqliteTable('vacancy_state', {
   reaction: text('reaction', { enum: ['none', 'like', 'not_fit'] })
     .notNull()
     .default('none'),
+  updatedAt: text('updated_at').notNull(),
+});
+
+export const jobProfile = sqliteTable('job_profile', {
+  id: integer('id').primaryKey(),
+  resume: text('resume').notNull(),
+  skills: text('skills', { mode: 'json' }).$type<string[]>().notNull(),
+  salaryFrom: integer('salary_from'),
+  formats: text('formats', { mode: 'json' }).$type<WorkFormat[]>().notNull(),
+  notes: text('notes').notNull(),
   updatedAt: text('updated_at').notNull(),
 });

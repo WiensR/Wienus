@@ -28,3 +28,16 @@ export type JobFilter = 'all' | 'unread' | 'like' | 'not_fit';
 export type ImportResult =
   | { ok: true; id: string }
   | { ok: false; error: string };
+
+export const workFormats = ['remote', 'hybrid', 'office'] as const;
+export type WorkFormat = (typeof workFormats)[number];
+
+export type Profile = {
+  resume: string;
+  skills: string[];
+  salaryFrom: number | null;
+  formats: WorkFormat[];
+  notes: string;
+};
+
+export type SaveResult = { ok: true } | { ok: false; error: string };

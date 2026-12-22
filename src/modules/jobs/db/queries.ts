@@ -1,8 +1,8 @@
 import 'server-only';
 import { desc, eq } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
-import type { Vacancy, VacancyState } from '../types';
-import { vacancies, vacancyState } from './schema';
+import type { Profile, Vacancy, VacancyState } from '../types';
+import { jobProfile, vacancies, vacancyState } from './schema';
 
 export const getJobs = () => {
   const rows = workspaceDb
@@ -26,3 +26,14 @@ export const getJobs = () => {
 
   return { vacancies: list, states };
 };
+
+const emptyProfile: Profile = {
+  resume: '',
+  skills: [],
+  salaryFrom: null,
+  formats: [],
+  notes: '',
+};
+
+export const getProfile = (): Profile =>
+  workspaceDb.select().from(jobProfile).get() ?? emptyProfile;

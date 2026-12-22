@@ -2,9 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Loader2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { importVacancy } from '../actions';
-
-const fieldClass =
-  'w-full rounded-lg border border-light-200 bg-light-primary px-3 py-2 text-sm text-black placeholder:text-black/40 focus:outline-none focus:border-sky-500 dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40';
+import { fieldClass } from '@/modules/core/ui/fieldClass';
 
 type ImportFormProps = {
   onImported: (id: string) => void;

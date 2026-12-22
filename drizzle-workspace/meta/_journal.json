@@ -15,6 +15,13 @@
       "when": 1797900886357,
       "tag": "0001_currency",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797902138465,
+      "tag": "0002_profile",
+      "breakpoints": true
     }
   ]
 }

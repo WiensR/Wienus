@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useHotkeys } from '@/modules/core/hooks/useHotkeys';
 import JobCard from './JobCard';
 import JobFilters from './JobFilters';
@@ -105,6 +106,13 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
           Фильтры
         </h2>
         <JobFilters value={filter} onChange={handleFilterChange} />
+
+        <Link
+          href="/jobs/profile"
+          className="mt-4 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
+        >
+          Мой профиль
+        </Link>
 
         <p className="mt-6 hidden text-xs leading-6 text-black/50 dark:text-white/50 lg:block">
           <kbd>J</kbd> / <kbd>K</kbd> вниз и вверх
