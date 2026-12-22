@@ -64,3 +64,15 @@ export type SkillsResult =
   | { ok: false; error: string };
 
 export type SaveResult = { ok: true } | { ok: false; error: string };
+
+export const sourceKinds = ['telegram', 'manual'] as const;
+export type SourceKind = (typeof sourceKinds)[number];
+
+export type JobSource = {
+  id: string;
+  kind: SourceKind;
+  title: string;
+  url: string;
+  checkedAt: string | null;
+  isDue: boolean; // пора проверить вручную
+};

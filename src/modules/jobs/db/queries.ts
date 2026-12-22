@@ -1,8 +1,8 @@
 import 'server-only';
 import { desc, eq } from 'drizzle-orm';
 import { workspaceDb } from '@/modules/core/db';
-import type { Profile, Vacancy, VacancyState } from '../types';
-import { jobProfile, vacancies, vacancyState } from './schema';
+import type { JobSource, Profile, Vacancy, VacancyState } from '../types';
+import { jobProfile, jobSources, vacancies, vacancyState } from './schema';
 import { calcTrust } from '../pipeline/calcTrust';
 
 export const getJobs = () => {
@@ -41,3 +41,19 @@ const emptyProfile: Profile = {
 
 export const getProfile = (): Profile =>
   workspaceDb.select().from(jobProfile).get() ?? emptyProfile;
+
+const CHECK_EVERY = 7 * 24 * 60 * 60 * 1000;
+
+export const getSources = (): JobSource[] =>
+  workspaceDb
+    .select()
+    .from(jobSources)
+    .orderBy(desc(jobSources.createdAt))
+    .all()
+    .map((source) => ({
+      ...source,
+      isDue:
+        source.kind === 'manual' &&
+        (source.checkedAt === null ||
+          Date.now() - Date.parse(source.checkedAt) >= CHECK_EVERY),
+    }));

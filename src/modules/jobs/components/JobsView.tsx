@@ -24,9 +24,10 @@ const matchesFilter = (state: VacancyState, filter: JobFilter) => {
 type JobsViewProps = {
   vacancies: Vacancy[];
   initialStates: Record<string, VacancyState>;
+  dueSources: number;
 };
 
-const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
+const JobsView = ({ vacancies, initialStates, dueSources }: JobsViewProps) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<JobFilter>('all');
   const [sort, setSort] = useState<'date' | 'match'>('date');
@@ -120,6 +121,18 @@ const JobsView = ({ vacancies, initialStates }: JobsViewProps) => {
           className="mt-4 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
         >
           Мой профиль
+        </Link>
+
+        <Link
+          href="/jobs/sources"
+          className="mt-2 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
+        >
+          Источники
+          {dueSources > 0 && (
+            <span className="ml-2 rounded-full bg-yellow-500/15 px-2 py-0.5 text-xs text-yellow-700 dark:text-yellow-400">
+              проверить: {dueSources}
+            </span>
+          )}
         </Link>
 
         <p className="mt-6 hidden text-xs leading-6 text-black/50 dark:text-white/50 lg:block">
