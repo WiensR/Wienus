@@ -2,10 +2,13 @@ import Link from 'next/link';
 import ModelRegistry from '@/lib/models/registry';
 import ModelSettingsForm from '@/modules/core/ui/ModelSettingsForm';
 import { getModelSettings } from '@/modules/core/modelSettings';
+import TelegramForm from '@/modules/core/ui/TelegramForm';
+import { getNotifySettings } from '@/modules/core/notify/settings';
 
 const Page = async () => {
   const providers = await new ModelRegistry().getActiveProviders();
   const { chatModel, embeddingModel } = getModelSettings();
+  const { telegramToken, telegramChatId } = getNotifySettings();
 
   return (
     <div className="mx-auto max-w-2xl pt-6 pb-24">
@@ -35,6 +38,20 @@ const Page = async () => {
           initialEmbeddingModel={embeddingModel}
         />
       )}
+      <div className="mt-10 border-t border-light-200 pt-6 dark:border-dark-200">
+        <h2 className="mb-2 text-lg font-medium text-black dark:text-white">
+          Уведомления в Telegram
+        </h2>
+        <p className="mb-3 text-sm text-black/50 dark:text-white/50">
+          Бот пришлёт новые вакансии с оценкой от 70 и напомнит, если пора
+          связаться. Создай бота у @BotFather, вставь токен, напиши боту /start
+          и нажми «Узнать chat id».
+        </p>
+        <TelegramForm
+          initialToken={telegramToken ?? ''}
+          initialChatId={telegramChatId ?? ''}
+        />
+      </div>
       <div className="mt-10 border-t border-light-200 pt-6 dark:border-dark-200">
         <h2 className="mb-2 text-lg font-medium text-black dark:text-white">
           Резервная копия

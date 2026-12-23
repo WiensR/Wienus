@@ -10,6 +10,7 @@ import { buildJobDigest } from './pipeline/buildJobDigest';
 import { getLatestSnapshotDay } from './market/queries';
 import { snapshotMarket } from './market/snapshot';
 import { getModelSettings } from '@/modules/core/modelSettings';
+import { notifyJobs } from './notifyDue';
 
 const g = globalThis as { __jobsSchedulerStarted?: boolean };
 
@@ -97,11 +98,13 @@ export const startJobsScheduler = () => {
     void runIfDue();
     digestDue();
     void marketDue();
+    void notifyJobs();
   }, MINUTE);
 
   setInterval(() => {
     void runIfDue();
     digestDue();
     void marketDue();
+    void notifyJobs();
   }, 10 * MINUTE);
 };
