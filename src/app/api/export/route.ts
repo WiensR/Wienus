@@ -1,5 +1,5 @@
 import { workspaceDb } from '@/modules/core/db';
-import { wsSettings } from '@/modules/core/db/schema';
+import { notifySettings, wsSettings } from '@/modules/core/db/schema';
 import {
   newsDigests,
   newsFeeds,
@@ -30,6 +30,7 @@ export const GET = async () => {
     exportedAt: new Date().toISOString(),
     core: {
       settings: workspaceDb.select().from(wsSettings).all(),
+      notify: workspaceDb.select().from(notifySettings).all(),
     },
     news: {
       feeds: workspaceDb.select().from(newsFeeds).all(),

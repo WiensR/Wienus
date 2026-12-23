@@ -7,6 +7,7 @@ export type NotifySettings = {
   telegramChatId: string | null;
   lastJobNotifyAt: string | null;
   lastDueNotifyAt: string | null;
+  lastUpdateId: number | null;
 };
 
 export const getNotifySettings = (): NotifySettings => {
@@ -17,9 +18,9 @@ export const getNotifySettings = (): NotifySettings => {
     telegramChatId: row?.telegramChatId ?? null,
     lastJobNotifyAt: row?.lastJobNotifyAt ?? null,
     lastDueNotifyAt: row?.lastDueNotifyAt ?? null,
+    lastUpdateId: row?.lastUpdateId ?? null,
   };
 };
-
 export const saveNotifySettings = (values: Partial<NotifySettings>) =>
   workspaceDb
     .insert(notifySettings)

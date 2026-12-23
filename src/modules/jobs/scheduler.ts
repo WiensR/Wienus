@@ -11,6 +11,7 @@ import { getLatestSnapshotDay } from './market/queries';
 import { snapshotMarket } from './market/snapshot';
 import { getModelSettings } from '@/modules/core/modelSettings';
 import { notifyJobs } from './notifyDue';
+import { pollCommands } from '@/modules/core/notify/commands';
 
 const g = globalThis as { __jobsSchedulerStarted?: boolean };
 
@@ -107,4 +108,8 @@ export const startJobsScheduler = () => {
     void marketDue();
     void notifyJobs();
   }, 10 * MINUTE);
+
+  setInterval(() => {
+    void pollCommands();
+  }, 15 * 1000);
 };

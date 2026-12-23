@@ -51,3 +51,37 @@ export const detectChatId = async (token: string): Promise<string | null> => {
   }
   return null;
 };
+
+export type BotUpdate = {
+  updateId: number;
+  chatId: string | null;
+  text: string | null;
+};
+
+type RawUpdate = {
+  update_id: number;
+  message?: { chat?: { id?: number }; text?: string };
+  edited_message?: { chat?: { id?: number }; text?: string };
+};
+
+export const getUpdates = async (
+  token: string,
+  offset?: number,
+): Promise<BotUpdate[]> => {
+  const updates = await call<RawUpdate[]>(token, 'getUpdates', {
+    limit: 20,
+    timeout: 0,
+    ...(offset ? { offset } : {}),
+  });
+
+  return updates.map((update) => {
+    const message = update.message ?? update.edited_message;
+    const id = message?.chat?.id;
+
+    return {
+      updateId: update.update_id,
+      chatId: id !== undefined ? String(id) : null,
+      text: message?.text ?? null,
+    };
+  });
+};

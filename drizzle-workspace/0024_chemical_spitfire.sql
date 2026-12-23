@@ -1,0 +1,1 @@
+ALTER TABLE `notify_settings` ADD `last_update_id` integer;

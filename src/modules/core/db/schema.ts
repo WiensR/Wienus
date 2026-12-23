@@ -11,4 +11,5 @@ export const notifySettings = sqliteTable('notify_settings', {
   telegramChatId: text('telegram_chat_id'),
   lastJobNotifyAt: text('last_job_notify_at'),
   lastDueNotifyAt: text('last_due_notify_at'),
+  lastUpdateId: integer('last_update_id'),
 });

@@ -169,6 +169,13 @@
       "when": 1798048531479,
       "tag": "0023_open_stellaris",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1798049154271,
+      "tag": "0024_chemical_spitfire",
+      "breakpoints": true
     }
   ]
 }
