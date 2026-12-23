@@ -22,26 +22,42 @@ import { calcTrust } from '../pipeline/calcTrust';
 
 export const getJobs = () => {
   const rows = workspaceDb
-    .select()
+    .select({
+      id: vacancies.id,
+      title: vacancies.title,
+      company: vacancies.company,
+      url: vacancies.url,
+      description: vacancies.description,
+      salaryFrom: vacancies.salaryFrom,
+      salaryTo: vacancies.salaryTo,
+      currency: vacancies.currency,
+      match: vacancies.match,
+      matchDetails: vacancies.matchDetails,
+      trust: vacancies.trust,
+      source: vacancies.source,
+      publishedAt: vacancies.publishedAt,
+      createdAt: vacancies.createdAt,
+      state: vacancyState,
+    })
     .from(vacancies)
     .leftJoin(vacancyState, eq(vacancyState.vacancyId, vacancies.id))
     .orderBy(desc(vacancies.publishedAt), desc(vacancies.createdAt))
     .all();
 
-  const list: Vacancy[] = rows.map((row) => ({
-    ...row.vacancies,
-    ...calcTrust(row.vacancies),
+  const list: Vacancy[] = rows.map(({ state: _state, ...vacancy }) => ({
+    ...vacancy,
+    ...calcTrust(vacancy),
   }));
   const states: Record<string, VacancyState> = {};
 
   rows.forEach((row) => {
-    if (!row.vacancy_state) return;
+    if (!row.state) return;
 
-    states[row.vacancies.id] = {
-      isRead: row.vacancy_state.readAt !== null,
-      reaction: row.vacancy_state.reaction,
-      stage: row.vacancy_state.stage,
-      nextStepAt: row.vacancy_state.nextStepAt,
+    states[row.id] = {
+      isRead: row.state.readAt !== null,
+      reaction: row.state.reaction,
+      stage: row.state.stage,
+      nextStepAt: row.state.nextStepAt,
     };
   });
 

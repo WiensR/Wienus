@@ -8,6 +8,7 @@ import {
   type CompanySource,
 } from '../types';
 import {
+  blob,
   index,
   integer,
   sqliteTable,
@@ -29,6 +30,7 @@ export const vacancies = sqliteTable(
     currency: text('currency', { enum: currencies }).notNull().default('RUB'),
     match: integer('match'),
     matchDetails: text('match_details', { mode: 'json' }).$type<MatchDetails>(),
+    embedding: blob('embedding'),
     trust: integer('trust'),
     source: text('source').notNull(),
     publishedAt: text('published_at').notNull(),

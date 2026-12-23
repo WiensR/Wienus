@@ -54,7 +54,25 @@ export const GET = async () => {
       settings: workspaceDb.select().from(newsSettings).all(),
     },
     jobs: {
-      vacancies: workspaceDb.select().from(vacancies).all(),
+      vacancies: workspaceDb
+        .select({
+          id: vacancies.id,
+          title: vacancies.title,
+          company: vacancies.company,
+          url: vacancies.url,
+          description: vacancies.description,
+          salaryFrom: vacancies.salaryFrom,
+          salaryTo: vacancies.salaryTo,
+          currency: vacancies.currency,
+          match: vacancies.match,
+          matchDetails: vacancies.matchDetails,
+          trust: vacancies.trust,
+          source: vacancies.source,
+          publishedAt: vacancies.publishedAt,
+          createdAt: vacancies.createdAt,
+        })
+        .from(vacancies)
+        .all(),
       states: workspaceDb.select().from(vacancyState).all(),
       events: workspaceDb.select().from(vacancyEvents).all(),
       profile: workspaceDb.select().from(jobProfile).all(),

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useHotkeys } from '@/modules/core/hooks/useHotkeys';
 import JobCard from './JobCard';
@@ -24,6 +24,7 @@ import StageBlock from './StageBlock';
 import EventLog from './EventLog';
 import CompanyBlock from './CompanyBlock';
 import { normalizeCompany } from '../company/normalize';
+import { searchVacancies } from '../searchActions';
 
 const DEFAULT_STATE: VacancyState = {
   isRead: false,
@@ -39,14 +40,14 @@ const matchesFilter = (state: VacancyState, filter: JobFilter) => {
   return state.reaction === filter;
 };
 
-const matchesQuery = (v: Vacancy, query: string) => {
+const matchesQuery = (v: Vacancy, query: string, skip = false) => {
+  if (skip) return true;
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return true;
 
   const text = `${v.title} ${v.company} ${v.description ?? ''}`.toLowerCase();
   return words.every((word) => text.includes(word));
 };
-
 const matchesThresholds = (v: Vacancy, minMatch: number, minTrust: number) => {
   const matchOk = minMatch === 0 || (v.match ?? -1) >= minMatch;
   return matchOk && v.trust >= minTrust;
@@ -100,7 +101,10 @@ const JobsView = ({
   const [minMatch, setMinMatch] = useState(0);
   const [minTrust, setMinTrust] = useState(0);
   const [minSalary, setMinSalary] = useState(0);
-
+  const [semanticHits, setSemanticHits] = useState<
+    { id: string; score: number }[] | null
+  >(null);
+  const [semanticPending, startSemantic] = useTransition();
   const getState = (id: string) => states[id] ?? DEFAULT_STATE;
 
   const updateState = async (id: string, patch: Partial<VacancyState>) => {
@@ -175,17 +179,48 @@ const JobsView = ({
     }
   };
 
+  const handleSemantic = () => {
+    if (semanticHits) {
+      setSemanticHits(null);
+      return;
+    }
+
+    startSemantic(async () => {
+      try {
+        const result = await searchVacancies({ query });
+        if (!result.ok) {
+          toast.error(result.error);
+          return;
+        }
+        setSemanticHits(result.hits);
+        if (result.hits.length === 0) toast.info('Ничего похожего не нашлось');
+      } catch {
+        toast.error('Сервер не ответил, попробуй ещё раз');
+      }
+    });
+  };
+
+  const semanticScores = semanticHits
+    ? new Map(semanticHits.map((hit) => [hit.id, hit.score]))
+    : null;
+
   const selected = vacancies.find((v) => v.id === selectedId);
   const filtered = vacancies.filter(
     (v) =>
       v.id === selectedId ||
       (matchesFilter(getState(v.id), filter) &&
-        matchesQuery(v, query) &&
+        matchesQuery(v, query, semanticScores !== null) &&
         matchesThresholds(v, minMatch, minTrust) &&
-        matchesSalary(v, minSalary)),
+        matchesSalary(v, minSalary) &&
+        (!semanticScores || semanticScores.has(v.id))),
   );
-  const visible =
-    sort === 'match'
+
+  const visible = semanticScores
+    ? [...filtered].sort(
+        (a, b) =>
+          (semanticScores.get(b.id) ?? 0) - (semanticScores.get(a.id) ?? 0),
+      )
+    : sort === 'match'
       ? [...filtered].sort((a, b) => (b.match ?? -1) - (a.match ?? -1))
       : filtered;
 
@@ -314,12 +349,31 @@ const JobsView = ({
           Вакансии ({visible.length})
         </h1>
         <ImportForm onImported={handleImported} />
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Поиск: название, компания, описание"
-          className="w-full rounded-lg border border-light-200 bg-transparent px-3 py-2 text-sm text-black placeholder:text-black/40 focus:outline-none dark:border-dark-200 dark:text-white dark:placeholder:text-white/40"
-        />
+        <div className="flex gap-2">
+          <input
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSemanticHits(null);
+            }}
+            placeholder="Поиск: название, компания, описание"
+            className="min-w-0 flex-1 rounded-lg border border-light-200 bg-transparent px-3 py-2 text-sm text-black placeholder:text-black/40 focus:outline-none dark:border-dark-200 dark:text-white dark:placeholder:text-white/40"
+          />
+          <button
+            type="button"
+            onClick={handleSemantic}
+            disabled={
+              semanticPending || (!semanticHits && query.trim().length < 2)
+            }
+            className={
+              semanticHits
+                ? 'rounded-lg border border-sky-600 bg-sky-600 px-3 py-2 text-sm text-white'
+                : 'rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200'
+            }
+          >
+            {semanticPending ? 'Ищу…' : semanticHits ? 'Сбросить' : 'По смыслу'}
+          </button>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
