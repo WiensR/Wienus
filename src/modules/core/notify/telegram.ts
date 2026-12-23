@@ -22,7 +22,12 @@ const call = async <T>(
   return data.result as T;
 };
 
-export const sendTelegramMessage = async (text: string) => {
+export type InlineButton = { text: string; url: string };
+
+export const sendTelegramMessage = async (
+  text: string,
+  buttons: InlineButton[] = [],
+) => {
   const { telegramToken, telegramChatId } = getNotifySettings();
   if (!telegramToken || !telegramChatId) return false;
 
@@ -30,6 +35,9 @@ export const sendTelegramMessage = async (text: string) => {
     chat_id: telegramChatId,
     text,
     disable_web_page_preview: true,
+    ...(buttons.length > 0
+      ? { reply_markup: { inline_keyboard: buttons.map((b) => [b]) } }
+      : {}),
   });
   return true;
 };

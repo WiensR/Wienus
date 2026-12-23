@@ -28,6 +28,7 @@ export const notifyJobs = async () => {
           title: vacancies.title,
           company: vacancies.company,
           nextStepAt: vacancyState.nextStepAt,
+          url: vacancies.url,
         })
         .from(vacancyState)
         .innerJoin(vacancies, eq(vacancies.id, vacancyState.vacancyId))
@@ -43,7 +44,15 @@ export const notifyJobs = async () => {
         const lines = due
           .slice(0, 10)
           .map((r) => `• ${r.title} — ${r.company} (${r.nextStepAt})`);
-        await sendTelegramMessage(`Пора связаться:\n${lines.join('\n')}`);
+        const buttons = due
+          .flatMap((r) =>
+            r.url ? [{ text: r.title.slice(0, 60), url: r.url }] : [],
+          )
+          .slice(0, 10);
+        await sendTelegramMessage(
+          `Пора связаться:\n${lines.join('\n')}`,
+          buttons,
+        );
       }
 
       saveNotifySettings({
@@ -61,6 +70,7 @@ export const notifyJobs = async () => {
         title: vacancies.title,
         company: vacancies.company,
         match: vacancies.match,
+        url: vacancies.url,
       })
       .from(vacancies)
       .where(
@@ -75,8 +85,14 @@ export const notifyJobs = async () => {
       const lines = fresh
         .slice(0, 10)
         .map((v) => `• ${v.title} — ${v.company} (${v.match}%)`);
+      const buttons = fresh
+        .flatMap((v) =>
+          v.url ? [{ text: v.title.slice(0, 60), url: v.url }] : [],
+        )
+        .slice(0, 10);
       await sendTelegramMessage(
         `Новые подходящие вакансии:\n${lines.join('\n')}`,
+        buttons,
       );
       saveNotifySettings({
         lastJobNotifyAt: new Date(now).toISOString(),
