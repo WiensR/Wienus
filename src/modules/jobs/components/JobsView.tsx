@@ -333,6 +333,13 @@ const JobsView = ({
           Рынок
         </Link>
 
+        <Link
+          href="/jobs/companies"
+          className="mt-2 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
+        >
+          Компании
+        </Link>
+
         <p className="mt-6 hidden text-xs leading-6 text-black/50 dark:text-white/50 lg:block">
           <kbd>J</kbd> / <kbd>K</kbd> вниз и вверх
           <br />

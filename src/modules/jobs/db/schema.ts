@@ -146,3 +146,15 @@ export const companies = sqliteTable('companies', {
   sources: text('sources', { mode: 'json' }).$type<CompanySource[]>().notNull(),
   fetchedAt: text('fetched_at').notNull(),
 });
+
+export const companyLeads = sqliteTable('company_leads', {
+  id: text('id').primaryKey(),
+  domain: text('domain').notNull().unique(),
+  url: text('url').notNull(),
+  title: text('title').notNull(),
+  snippet: text('snippet').notNull().default(''),
+  query: text('query'),
+  fit: integer('fit'),
+  fitNote: text('fit_note'),
+  createdAt: text('created_at').notNull(),
+});

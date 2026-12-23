@@ -132,3 +132,18 @@ export type CompanyInfo = {
   sources: CompanySource[];
   fetchedAt: string;
 };
+
+export type CompanyLead = {
+  title: string;
+  url: string;
+  snippet: string;
+  source: string;
+};
+
+export type ChannelLead = {
+  username: string;
+  url: string;
+  title: string;
+  snippet: string;
+  already: boolean;
+};

@@ -2,6 +2,8 @@ import 'server-only';
 import { workspaceDb } from '@/modules/core/db';
 import { companies } from '../db/schema';
 import type { CompanyInfo } from '../types';
+import { desc } from 'drizzle-orm';
+import { companyLeads } from '../db/schema';
 
 export const getCompanies = (): Record<string, CompanyInfo> =>
   Object.fromEntries(
@@ -19,3 +21,10 @@ export const getCompanies = (): Record<string, CompanyInfo> =>
         } satisfies CompanyInfo,
       ]),
   );
+
+export const getLeads = () =>
+  workspaceDb
+    .select()
+    .from(companyLeads)
+    .orderBy(desc(companyLeads.createdAt))
+    .all();

@@ -11,13 +11,13 @@ import {
   useState,
 } from 'react';
 import crypto from 'crypto';
-import { useParams, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { getSuggestions } from '../actions';
 import { MinimalProvider } from '../models/types';
 import { getAutoMediaSearch } from '../config/clientRegistry';
 import { applyPatch } from 'rfc6902';
 import { Widget } from '@/components/ChatWindow';
+import { useParams, usePathname, useSearchParams } from 'next/navigation';
 
 export type Section = {
   message: Message;
@@ -271,7 +271,8 @@ export const ChatProvider = ({ children }: { children: React.ReactNode }) => {
   const params: { chatId: string } = useParams();
 
   const searchParams = useSearchParams();
-  const initialMessage = searchParams.get('q');
+  const pathname = usePathname();
+  const initialMessage = pathname === '/' ? searchParams.get('q') : null;
 
   const [chatId, setChatId] = useState<string | undefined>(params.chatId);
   const [newChatCreated, setNewChatCreated] = useState(false);

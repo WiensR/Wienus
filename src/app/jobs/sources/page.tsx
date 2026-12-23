@@ -6,6 +6,7 @@ import type { SourceKind } from '@/modules/jobs/types';
 import CollectButton from '@/modules/jobs/components/CollectButton';
 import AutoCollect from '@/modules/jobs/components/AutoCollect';
 import { getJobSettings, getSources } from '@/modules/jobs/db/queries';
+import FindChannels from '@/modules/jobs/components/FindChannels';
 
 const GROUPS: { kind: SourceKind; title: string; hint: string }[] = [
   {
@@ -43,6 +44,8 @@ const Page = () => {
       </h1>
 
       <LinkForm saveAction={addSource} />
+
+      <FindChannels />
 
       <CollectButton sources={sources.filter((s) => s.kind !== 'manual')} />
 
