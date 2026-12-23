@@ -2,16 +2,69 @@ use_default_settings: true
 
 general:
   instance_name: 'searxng'
+  contact_url: 'http://localhost:8080'
 
 search:
+  default_lang: "ru"
   autocomplete: 'google'
   formats:
     - html
     - json
+  max_page: 2
 
 server:
-  secret_key: 'a2fb23f1b02e6ee83875b09826990de0f6bd908b6638e8c10277d415f6ab852b' # Is overwritten by ${SEARXNG_SECRET}
+  secret_key: '...'   # ОСТАВЬ СВОЙ
+
+outgoing:
+  request_timeout: 4.0
 
 engines:
-  - name: wolframalpha
+  # --- RU
+  - name: yandex
     disabled: false
+    language: ru
+    weight: 1.5
+  - name: yandex images
+    disabled: false
+
+  # --- мир
+  - name: duckduckgo web
+    disabled: true
+    weight: 0.7
+  - name: yahoo
+    disabled: false
+    weight: 0.7
+    timeout: 6.0
+  - name: seznam
+    disabled: false
+    weight: 0.7
+
+  # --- не отвечают: выключены
+  - name: qwant
+    disabled: true
+  - name: yep
+    disabled: true
+  - name: bing
+    disabled: true
+  - name: google
+    disabled: true
+  - name: google cse
+    disabled: true
+  - name: google news
+    disabled: true
+  - name: brave
+    disabled: true
+  - name: duckduckgo
+    disabled: true
+  - name: duckduckgo images
+    disabled: true
+  - name: duckduckgo videos
+    disabled: true
+  - name: duckduckgo news
+    disabled: true
+  - name: reuters
+    disabled: true
+  - name: wolframalpha
+    disabled: true
+  - name: yandex music
+    disabled: true
