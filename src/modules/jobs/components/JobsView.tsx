@@ -52,6 +52,14 @@ const matchesThresholds = (v: Vacancy, minMatch: number, minTrust: number) => {
   return matchOk && v.trust >= minTrust;
 };
 
+const matchesSalary = (v: Vacancy, minSalary: number) => {
+  if (minSalary === 0) return true;
+  if (v.currency !== 'RUB') return false;
+
+  const top = v.salaryTo ?? v.salaryFrom;
+  return typeof top === 'number' && top >= minSalary;
+};
+
 const askHref = (vacancy: Vacancy) => {
   const salary =
     vacancy.salaryFrom || vacancy.salaryTo
@@ -91,6 +99,7 @@ const JobsView = ({
   const [query, setQuery] = useState('');
   const [minMatch, setMinMatch] = useState(0);
   const [minTrust, setMinTrust] = useState(0);
+  const [minSalary, setMinSalary] = useState(0);
 
   const getState = (id: string) => states[id] ?? DEFAULT_STATE;
 
@@ -172,7 +181,8 @@ const JobsView = ({
       v.id === selectedId ||
       (matchesFilter(getState(v.id), filter) &&
         matchesQuery(v, query) &&
-        matchesThresholds(v, minMatch, minTrust)),
+        matchesThresholds(v, minMatch, minTrust) &&
+        matchesSalary(v, minSalary)),
   );
   const visible =
     sort === 'match'
@@ -234,7 +244,21 @@ const JobsView = ({
             <option value={70}>от 70</option>
           </select>
         </label>
-
+        <label className="mt-2 flex items-center justify-between gap-2 px-3 text-xs text-black/60 dark:text-white/60">
+          Зарплата от
+          <select
+            value={minSalary}
+            onChange={(e) => setMinSalary(Number(e.target.value))}
+            className="rounded border border-light-200 bg-transparent px-1 py-0.5 text-black/80 dark:border-dark-200 dark:text-white/80"
+          >
+            <option value={0}>любая</option>
+            <option value={50000}>50 тыс.</option>
+            <option value={100000}>100 тыс.</option>
+            <option value={150000}>150 тыс.</option>
+            <option value={200000}>200 тыс.</option>
+            <option value={250000}>250 тыс.</option>
+          </select>
+        </label>
         <Link
           href="/jobs/profile"
           className="mt-4 block px-3 text-sm text-sky-600 hover:underline dark:text-sky-400"
