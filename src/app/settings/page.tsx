@@ -35,6 +35,22 @@ const Page = async () => {
           initialEmbeddingModel={embeddingModel}
         />
       )}
+      <div className="mt-10 border-t border-light-200 pt-6 dark:border-dark-200">
+        <h2 className="mb-2 text-lg font-medium text-black dark:text-white">
+          Резервная копия
+        </h2>
+        <p className="mb-3 text-sm text-black/50 dark:text-white/50">
+          JSON со всеми данными кабинета: источники, вакансии, воронка, новости,
+          дайджесты, компании, рынок. Векторы эмбеддингов не выгружаются — они
+          пересчитаются сами при следующем ранжировании.
+        </p>
+        <a
+          href="/api/export"
+          className="inline-block rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+        >
+          Скачать JSON
+        </a>
+      </div>
     </div>
   );
 };
