@@ -19,6 +19,7 @@ import {
   vacancyEvents,
   vacancyState,
 } from '@/modules/jobs/db/schema';
+import { researchReports } from '@/modules/research/db/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,6 +32,9 @@ export const GET = async () => {
     core: {
       settings: workspaceDb.select().from(wsSettings).all(),
       notify: workspaceDb.select().from(notifySettings).all(),
+    },
+    research: {
+      reports: workspaceDb.select().from(researchReports).all(),
     },
     news: {
       feeds: workspaceDb.select().from(newsFeeds).all(),

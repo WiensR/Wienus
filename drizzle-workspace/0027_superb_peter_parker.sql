@@ -1,0 +1,1 @@
+ALTER TABLE `research_reports` ADD `mode` text DEFAULT 'quality' NOT NULL;

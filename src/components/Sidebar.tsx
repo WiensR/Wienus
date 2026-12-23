@@ -11,6 +11,7 @@ import {
   Plus,
   ArrowLeft,
   Newspaper,
+  FlaskConical,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSelectedLayoutSegments } from 'next/navigation';
@@ -87,6 +88,12 @@ const Sidebar = ({
       label: 'News',
       badge: counts?.newsUnread ?? 0,
       badgeTone: 'normal',
+    },
+    {
+      icon: FlaskConical,
+      href: '/research',
+      active: segments.includes('research'),
+      label: 'Research',
     },
   ];
 

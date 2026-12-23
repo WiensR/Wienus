@@ -183,6 +183,20 @@
       "when": 1798049837048,
       "tag": "0025_condemned_colonel_america",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1798050993065,
+      "tag": "0026_purple_sentinels",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1798051786235,
+      "tag": "0027_superb_peter_parker",
+      "breakpoints": true
     }
   ]
 }
