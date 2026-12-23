@@ -2,10 +2,11 @@
 
 import { z } from 'zod';
 import { modelRefSchema } from '@/modules/core/llm';
+import { getModelSettings } from '@/modules/core/modelSettings';
 import { translateItems } from './translate';
 
 const inputSchema = z.object({
-  model: modelRefSchema,
+  model: modelRefSchema.optional(),
   items: z.array(
     z.object({
       url: z.string(),
@@ -24,5 +25,8 @@ export const translateDiscover = async (
     throw new Error(parsed.error.issues[0].message);
   }
 
-  return translateItems(parsed.data.items, parsed.data.model);
+  const model = parsed.data.model ?? getModelSettings().chatModel;
+  if (!model) return parsed.data.items;
+
+  return translateItems(parsed.data.items, model);
 };

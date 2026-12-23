@@ -36,7 +36,8 @@ export const translateItems = async (
 ): Promise<DiscoverItem[]> => {
   if (items.length === 0) return [];
 
-  const urls = items.map((item) => item.url);
+  const toTranslate = items.slice(0, 24);
+  const urls = toTranslate.map((item) => item.url);
   const cached = workspaceDb
     .select()
     .from(discoverTranslations)
@@ -44,8 +45,7 @@ export const translateItems = async (
     .all();
 
   const byUrl = new Map(cached.map((row) => [row.url, row]));
-  const missing = items.filter((item) => !byUrl.has(item.url));
-
+  const missing = toTranslate.filter((item) => !byUrl.has(item.url));
   try {
     if (missing.length > 0) {
       const llm = await loadChatModel(model);

@@ -6,7 +6,6 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import SmallNewsCard from '@/components/Discover/SmallNewsCard';
 import MajorNewsCard from '@/components/Discover/MajorNewsCard';
-import { getChatModel } from '@/modules/core/chatModel';
 import { translateDiscover } from '@/modules/discover/translateAction';
 
 export interface Discover {
@@ -53,10 +52,7 @@ const Page = () => {
       setDiscover(blogs);
 
       try {
-        const translated = await translateDiscover({
-          items: blogs,
-          model: getChatModel(),
-        });
+        const translated = await translateDiscover({ items: blogs });
         setDiscover(translated);
       } catch (err) {
         console.warn('Failed to translate discover items:', err);
