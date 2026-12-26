@@ -17,6 +17,10 @@ export const researchReports = sqliteTable('research_reports', {
   sources: text('sources', { mode: 'json' })
     .$type<ResearchSource[]>()
     .notNull(),
+  terms: text('terms', { mode: 'json' })
+    .$type<string[]>()
+    .notNull()
+    .default([]),
   error: text('error'),
   createdAt: text('created_at').notNull(),
 });

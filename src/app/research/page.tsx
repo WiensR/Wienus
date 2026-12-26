@@ -4,10 +4,14 @@ import ResearchForm from '@/modules/research/components/ResearchForm';
 import ResearchPoller from '@/modules/research/components/ResearchPoller';
 import { getReport, getReports } from '@/modules/research/db/queries';
 import ResearchDeleteButton from '@/modules/research/components/ResearchDeleteButton';
+import TermText from '@/modules/glossary/components/TermText';
 
 type PageProps = {
   searchParams: Promise<{ id?: string }>;
 };
+
+const capitalize = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1);
 
 const Page = async ({ searchParams }: PageProps) => {
   const { id } = await searchParams;
@@ -45,7 +49,7 @@ const Page = async ({ searchParams }: PageProps) => {
                   : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
               )}
             >
-              {report.question.slice(0, 40)}
+              {capitalize(report.question).slice(0, 40)}
               {report.status === 'running' && ' …'}
             </Link>
           ))}
@@ -55,7 +59,7 @@ const Page = async ({ searchParams }: PageProps) => {
       {active && (
         <section className="mt-6">
           <h2 className="mb-1 text-lg font-medium text-black dark:text-white">
-            {active.question}
+            {capitalize(active.question)}
           </h2>
           <p className="mb-4 text-xs text-black/50 dark:text-white/50">
             {active.createdAt.slice(0, 16).replace('T', ' ')} ·{' '}
@@ -79,8 +83,8 @@ const Page = async ({ searchParams }: PageProps) => {
 
           {active.status === 'done' && (
             <>
-              <article className="whitespace-pre-wrap text-sm leading-7 text-black/80 dark:text-white/80">
-                {active.report}
+              <article className="whitespace-pre-wrap text-sm leading-7 text-black/80 selection:bg-orange-300/60 dark:text-white/80 dark:selection:bg-orange-400/30">
+                <TermText report={active.report} />
               </article>
 
               {active.sources.length > 0 && (
