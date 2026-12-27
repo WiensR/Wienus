@@ -5,20 +5,21 @@ import FeedItem from '@/modules/news/components/FeedItem';
 import TopicForm from '@/modules/news/components/TopicForm';
 import { getFeeds } from '@/modules/news/db/queries';
 
-const headingClass = 'mt-6 mb-2 font-medium text-black dark:text-white';
+const headingClass =
+  'mb-2 mt-6 text-[13px] font-medium uppercase tracking-wider text-black/45 dark:text-white/45';
 
 const Page = () => {
   const feeds = getFeeds();
 
   return (
-    <div className="mx-auto max-w-2xl pt-6 pb-24">
+    <div className="mx-auto w-full max-w-[760px] pt-6 pb-24">
       <Link
         href="/news"
-        className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+        className="text-[13px] text-brand transition-colors duration-100 hover:text-brand-hover dark:text-brand-hover"
       >
         ← К новостям
       </Link>
-      <h1 className="mt-2 text-2xl font-medium text-black dark:text-white">
+      <h1 className="mt-2 text-[20px] font-semibold leading-7 tracking-[-0.2px] text-black dark:text-white">
         Подписки
       </h1>
 

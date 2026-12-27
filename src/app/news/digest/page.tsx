@@ -11,15 +11,15 @@ const Page = () => {
   const digest = getLatestDigest();
 
   return (
-    <div className="mx-auto max-w-2xl pt-6 pb-24">
+    <div className="mx-auto w-full max-w-[760px] pt-6 pb-24">
       <Link
         href="/news"
-        className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+        className="text-[13px] text-brand transition-colors duration-100 hover:text-brand-hover dark:text-brand-hover"
       >
         ← К новостям
       </Link>
       <div className="mt-2 mb-6 flex items-center gap-4">
-        <h1 className="mr-auto text-2xl font-medium text-black dark:text-white">
+        <h1 className="mr-auto text-[20px] font-semibold leading-7 tracking-[-0.2px] text-black dark:text-white">
           Дайджест
         </h1>
         <DigestButton />
@@ -41,7 +41,7 @@ const Page = () => {
             {digest.items.map((item, index) => (
               <li
                 key={item.itemId}
-                className="rounded-xl border border-light-200 p-4 dark:border-dark-200"
+                className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors duration-100 hover:border-brand/60 dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand-hover/60"
               >
                 <p className="text-xs text-black/50 dark:text-white/50">
                   {index + 1}. {item.feedTitle}
@@ -50,7 +50,7 @@ const Page = () => {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 block break-words font-medium text-black hover:underline dark:text-white"
+                  className="mt-1 block break-words text-[15px] font-semibold leading-6 text-black transition-colors duration-100 hover:text-brand dark:text-white dark:hover:text-brand-hover"
                 >
                   {item.title}
                 </a>

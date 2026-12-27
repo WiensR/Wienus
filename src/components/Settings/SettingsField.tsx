@@ -68,13 +68,13 @@ const SettingsSelect = ({
   };
 
   return (
-    <section className="rounded-xl border border-light-200 bg-light-primary/80 p-4 lg:p-6 transition-colors dark:border-dark-200 dark:bg-dark-primary/80">
+    <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm lg:text-sm text-black dark:text-white">
+          <h4 className="text-sm font-medium text-black dark:text-white">
             {field.name}
           </h4>
-          <p className="text-[11px] lg:text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/50 dark:text-white/50">
             {field.description}
           </p>
         </div>
@@ -140,13 +140,13 @@ const SettingsInput = ({
   };
 
   return (
-    <section className="rounded-xl border border-light-200 bg-light-primary/80 p-4 lg:p-6 transition-colors dark:border-dark-200 dark:bg-dark-primary/80">
+    <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm lg:text-sm text-black dark:text-white">
+          <h4 className="text-sm font-medium text-black dark:text-white">
             {field.name}
           </h4>
-          <p className="text-[11px] lg:text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/50 dark:text-white/50">
             {field.description}
           </p>
         </div>
@@ -155,7 +155,7 @@ const SettingsInput = ({
             value={value ?? field.default ?? ''}
             onChange={(event) => setValue(event.target.value)}
             onBlur={(event) => handleSave(event.target.value)}
-            className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary dark:bg-dark-primary px-3 py-2 lg:px-4 lg:py-3 pr-10 !text-xs lg:!text-[13px] text-black/80 dark:text-white/80 placeholder:text-black/40 dark:placeholder:text-white/40 focus-visible:outline-none focus-visible:border-light-300 dark:focus-visible:border-dark-300 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg border border-light-200 bg-light-primary px-3 py-2 pr-10 text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover dark:focus-visible:ring-brand-hover"
             placeholder={field.placeholder}
             type="text"
             disabled={loading}
@@ -217,13 +217,13 @@ const SettingsTextarea = ({
   };
 
   return (
-    <section className="rounded-xl border border-light-200 bg-light-primary/80 p-4 lg:p-6 transition-colors dark:border-dark-200 dark:bg-dark-primary/80">
+    <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm lg:text-sm text-black dark:text-white">
+          <h4 className="text-sm font-medium text-black dark:text-white">
             {field.name}
           </h4>
-          <p className="text-[11px] lg:text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/50 dark:text-white/50">
             {field.description}
           </p>
         </div>
@@ -232,7 +232,7 @@ const SettingsTextarea = ({
             value={value ?? field.default ?? ''}
             onChange={(event) => setValue(event.target.value)}
             onBlur={(event) => handleSave(event.target.value)}
-            className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary dark:bg-dark-primary px-3 py-2 lg:px-4 lg:py-3 pr-10 !text-xs lg:!text-[13px] text-black/80 dark:text-white/80 placeholder:text-black/40 dark:placeholder:text-white/40 focus-visible:outline-none focus-visible:border-light-300 dark:focus-visible:border-dark-300 transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg border border-light-200 bg-light-primary px-3 py-2 pr-10 text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover dark:focus-visible:ring-brand-hover"
             placeholder={field.placeholder}
             rows={4}
             disabled={loading}
@@ -296,13 +296,13 @@ const SettingsSwitch = ({
   const isChecked = value === true || value === 'true';
 
   return (
-    <section className="rounded-xl border border-light-200 bg-light-primary/80 p-4 lg:p-6 transition-colors dark:border-dark-200 dark:bg-dark-primary/80">
+    <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="flex flex-row items-center space-x-3 lg:space-x-5 w-full justify-between">
         <div>
-          <h4 className="text-sm lg:text-sm text-black dark:text-white">
+          <h4 className="text-sm font-medium text-black dark:text-white">
             {field.name}
           </h4>
-          <p className="text-[11px] lg:text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/50 dark:text-white/50">
             {field.description}
           </p>
         </div>
@@ -310,11 +310,11 @@ const SettingsSwitch = ({
           checked={isChecked}
           onChange={handleSave}
           disabled={loading}
-          className="group relative flex h-6 w-12 shrink-0 cursor-pointer rounded-full bg-light-200 dark:bg-white/10 p-1 duration-200 ease-in-out focus:outline-none transition-colors disabled:opacity-60 disabled:cursor-not-allowed data-[checked]:bg-sky-500 dark:data-[checked]:bg-sky-500"
+          className="group relative flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-light-200 bg-light-primary p-0.5 transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-200 dark:bg-dark-primary data-[checked]:border-brand data-[checked]:bg-brand dark:data-[checked]:border-brand-hover dark:data-[checked]:bg-brand-hover"
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none inline-block size-4 translate-x-0 rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out group-data-[checked]:translate-x-6"
+            className="pointer-events-none inline-block size-3.5 translate-x-0 rounded-full bg-black/25 transition duration-100 ease-in-out group-data-[checked]:translate-x-4 group-data-[checked]:bg-dark-primary"
           />
         </Switch>
       </div>

@@ -61,7 +61,8 @@ const DeleteChat = ({
         onClick={() => {
           setConfirmationDialogOpen(true);
         }}
-        className="bg-transparent text-red-400 hover:scale-105 transition duration-200"
+        aria-label="Удалить чат"
+        className="inline-flex h-7 w-7 items-center justify-center rounded bg-transparent text-black/35 transition-colors duration-100 hover:bg-light-raised hover:text-red-500 dark:text-white/35 dark:hover:bg-dark-raised dark:hover:text-red-400"
       >
         <Trash size={17} />
       </button>
@@ -87,12 +88,12 @@ const DeleteChat = ({
                 leaveFrom="opacity-100 scale-200"
                 leaveTo="opacity-0 scale-95"
               >
-                <DialogPanel className="w-full max-w-md transform rounded-2xl bg-light-secondary dark:bg-dark-secondary border border-light-200 dark:border-dark-200 p-6 text-left align-middle shadow-xl transition-all">
+                <DialogPanel className="w-full max-w-md transform rounded-2xl border border-light-200 bg-light-primary p-6 text-left align-middle shadow-xl transition-all dark:border-dark-200 dark:bg-dark-primary">
                   <DialogTitle className="text-lg font-medium leading-6 dark:text-white">
-                    Delete Confirmation
+                    Удалить чат?
                   </DialogTitle>
                   <Description className="text-sm dark:text-white/70 text-black/70">
-                    Are you sure you want to delete this chat?
+                    Переписку нельзя будет восстановить.
                   </Description>
                   <div className="flex flex-row items-end justify-end space-x-4 mt-6">
                     <button
@@ -101,15 +102,15 @@ const DeleteChat = ({
                           setConfirmationDialogOpen(false);
                         }
                       }}
-                      className="text-black/50 dark:text-white/50 text-sm hover:text-black/70 hover:dark:text-white/70 transition duration-200"
+                      className="rounded-lg px-3 py-1.5 text-sm text-black/55 transition-colors duration-100 hover:bg-light-raised hover:text-black dark:text-white/55 dark:hover:bg-dark-raised dark:hover:text-white"
                     >
-                      Cancel
+                      Отмена
                     </button>
                     <button
                       onClick={handleDelete}
-                      className="text-red-400 text-sm hover:text-red-500 transition duration200"
+                      className="rounded-lg px-3 py-1.5 text-sm font-medium text-white transition-colors duration-100 bg-red-500 hover:bg-red-600"
                     >
-                      Delete
+                      Удалить
                     </button>
                   </div>
                 </DialogPanel>

@@ -27,17 +27,17 @@ const DeleteProvider = ({
       });
 
       if (!res.ok) {
-        throw new Error('Failed to delete provider');
+        throw new Error('Не удалось удалить провайдера');
       }
 
       setProviders((prev) => {
         return prev.filter((p) => p.id !== modelProvider.id);
       });
 
-      toast.success('Connection deleted successfully.');
+      toast.success('Подключение удалено');
     } catch (error) {
       console.error('Error deleting provider:', error);
-      toast.error('Failed to delete connection.');
+      toast.error('Не удалось удалить подключение');
     } finally {
       setLoading(false);
     }
@@ -50,8 +50,8 @@ const DeleteProvider = ({
           e.stopPropagation();
           setOpen(true);
         }}
-        className="group p-1.5 rounded-md hover:bg-light-200 hover:dark:bg-dark-200 transition-colors group"
-        title="Delete connection"
+        className="group inline-flex h-7 w-7 items-center justify-center rounded transition-colors duration-100 hover:bg-light-raised dark:hover:bg-dark-raised"
+        title="Удалить подключение"
       >
         <Trash2
           size={14}
@@ -71,39 +71,38 @@ const DeleteProvider = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.1 }}
-              className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/30 backdrop-blur-sm"
+              className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/50"
             >
-              <DialogPanel className="w-full mx-4 lg:w-[600px] max-h-[85vh] flex flex-col border bg-light-primary dark:bg-dark-primary border-light-secondary dark:border-dark-secondary rounded-lg">
+              <DialogPanel className="mx-4 flex max-h-[85vh] w-full flex-col rounded-2xl border border-light-200 bg-light-primary lg:w-[600px] dark:border-dark-200 dark:bg-dark-primary">
                 <div className="px-6 pt-6 pb-4">
-                  <h3 className="text-black/90 dark:text-white/90 font-medium">
-                    Delete connection
+                  <h3 className="font-semibold text-black dark:text-white">
+                    Удалить подключение
                   </h3>
                 </div>
                 <div className="border-t border-light-200 dark:border-dark-200" />
                 <div className="flex-1 overflow-y-auto px-6 py-4">
                   <p className="text-sm text-black/60 dark:text-white/60">
-                    Are you sure you want to delete the connection &quot;
-                    {modelProvider.name}&quot;? This action cannot be undone.
-                    All associated models will also be removed.
+                    Удалить подключение «{modelProvider.name}»? Действие необратимо, все
+                    связанные модели тоже будут удалены.
                   </p>
                 </div>
                 <div className="px-6 py-6 flex justify-end space-x-2">
                   <button
                     disabled={loading}
                     onClick={() => setOpen(false)}
-                    className="px-4 py-2 rounded-lg text-sm border border-light-200 dark:border-dark-200 text-black dark:text-white bg-light-secondary/50 dark:bg-dark-secondary/50 hover:bg-light-secondary hover:dark:bg-dark-secondary hover:border-light-300 hover:dark:border-dark-300 flex flex-row items-center space-x-1 active:scale-95 transition duration-200"
+                    className="inline-flex h-9 items-center rounded-lg border border-light-200 px-4 text-[13px] text-black/70 transition-colors duration-100 hover:bg-light-raised dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-raised"
                   >
-                    Cancel
+                    Отмена
                   </button>
                   <button
                     disabled={loading}
                     onClick={handleDelete}
-                    className="px-4 py-2 rounded-lg text-sm bg-red-500 text-white font-medium disabled:opacity-85 hover:opacity-85 active:scale-95 transition duration-200"
+                    className="inline-flex h-9 items-center rounded-lg bg-red-500 px-4 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-red-600 disabled:opacity-60"
                   >
                     {loading ? (
                       <Loader2 className="animate-spin" size={16} />
                     ) : (
-                      'Delete'
+                      'Удалить'
                     )}
                   </button>
                 </div>

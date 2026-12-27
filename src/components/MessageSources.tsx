@@ -1,4 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
+'use client';
+
 import {
   Dialog,
   DialogPanel,
@@ -6,94 +8,76 @@ import {
   Transition,
   TransitionChild,
 } from '@headlessui/react';
-import { File } from 'lucide-react';
+import { ExternalLink, File } from 'lucide-react';
 import { Fragment, useState } from 'react';
 import { Chunk } from '@/lib/types';
+import { cn } from '@/lib/utils';
+
+const domain = (url: string) =>
+  url.includes('file_id://') || url === 'File'
+    ? 'Файл'
+    : url.replace(/.+\/\/|www\.|\..+/g, '');
+
+const Favicon = ({ url }: { url: string }) => {
+  if (url.includes('file_id://') || url === 'File') {
+    return (
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-light-raised dark:bg-dark-raised">
+        <File size={11} className="text-black/50 dark:text-white/50" />
+      </span>
+    );
+  }
+  return (
+    <img
+      src={`https://s2.googleusercontent.com/s2/favicons?domain_url=${url}`}
+      width={16}
+      height={16}
+      alt=""
+      className="h-4 w-4 shrink-0 rounded"
+      loading="lazy"
+    />
+  );
+};
 
 const MessageSources = ({ sources }: { sources: Chunk[] }) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const closeModal = () => {
-    setIsDialogOpen(false);
-    document.body.classList.remove('overflow-hidden-scrollable');
-  };
-
-  const openModal = () => {
-    setIsDialogOpen(true);
-    document.body.classList.add('overflow-hidden-scrollable');
-  };
+  const closeModal = () => setIsDialogOpen(false);
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-      {sources.slice(0, 3).map((source, i) => (
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {sources.slice(0, 4).map((source, i) => (
         <a
-          className="bg-light-100 hover:bg-light-200 dark:bg-dark-100 dark:hover:bg-dark-200 transition duration-200 rounded-lg p-3 flex flex-col space-y-2 font-medium"
           key={i}
           href={source.metadata.url}
           target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand dark:hover:bg-dark-raised"
         >
-          <p className="dark:text-white text-xs overflow-hidden whitespace-nowrap text-ellipsis">
-            {source.metadata.title}
-          </p>
-          <div className="flex flex-row items-center justify-between">
-            <div className="flex flex-row items-center space-x-1">
-              {source.metadata.url.includes('file_id://') ? (
-                <div className="bg-dark-200 hover:bg-dark-100 transition duration-200 flex items-center justify-center w-6 h-6 rounded-full">
-                  <File size={12} className="text-white/70" />
-                </div>
-              ) : (
-                <img
-                  src={`https://s2.googleusercontent.com/s2/favicons?domain_url=${source.metadata.url}`}
-                  width={16}
-                  height={16}
-                  alt="favicon"
-                  className="rounded-lg h-4 w-4"
-                />
-              )}
-              <p className="text-xs text-black/50 dark:text-white/50 overflow-hidden whitespace-nowrap text-ellipsis">
-                {source.metadata.url.includes('file_id://')
-                  ? 'Uploaded File'
-                  : source.metadata.url.replace(/.+\/\/|www.|\..+/g, '')}
-              </p>
-            </div>
-            <div className="flex flex-row items-center space-x-1 text-black/50 dark:text-white/50 text-xs">
-              <div className="bg-black/50 dark:bg-white/50 h-[4px] w-[4px] rounded-full" />
-              <span>{i + 1}</span>
-            </div>
-          </div>
+          <span className="w-4 shrink-0 text-right font-mono text-[11px] tabular-nums text-black/35 dark:text-white/35">
+            {i + 1}.
+          </span>
+          <Favicon url={source.metadata.url} />
+          <span className="truncate text-xs text-brand hover:underline dark:text-brand-hover">
+            {source.metadata.title || domain(source.metadata.url)}
+          </span>
         </a>
       ))}
-      {sources.length > 3 && (
+
+      {sources.length > 4 && (
         <button
-          onClick={openModal}
-          className="bg-light-100 hover:bg-light-200 dark:bg-dark-100 dark:hover:bg-dark-200 transition duration-200 rounded-lg p-3 flex flex-col space-y-2 font-medium"
+          type="button"
+          onClick={() => setIsDialogOpen(true)}
+          className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-left transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand dark:hover:bg-dark-raised"
         >
-          <div className="flex flex-row items-center space-x-1">
-            {sources.slice(3, 6).map((source, i) => {
-              return source.metadata.url === 'File' ? (
-                <div
-                  key={i}
-                  className="bg-dark-200 hover:bg-dark-100 transition duration-200 flex items-center justify-center w-6 h-6 rounded-full"
-                >
-                  <File size={12} className="text-white/70" />
-                </div>
-              ) : (
-                <img
-                  key={i}
-                  src={`https://s2.googleusercontent.com/s2/favicons?domain_url=${source.metadata.url}`}
-                  width={16}
-                  height={16}
-                  alt="favicon"
-                  className="rounded-lg h-4 w-4"
-                />
-              );
-            })}
-          </div>
-          <p className="text-xs text-black/50 dark:text-white/50">
-            View {sources.length - 3} more
-          </p>
+          <span className="w-4 shrink-0 text-right font-mono text-[11px] text-black/35 dark:text-white/35">
+            +{sources.length - 4}
+          </span>
+          <span className="truncate text-xs text-black/60 dark:text-white/60">
+            ещё источники
+          </span>
         </button>
       )}
+
       <Transition appear show={isDialogOpen} as={Fragment}>
         <Dialog as="div" className="relative z-50" onClose={closeModal}>
           <div className="fixed inset-0 overflow-y-auto">
@@ -104,51 +88,38 @@ const MessageSources = ({ sources }: { sources: Chunk[] }) => {
                 enterFrom="opacity-0 scale-95"
                 enterTo="opacity-100 scale-100"
                 leave="ease-in duration-100"
-                leaveFrom="opacity-100 scale-200"
+                leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <DialogPanel className="w-full max-w-md transform rounded-2xl bg-light-secondary dark:bg-dark-secondary border border-light-200 dark:border-dark-200 p-6 text-left align-middle shadow-xl transition-all">
-                  <DialogTitle className="text-lg font-medium leading-6 dark:text-white">
-                    Sources
+                <DialogPanel className="w-full max-w-lg transform rounded-2xl border border-light-200 bg-light-primary p-6 text-left align-middle shadow-lg transition-all dark:border-dark-200 dark:bg-dark-primary">
+                  <DialogTitle className="text-lg font-semibold text-black dark:text-white">
+                    Источники
                   </DialogTitle>
-                  <div className="grid grid-cols-2 gap-2 overflow-auto max-h-[300px] mt-2 pr-2">
+                  <div className="mt-3 grid max-h-[380px] grid-cols-1 gap-2 overflow-auto pr-1">
                     {sources.map((source, i) => (
                       <a
-                        className="bg-light-secondary hover:bg-light-200 dark:bg-dark-secondary dark:hover:bg-dark-200 border border-light-200 dark:border-dark-200 transition duration-200 rounded-lg p-3 flex flex-col space-y-2 font-medium"
                         key={i}
                         href={source.metadata.url}
                         target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand dark:hover:bg-dark-raised"
                       >
-                        <p className="dark:text-white text-xs overflow-hidden whitespace-nowrap text-ellipsis">
-                          {source.metadata.title}
-                        </p>
-                        <div className="flex flex-row items-center justify-between">
-                          <div className="flex flex-row items-center space-x-1">
-                            {source.metadata.url === 'File' ? (
-                              <div className="bg-dark-200 hover:bg-dark-100 transition duration-200 flex items-center justify-center w-6 h-6 rounded-full">
-                                <File size={12} className="text-white/70" />
-                              </div>
-                            ) : (
-                              <img
-                                src={`https://s2.googleusercontent.com/s2/favicons?domain_url=${source.metadata.url}`}
-                                width={16}
-                                height={16}
-                                alt="favicon"
-                                className="rounded-lg h-4 w-4"
-                              />
-                            )}
-                            <p className="text-xs text-black/50 dark:text-white/50 overflow-hidden whitespace-nowrap text-ellipsis">
-                              {source.metadata.url.replace(
-                                /.+\/\/|www.|\..+/g,
-                                '',
-                              )}
-                            </p>
-                          </div>
-                          <div className="flex flex-row items-center space-x-1 text-black/50 dark:text-white/50 text-xs">
-                            <div className="bg-black/50 dark:bg-white/50 h-[4px] w-[4px] rounded-full" />
-                            <span>{i + 1}</span>
-                          </div>
+                        <span className="w-5 shrink-0 text-right font-mono text-[11px] tabular-nums text-black/35 dark:text-white/35">
+                          {i + 1}.
+                        </span>
+                        <Favicon url={source.metadata.url} />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs text-brand dark:text-brand-hover">
+                            {source.metadata.title || source.metadata.url}
+                          </p>
+                          <p className="truncate text-[11px] text-black/45 dark:text-white/45">
+                            {domain(source.metadata.url)}
+                          </p>
                         </div>
+                        <ExternalLink
+                          size={13}
+                          className="shrink-0 text-black/30 dark:text-white/30"
+                        />
                       </a>
                     ))}
                   </div>

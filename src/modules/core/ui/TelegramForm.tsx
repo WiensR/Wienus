@@ -10,10 +10,10 @@ type TelegramFormProps = {
 };
 
 const fieldClass =
-  'mt-1 w-full rounded-lg border border-light-200 bg-white px-2 py-1.5 text-sm text-black dark:border-dark-200 dark:bg-dark-200 dark:text-white';
+  'mt-1.5 h-9 w-full rounded-lg border border-light-200 bg-light-primary px-3 text-[13px] text-black placeholder:text-black/40 transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40 dark:focus:border-brand-hover';
 
 const buttonClass =
-  'rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200';
+  'inline-flex h-9 items-center rounded-lg border border-light-200 px-3 text-[13px] text-black/80 transition-colors duration-100 hover:bg-light-raised disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-raised';
 
 const TelegramForm = ({ initialToken, initialChatId }: TelegramFormProps) => {
   const [pending, startTransition] = useTransition();
@@ -48,7 +48,7 @@ const TelegramForm = ({ initialToken, initialChatId }: TelegramFormProps) => {
 
   return (
     <div className="flex flex-col gap-3">
-      <label className="block text-sm text-black/70 dark:text-white/70">
+      <label className="block text-xs text-black/60 dark:text-white/60">
         Токен бота (от @BotFather)
         <input
           value={token}
@@ -58,7 +58,7 @@ const TelegramForm = ({ initialToken, initialChatId }: TelegramFormProps) => {
         />
       </label>
 
-      <label className="block text-sm text-black/70 dark:text-white/70">
+      <label className="block text-xs text-black/60 dark:text-white/60">
         Chat id
         <input
           value={chatId}

@@ -48,7 +48,7 @@ const MatchBlock = ({ vacancy }: MatchBlockProps) => {
           type="button"
           onClick={handleScore}
           disabled={isPending}
-          className="text-sky-600 hover:underline disabled:opacity-60 dark:text-sky-400"
+          className="text-brand hover:underline disabled:opacity-60 dark:text-brand-hover"
         >
           {isPending ? 'Оцениваю…' : match === null ? 'Оценить' : 'Пересчитать'}
         </button>

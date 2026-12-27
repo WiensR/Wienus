@@ -83,8 +83,8 @@ const Attach = () => {
   };
 
   return loading ? (
-    <div className="active:border-none hover:bg-light-200 hover:dark:bg-dark-200 p-2 rounded-lg focus:outline-none text-black/50 dark:text-white/50 transition duration-200">
-      <LoaderCircle size={16} className="text-sky-500 animate-spin" />
+    <div className="inline-flex h-8 w-8 items-center justify-center rounded-md text-black/50 dark:text-white/50">
+      <LoaderCircle size={16} className="text-brand animate-spin" />
     </div>
   ) : files.length > 0 ? (
     <Popover className="relative w-full max-w-[15rem] md:max-w-md lg:max-w-lg">
@@ -92,9 +92,9 @@ const Attach = () => {
         <>
           <PopoverButton
             type="button"
-            className="active:border-none hover:bg-light-200 hover:dark:bg-dark-200 p-2 rounded-lg focus:outline-none headless-open:text-black dark:headless-open:text-white text-black/50 dark:text-white/50 active:scale-95 transition duration-200 hover:text-black dark:hover:text-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-black/50 transition-colors duration-100 hover:bg-light-raised hover:text-black dark:text-white/50 dark:hover:bg-dark-raised dark:hover:text-white focus:outline-none active:scale-95"
           >
-            <File size={16} className="text-sky-500" />
+            <File size={16} className="text-brand" />
           </PopoverButton>
           <AnimatePresence>
             {open && (
@@ -179,7 +179,7 @@ const Attach = () => {
       type="button"
       onClick={() => fileInputRef.current.click()}
       className={cn(
-        'flex items-center justify-center active:border-none hover:bg-light-200 hover:dark:bg-dark-200 p-2 rounded-lg focus:outline-none headless-open:text-black dark:headless-open:text-white text-black/50 dark:text-white/50 active:scale-95 transition duration-200 hover:text-black dark:hover:text-white',
+        'flex items-center justify-center inline-flex h-8 w-8 items-center justify-center rounded-md text-black/50 transition-colors duration-100 hover:bg-light-raised hover:text-black dark:text-white/50 dark:hover:bg-dark-raised dark:hover:text-white focus:outline-none active:scale-95',
       )}
     >
       <input

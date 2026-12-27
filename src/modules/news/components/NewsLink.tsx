@@ -28,8 +28,8 @@ const NewsLink = ({ item }: NewsLinkProps) => {
       onClick={handleOpen}
       onAuxClick={handleAuxClick}
       className={cn(
-        'mt-1 block break-words font-medium text-black hover:underline dark:text-white',
-        item.readAt && 'text-black/50 dark:text-white/50',
+        'block break-words text-[15px] font-semibold leading-6 transition-colors duration-100 hover:text-brand dark:hover:text-brand-hover',
+        item.readAt ? 'text-black/55 dark:text-white/55' : 'text-black dark:text-white',
       )}
     >
       {item.title}

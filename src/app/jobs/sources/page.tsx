@@ -35,7 +35,7 @@ const Page = () => {
     <div className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
         href="/jobs"
-        className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+        className="text-sm text-brand hover:underline dark:text-brand-hover"
       >
         ← К вакансиям
       </Link>

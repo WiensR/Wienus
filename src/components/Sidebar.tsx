@@ -6,28 +6,16 @@ import {
   Briefcase,
   Home,
   Search,
-  SquarePen,
   Settings,
   Plus,
-  ArrowLeft,
   Newspaper,
   FlaskConical,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSelectedLayoutSegments } from 'next/navigation';
-import React, { useState, type ReactNode } from 'react';
+import React from 'react';
 import Layout from './Layout';
-import {
-  Description,
-  Dialog,
-  DialogPanel,
-  DialogTitle,
-} from '@headlessui/react';
-import SettingsButton from './Settings/SettingsButton';
-
-const VerticalIconContainer = ({ children }: { children: ReactNode }) => {
-  return <div className="flex flex-col items-center w-full">{children}</div>;
-};
+import ThemeToggle from './theme/ThemeToggle';
 
 type NavLink = {
   icon: typeof Home;
@@ -44,6 +32,49 @@ type NavCounts = {
   jobsDue: number;
 };
 
+const NavItem = ({
+  link,
+  onMobile = false,
+}: {
+  link: NavLink;
+  onMobile?: boolean;
+}) => (
+  <Link
+    href={link.href}
+    className={cn(
+      'relative flex w-full flex-col items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-100 border border-transparent',
+      link.active
+        ? 'border-light-200 bg-light-raised text-black/80 dark:border-dark-200 dark:bg-dark-raised dark:text-white/90'
+        : 'text-black/60 hover:bg-light-raised dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white/90',
+    )}
+  >
+    {link.active && !onMobile && (
+      <span
+        className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-brand dark:bg-brand-hover"
+        aria-hidden="true"
+      />
+    )}
+    <link.icon
+      size={20}
+      strokeWidth={1.5}
+      className={cn(link.active && 'text-brand dark:text-brand-hover')}
+    />
+    <span className="text-[11px] font-medium leading-3">{link.label}</span>
+    {!!link.badge && (
+      <span
+        className={cn(
+          'absolute right-1.5 top-1 min-w-4 rounded-full px-1 text-center font-mono text-[10px] leading-4 tabular-nums text-white',
+          link.badgeTone === 'due'
+            ? 'bg-accent'
+            : 'bg-brand dark:text-dark-primary',
+        )}
+      >
+        {link.badge > 99 ? '99+' : link.badge}
+      </span>
+    )}
+  </Link>
+);
+
 const Sidebar = ({
   children,
   counts,
@@ -52,32 +83,37 @@ const Sidebar = ({
   counts?: NavCounts;
 }) => {
   const segments = useSelectedLayoutSegments();
-  const [isOpen, setIsOpen] = useState<boolean>(true);
 
   const navLinks: NavLink[] = [
     {
       icon: Home,
       href: '/',
       active: segments.length === 0 || segments.includes('c'),
-      label: 'Home',
+      label: 'Главная',
     },
     {
       icon: Search,
       href: '/discover',
       active: segments.includes('discover'),
-      label: 'Discover',
+      label: 'Обзор',
     },
     {
       icon: BookOpenText,
       href: '/library',
       active: segments.includes('library'),
-      label: 'Library',
+      label: 'Библиотека',
+    },
+    {
+      icon: FlaskConical,
+      href: '/research',
+      active: segments.includes('research'),
+      label: 'Исследования',
     },
     {
       icon: Briefcase,
       href: '/jobs',
       active: segments.includes('jobs'),
-      label: 'Jobs',
+      label: 'Вакансии',
       badge: counts?.jobsDue ? counts.jobsDue : (counts?.jobsActive ?? 0),
       badgeTone: counts?.jobsDue ? 'due' : 'normal',
     },
@@ -85,148 +121,63 @@ const Sidebar = ({
       icon: Newspaper,
       href: '/news',
       active: segments.includes('news'),
-      label: 'News',
+      label: 'Новости',
       badge: counts?.newsUnread ?? 0,
       badgeTone: 'normal',
-    },
-    {
-      icon: FlaskConical,
-      href: '/research',
-      active: segments.includes('research'),
-      label: 'Research',
     },
   ];
 
   return (
     <div>
-      <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-[72px] lg:flex-col border-r border-light-200 dark:border-dark-200">
-        <div className="flex grow flex-col items-center justify-between gap-y-5 overflow-y-auto bg-light-secondary dark:bg-dark-secondary px-2 py-8 shadow-sm shadow-light-200/10 dark:shadow-black/25">
-          <a
-            className="p-2.5 rounded-full bg-light-200 text-black/70 dark:bg-dark-200 dark:text-white/70 hover:opacity-70 hover:scale-105 tansition duration-200"
-            href="/"
-          >
-            <Plus size={19} className="cursor-pointer" />
-          </a>
-          <VerticalIconContainer>
-            {navLinks.map((link, i) => (
-              <Link
-                key={i}
-                href={link.href}
-                className={cn(
-                  'relative flex flex-col items-center justify-center space-y-0.5 cursor-pointer w-full py-2 rounded-lg',
-                  link.active
-                    ? 'text-black/70 dark:text-white/70 '
-                    : 'text-black/60 dark:text-white/60',
-                )}
-              >
-                <div
-                  className={cn(
-                    link.active && 'bg-light-200 dark:bg-dark-200',
-                    'group relative rounded-lg hover:bg-light-200 hover:dark:bg-dark-200 transition duration-200',
-                  )}
-                >
-                  <link.icon
-                    size={25}
-                    className={cn(
-                      !link.active && 'group-hover:scale-105',
-                      'transition duration:200 m-1.5',
-                    )}
-                  />
-                  {!!link.badge && (
-                    <span
-                      className={cn(
-                        'absolute -right-1 -top-1 min-w-4 rounded-full px-1 text-center text-[10px] leading-4 text-white',
-                        link.badgeTone === 'due'
-                          ? 'bg-yellow-600 dark:bg-yellow-500'
-                          : 'bg-sky-600 dark:bg-sky-500',
-                      )}
-                    >
-                      {link.badge > 99 ? '99+' : link.badge}
-                    </span>
-                  )}
-                </div>
-                <p
-                  className={cn(
-                    link.active
-                      ? 'text-black/80 dark:text-white/80'
-                      : 'text-black/60 dark:text-white/60',
-                    'text-[10px]',
-                  )}
-                >
-                  {link.label}
-                </p>
-              </Link>
-            ))}
-          </VerticalIconContainer>
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-[84px] lg:flex-col lg:border-r lg:border-light-200 dark:lg:border-dark-200">
+        <div className="flex grow flex-col items-center justify-between gap-y-5 overflow-y-auto bg-light-secondary px-2 py-4 dark:bg-dark-secondary">
+          <div className="flex w-full flex-col items-center gap-3">
+            <Link
+              href="/"
+              aria-label="Wienus"
+              className="mb-1 flex h-9 w-9 items-center justify-center rounded-md border border-light-200 bg-light-primary text-[15px] font-semibold text-brand dark:border-dark-200 dark:bg-dark-primary dark:text-brand-hover"
+            >
+              W
+            </Link>
 
-          <div className="flex flex-col items-center gap-y-3">
+            <Link
+              href="/"
+              aria-label="Новый чат"
+              className="mb-2 flex h-11 w-11 items-center justify-center rounded-md bg-accent text-white transition-colors duration-100 hover:bg-accent/90"
+            >
+              <Plus size={20} strokeWidth={1.75} />
+            </Link>
+
+            {navLinks.map((link) => (
+              <NavItem key={link.href} link={link} />
+            ))}
+          </div>
+
+          <div className="flex w-full flex-col items-center gap-2 border-t border-light-200 pt-3 dark:border-dark-200">
+            <ThemeToggle />
             <Link
               href="/settings"
+              aria-label="Настройки"
               className={cn(
-                'p-2 rounded-lg text-black/60 hover:bg-light-200 hover:text-black/80 dark:text-white/60 dark:hover:bg-dark-200 dark:hover:text-white/80',
-                segments.includes('settings') &&
-                  'bg-light-200 text-black/80 dark:bg-dark-200 dark:text-white/80',
+                'flex w-full flex-col items-center justify-center gap-1 rounded-lg py-2 transition-colors duration-100 border border-transparent',
+                segments.includes('settings')
+                  ? 'border-light-200 bg-light-raised text-black/80 dark:border-dark-200 dark:bg-dark-raised dark:text-white/90'
+                  : 'text-black/60 hover:bg-light-raised dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white/90',
               )}
-              aria-label="Модели"
             >
-              <Settings size={22} />
+              <Settings size={20} strokeWidth={1.5} />
+              <span className="text-[11px] font-medium leading-3">Настройки</span>
             </Link>
-            <SettingsButton />
           </div>
         </div>
-      </div>
+      </aside>
 
-      <div className="fixed bottom-0 w-full z-50 flex flex-row items-center gap-x-6 bg-light-secondary dark:bg-dark-secondary px-4 py-4 shadow-sm lg:hidden">
-        {navLinks.map((link, i) => (
-          <Link
-            key={i}
-            href={link.href}
-            className={cn(
-              'relative flex flex-col items-center justify-center space-y-0.5 cursor-pointer w-full py-2 rounded-lg',
-              link.active
-                ? 'text-black/70 dark:text-white/70 '
-                : 'text-black/60 dark:text-white/60',
-            )}
-          >
-            <div
-              className={cn(
-                link.active && 'bg-light-200 dark:bg-dark-200',
-                'group relative rounded-lg hover:bg-light-200 hover:dark:bg-dark-200 transition duration-200',
-              )}
-            >
-              <link.icon
-                size={25}
-                className={cn(
-                  !link.active && 'group-hover:scale-105',
-                  'transition duration:200 m-1.5',
-                )}
-              />
-              {!!link.badge && (
-                <span
-                  className={cn(
-                    'absolute -right-1 -top-1 min-w-4 rounded-full px-1 text-center text-[10px] leading-4 text-white',
-                    link.badgeTone === 'due'
-                      ? 'bg-yellow-600 dark:bg-yellow-500'
-                      : 'bg-sky-600 dark:bg-sky-500',
-                  )}
-                >
-                  {link.badge > 99 ? '99+' : link.badge}
-                </span>
-              )}
-            </div>
-            <p
-              className={cn(
-                link.active
-                  ? 'text-black/80 dark:text-white/80'
-                  : 'text-black/60 dark:text-white/60',
-                'text-[10px]',
-              )}
-            >
-              {link.label}
-            </p>
-          </Link>
+      <nav className="fixed bottom-0 z-50 flex w-full flex-row items-center gap-x-2 border-t border-light-200 bg-light-secondary px-2 py-2 lg:hidden dark:border-dark-200 dark:bg-dark-secondary">
+        {navLinks.map((link) => (
+          <NavItem key={link.href} link={link} onMobile />
         ))}
-      </div>
+        <ThemeToggle compact className="shrink-0" />
+      </nav>
 
       <Layout>{children}</Layout>
     </div>

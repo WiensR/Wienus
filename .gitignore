@@ -38,6 +38,8 @@ Thumbs.db
 db.sqlite
 /searxng
 
+/design
+
 certificates
 
 *.tsbuildinfo

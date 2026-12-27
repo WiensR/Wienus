@@ -26,7 +26,7 @@ const DigestAuto = ({ initialEnabled }: { initialEnabled: boolean }) => {
         type="checkbox"
         checked={isEnabled}
         onChange={(e) => handleChange(e.target.checked)}
-        className="accent-sky-600"
+        className="accent-brand dark:accent-brand-hover"
       />
       Собирать дайджест раз в день, пока Vane запущен
     </label>

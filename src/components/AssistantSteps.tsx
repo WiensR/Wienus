@@ -240,7 +240,7 @@ const AssistantSteps = ({
                                   key={idx}
                                   className="flex flex-row space-x-3 rounded-lg border border-light-200 dark:border-dark-200 bg-light-100 dark:bg-dark-100 p-2 cursor-pointer"
                                 >
-                                  <div className="mt-0.5 h-10 w-10 rounded-md bg-cyan-100 text-cyan-800 dark:bg-sky-500 dark:text-cyan-50 flex items-center justify-center">
+                                  <div className="mt-0.5 h-10 w-10 rounded-md bg-brand-tintLight text-brand-onTintLight dark:bg-brand dark:text-brand-onTintDark flex items-center justify-center">
                                     <FileText className="w-5 h-5" />
                                   </div>
                                   <div className="flex flex-col justify-center">

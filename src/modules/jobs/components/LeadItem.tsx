@@ -49,7 +49,7 @@ const LeadItem = ({ lead }: { lead: Lead }) => {
           {lead.domain}
         </p>
         {lead.fit !== null && (
-          <span className="rounded-full bg-sky-600/15 px-2 py-0.5 text-xs text-sky-700 dark:text-sky-300">
+          <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs text-brand-onTintLight dark:text-brand-onTintDark">
             {lead.fit}%
           </span>
         )}
@@ -70,7 +70,7 @@ const LeadItem = ({ lead }: { lead: Lead }) => {
           href={lead.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+          className="text-sm text-brand hover:underline dark:text-brand-hover"
         >
           Открыть
         </a>
@@ -78,7 +78,7 @@ const LeadItem = ({ lead }: { lead: Lead }) => {
           type="button"
           onClick={score}
           disabled={pending || scoring}
-          className="text-sm text-sky-600 hover:underline disabled:opacity-60 dark:text-sky-400"
+          className="text-sm text-brand hover:underline disabled:opacity-60 dark:text-brand-hover"
         >
           {scoring
             ? 'Оцениваю…'

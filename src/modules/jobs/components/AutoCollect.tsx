@@ -32,7 +32,7 @@ const AutoCollect = ({ initialEnabled }: AutoCollectProps) => {
         type="checkbox"
         checked={isEnabled}
         onChange={(e) => handleChange(e.target.checked)}
-        className="accent-sky-600"
+        className="accent-brand"
       />
       Собирать и оценивать каждые 6 часов, пока Vane запущен
     </label>

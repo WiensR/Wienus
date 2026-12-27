@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { toast } from 'sonner';
+import { Trash2 } from 'lucide-react';
 import { deleteReport } from '../researchActions';
 
 const ResearchDeleteButton = ({ id }: { id: string }) => {
@@ -27,8 +28,10 @@ const ResearchDeleteButton = ({ id }: { id: string }) => {
       type="button"
       onClick={handleClick}
       disabled={pending}
-      className="text-xs text-red-600 hover:underline disabled:opacity-60 dark:text-red-400"
+      aria-label="Удалить отчёт"
+      className="inline-flex items-center gap-1.5 text-xs text-black/40 transition-colors duration-100 hover:text-red-500 disabled:opacity-60 dark:text-white/40 dark:hover:text-red-400"
     >
+      <Trash2 size={13} strokeWidth={1.5} />
       {pending ? 'Удаляю…' : 'Удалить'}
     </button>
   );

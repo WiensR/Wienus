@@ -234,17 +234,17 @@ const Navbar = () => {
   }, []);
 
   return (
-    <div className="sticky -mx-4 lg:mx-0 top-0 z-40 bg-light-primary/95 dark:bg-dark-primary/95 backdrop-blur-sm border-b border-light-200/50 dark:border-dark-200/30">
+    <div className="sticky -mx-4 lg:mx-0 top-0 z-40 border-b border-light-200/60 bg-light-primary dark:border-dark-200/60 dark:bg-dark-primary">
       <div className="px-4 lg:px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center min-w-0">
             <a
               href="/"
-              className="lg:hidden mr-3 p-2 -ml-2 rounded-lg hover:bg-light-secondary dark:hover:bg-dark-secondary transition-colors duration-200"
+              className="lg:hidden mr-3 p-2 -ml-2 rounded-lg transition-colors duration-100 hover:bg-light-raised dark:hover:bg-dark-raised"
             >
               <Edit size={18} className="text-black/70 dark:text-white/70" />
             </a>
-            <div className="hidden lg:flex items-center gap-2 text-black/50 dark:text-white/50 min-w-0">
+            <div className="hidden lg:flex items-center gap-2 text-black/45 dark:text-white/45 min-w-0">
               <Clock size={14} />
               <span className="text-xs whitespace-nowrap">{timeAgo} ago</span>
             </div>
@@ -258,7 +258,7 @@ const Navbar = () => {
 
           <div className="flex items-center gap-1 min-w-0">
             <Popover className="relative">
-              <PopoverButton className="p-2 rounded-lg hover:bg-light-secondary dark:hover:bg-dark-secondary transition-colors duration-200">
+              <PopoverButton className="rounded-lg p-2 transition-colors duration-100 hover:bg-light-raised dark:hover:bg-dark-raised">
                 <Share size={16} className="text-black/60 dark:text-white/60" />
               </PopoverButton>
               <Transition
@@ -270,39 +270,39 @@ const Navbar = () => {
                 leaveFrom="opacity-100 translate-y-0"
                 leaveTo="opacity-0 translate-y-1"
               >
-                <PopoverPanel className="absolute right-0 mt-2 w-64 origin-top-right rounded-2xl bg-light-primary dark:bg-dark-primary border border-light-200 dark:border-dark-200 shadow-xl shadow-black/10 dark:shadow-black/30 z-50">
+                <PopoverPanel className="absolute right-0 z-50 mt-2 w-64 origin-top-right rounded-xl border border-light-200 bg-light-primary shadow-lg dark:border-dark-200 dark:bg-dark-primary">
                   <div className="p-3">
                     <div className="mb-2">
-                      <p className="text-xs font-medium text-black/40 dark:text-white/40 uppercase tracking-wide">
-                        Export Chat
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-black/40 dark:text-white/40">
+                        Экспорт чата
                       </p>
                     </div>
                     <div className="space-y-1">
                       <button
-                        className="w-full flex items-center gap-3 px-3 py-2 text-left rounded-xl hover:bg-light-secondary dark:hover:bg-dark-secondary transition-colors duration-200"
+                        className="w-full flex items-center gap-3 px-3 py-2 text-left rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised transition-colors duration-200"
                         onClick={() => exportAsMarkdown(sections, title || '')}
                       >
-                        <FileText size={16} className="text-[#24A0ED]" />
+                        <FileText size={16} className="text-brand" />
                         <div>
                           <p className="text-sm font-medium text-black dark:text-white">
                             Markdown
                           </p>
                           <p className="text-xs text-black/50 dark:text-white/50">
-                            .md format
+                            файл .md
                           </p>
                         </div>
                       </button>
                       <button
-                        className="w-full flex items-center gap-3 px-3 py-2 text-left rounded-xl hover:bg-light-secondary dark:hover:bg-dark-secondary transition-colors duration-200"
+                        className="w-full flex items-center gap-3 px-3 py-2 text-left rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised transition-colors duration-200"
                         onClick={() => exportAsPDF(sections, title || '')}
                       >
-                        <FileDown size={16} className="text-[#24A0ED]" />
+                        <FileDown size={16} className="text-brand" />
                         <div>
                           <p className="text-sm font-medium text-black dark:text-white">
                             PDF
                           </p>
                           <p className="text-xs text-black/50 dark:text-white/50">
-                            Document format
+                            документ PDF
                           </p>
                         </div>
                       </button>

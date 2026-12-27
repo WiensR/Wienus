@@ -49,23 +49,23 @@ const ModelSelect = ({
       }
     } catch (error) {
       console.error('Error saving config:', error);
-      toast.error('Failed to save configuration.');
+      toast.error('Не удалось сохранить настройки.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="rounded-xl border border-light-200 bg-light-primary/80 p-4 lg:p-6 transition-colors dark:border-dark-200 dark:bg-dark-primary/80">
+    <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm lg:text-sm text-black dark:text-white">
-            Select {type === 'chat' ? 'Chat Model' : 'Embedding Model'}
+          <h4 className="text-sm font-medium text-black dark:text-white">
+            {type === 'chat' ? 'Модель чата' : 'Модель эмбеддингов'}
           </h4>
-          <p className="text-[11px] lg:text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/50 dark:text-white/50">
             {type === 'chat'
-              ? 'Choose which model to use for generating responses'
-              : 'Choose which model to use for generating embeddings'}
+              ? 'Какая модель отвечает в чате'
+              : 'Какая модель считает эмбеддинги'}
           </p>
         </div>
         <Select

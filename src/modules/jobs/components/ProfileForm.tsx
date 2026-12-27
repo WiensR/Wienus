@@ -95,7 +95,7 @@ const ProfileForm = ({ profile }: ProfileFormProps) => {
     <form onSubmit={handleSubmit} className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
         href="/jobs"
-        className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+        className="text-sm text-brand hover:underline dark:text-brand-hover"
       >
         ← К вакансиям
       </Link>
@@ -151,7 +151,7 @@ const ProfileForm = ({ profile }: ProfileFormProps) => {
                 name="formats"
                 value={f.value}
                 defaultChecked={profile.formats.includes(f.value)}
-                className="accent-sky-600"
+                className="accent-brand"
               />
               {f.label}
             </label>
@@ -185,7 +185,7 @@ const ProfileForm = ({ profile }: ProfileFormProps) => {
 
         <button
           type="submit"
-          className="self-start rounded-lg bg-sky-600 px-4 py-2 text-sm text-white hover:bg-sky-700"
+          className="self-start rounded-lg bg-brand px-4 py-2 text-sm text-white hover:bg-brand-hover"
         >
           {pending === 'save' ? 'Сохраняю…' : 'Сохранить'}
         </button>

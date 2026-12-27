@@ -7,6 +7,7 @@ import {
 } from '@/lib/config/types';
 import ModelProvider from './ModelProvider';
 import ModelSelect from './ModelSelect';
+import { Plug2 } from 'lucide-react';
 
 const Models = ({
   fields,
@@ -18,10 +19,10 @@ const Models = ({
   const [providers, setProviders] = useState<ConfigModelProvider[]>(values);
 
   return (
-    <div className="flex-1 space-y-6 overflow-y-auto py-6">
-      <div className="flex flex-col px-6 gap-y-4">
-        <h3 className="text-xs lg:text-xs text-black/70 dark:text-white/70">
-          Select models
+    <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+      <div className="flex flex-col gap-y-4">
+        <h3 className="text-xs uppercase tracking-wider text-black/45 dark:text-white/45">
+          Модели по умолчанию
         </h3>
         <ModelSelect
           providers={values.filter((p) =>
@@ -37,37 +38,27 @@ const Models = ({
         />
       </div>
       <div className="border-t border-light-200 dark:border-dark-200" />
-      <div className="flex flex-row justify-between items-center px-6 ">
-        <p className="text-xs lg:text-xs text-black/70 dark:text-white/70">
-          Manage connections
+      <div className="flex flex-row items-center justify-between">
+        <p className="text-xs uppercase tracking-wider text-black/45 dark:text-white/45">
+          Подключения
         </p>
         <AddProvider modelProviders={fields} setProviders={setProviders} />
       </div>
-      <div className="flex flex-col px-6 gap-y-4">
+      <div className="flex flex-col gap-y-4">
         {providers.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12 px-4 rounded-lg border-2 border-dashed border-light-200 dark:border-dark-200 bg-light-secondary/10 dark:bg-dark-secondary/10">
-            <div className="p-3 rounded-full bg-sky-500/10 dark:bg-sky-500/10 mb-3">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-8 h-8 text-sky-500"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 10V3L4 14h7v7l9-11h-7z"
-                />
-              </svg>
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-light-200 px-4 py-12 dark:border-dark-200">
+            <div className="mb-3 rounded-full bg-brand-tintLight p-3 dark:bg-brand-tintDark">
+              <Plug2
+                size={22}
+                strokeWidth={1.5}
+                className="text-brand-onTintLight dark:text-brand-onTintDark"
+              />
             </div>
-            <p className="text-sm font-medium text-black/70 dark:text-white/70 mb-1">
-              No connections yet
+            <p className="mb-1 text-sm font-medium text-black/80 dark:text-white/80">
+              Подключений пока нет
             </p>
-            <p className="text-xs text-black/50 dark:text-white/50 text-center max-w-sm mb-4">
-              Add your first connection to start using AI models. Connect to
-              OpenAI, Anthropic, Ollama, and more.
+            <p className="mb-4 max-w-sm text-center text-xs text-black/50 dark:text-white/50">
+              Добавьте первое подключение: OpenAI, Anthropic, Ollama и другие.
             </p>
           </div>
         ) : (

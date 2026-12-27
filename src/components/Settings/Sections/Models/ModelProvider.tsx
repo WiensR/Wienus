@@ -59,10 +59,10 @@ const ModelProvider = ({
           }) as ConfigModelProvider[],
       );
 
-      toast.success('Model deleted successfully.');
+      toast.success('Модель удалена');
     } catch (err) {
       console.error('Failed to delete model', err);
-      toast.error('Failed to delete model.');
+      toast.error('Не удалось удалить модель');
     }
   };
 
@@ -76,12 +76,16 @@ const ModelProvider = ({
   return (
     <div
       key={modelProvider.id}
-      className="border border-light-200 dark:border-dark-200 rounded-lg overflow-hidden bg-light-primary dark:bg-dark-primary"
+      className="overflow-hidden rounded-xl border border-light-200 bg-light-secondary dark:border-dark-200 dark:bg-dark-secondary"
     >
-      <div className="px-5 py-3.5 flex flex-row justify-between w-full items-center border-b border-light-200 dark:border-dark-200 bg-light-secondary/30 dark:bg-dark-secondary/30">
+      <div className="flex w-full flex-row items-center justify-between border-b border-light-200 px-5 py-3.5 dark:border-dark-200">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-md bg-sky-500/10 dark:bg-sky-500/10">
-            <Plug2 size={14} className="text-sky-500" />
+          <div className="rounded-md bg-brand-tintLight p-1.5 dark:bg-brand-tintDark">
+            <Plug2
+              size={14}
+              strokeWidth={1.5}
+              className="text-brand-onTintLight dark:text-brand-onTintDark"
+            />
           </div>
           <div className="flex flex-col">
             <p className="text-sm lg:text-sm text-black dark:text-white font-medium">
@@ -89,7 +93,7 @@ const ModelProvider = ({
             </p>
             {modelCount > 0 && (
               <p className="text-[10px] lg:text-[11px] text-black/50 dark:text-white/50">
-                {modelCount} model{modelCount !== 1 ? 's' : ''} configured
+                {modelCount} {modelCount === 1 ? 'модель' : modelCount < 5 ? 'модели' : 'моделей'}
               </p>
             )}
           </div>
@@ -109,8 +113,8 @@ const ModelProvider = ({
       <div className="flex flex-col gap-y-4 px-5 py-4">
         <div className="flex flex-col gap-y-2">
           <div className="flex flex-row w-full justify-between items-center">
-            <p className="text-[11px] lg:text-[11px] font-medium text-black/70 dark:text-white/70 uppercase tracking-wide">
-              Chat Models
+            <p className="text-[11px] font-medium uppercase tracking-wider text-black/45 dark:text-white/45">
+              Модели чата
             </p>
             {!modelProvider.chatModels.some((m) => m.key === 'error') && (
               <AddModel
@@ -133,9 +137,9 @@ const ModelProvider = ({
               </div>
             ) : modelProvider.chatModels.filter((m) => m.key !== 'error')
                 .length === 0 && !hasError ? (
-              <div className="flex flex-col items-center justify-center py-4 px-4 rounded-lg border-2 border-dashed border-light-200 dark:border-dark-200 bg-light-secondary/20 dark:bg-dark-secondary/20">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-light-200 px-4 py-4 dark:border-dark-200">
                 <p className="text-xs text-black/50 dark:text-white/50 text-center">
-                  No chat models configured
+                  Модели чата не добавлены
                 </p>
               </div>
             ) : modelProvider.chatModels.filter((m) => m.key !== 'error')
@@ -144,14 +148,15 @@ const ModelProvider = ({
                 {modelProvider.chatModels.map((model, index) => (
                   <div
                     key={`${modelProvider.id}-chat-${model.key}-${index}`}
-                    className="flex flex-row items-center space-x-1.5 text-xs lg:text-xs text-black/70 dark:text-white/70 rounded-lg bg-light-secondary dark:bg-dark-secondary px-3 py-1.5 border border-light-200 dark:border-dark-200"
+                    className="flex flex-row items-center gap-1.5 rounded-full border border-light-200 bg-light-primary px-3 py-1.5 text-xs text-black/75 dark:border-dark-200 dark:bg-dark-primary dark:text-white/75"
                   >
                     <span>{model.name}</span>
                     <button
                       onClick={() => {
                         handleModelDelete('chat', model.key);
                       }}
-                      className="hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                      aria-label="Удалить модель"
+                      className="rounded p-0.5 text-black/35 transition-colors duration-100 hover:bg-red-500/10 hover:text-red-500 dark:text-white/35 dark:hover:text-red-400"
                     >
                       <X size={12} />
                     </button>
@@ -164,8 +169,8 @@ const ModelProvider = ({
 
         <div className="flex flex-col gap-y-2">
           <div className="flex flex-row w-full justify-between items-center">
-            <p className="text-[11px] lg:text-[11px] font-medium text-black/70 dark:text-white/70 uppercase tracking-wide">
-              Embedding Models
+            <p className="text-[11px] font-medium uppercase tracking-wider text-black/45 dark:text-white/45">
+              Эмбеддинги
             </p>
             {!modelProvider.embeddingModels.some((m) => m.key === 'error') && (
               <AddModel
@@ -188,9 +193,9 @@ const ModelProvider = ({
               </div>
             ) : modelProvider.embeddingModels.filter((m) => m.key !== 'error')
                 .length === 0 && !hasError ? (
-              <div className="flex flex-col items-center justify-center py-4 px-4 rounded-lg border-2 border-dashed border-light-200 dark:border-dark-200 bg-light-secondary/20 dark:bg-dark-secondary/20">
+              <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-light-200 px-4 py-4 dark:border-dark-200">
                 <p className="text-xs text-black/50 dark:text-white/50 text-center">
-                  No embedding models configured
+                  Модели эмбеддингов не добавлены
                 </p>
               </div>
             ) : modelProvider.embeddingModels.filter((m) => m.key !== 'error')
@@ -199,14 +204,15 @@ const ModelProvider = ({
                 {modelProvider.embeddingModels.map((model, index) => (
                   <div
                     key={`${modelProvider.id}-embedding-${model.key}-${index}`}
-                    className="flex flex-row items-center space-x-1.5 text-xs lg:text-xs text-black/70 dark:text-white/70 rounded-lg bg-light-secondary dark:bg-dark-secondary px-3 py-1.5 border border-light-200 dark:border-dark-200"
+                    className="flex flex-row items-center gap-1.5 rounded-full border border-light-200 bg-light-primary px-3 py-1.5 text-xs text-black/75 dark:border-dark-200 dark:bg-dark-primary dark:text-white/75"
                   >
                     <span>{model.name}</span>
                     <button
                       onClick={() => {
                         handleModelDelete('embedding', model.key);
                       }}
-                      className="hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                      aria-label="Удалить модель"
+                      className="rounded p-0.5 text-black/35 transition-colors duration-100 hover:bg-red-500/10 hover:text-red-500 dark:text-white/35 dark:hover:text-red-400"
                     >
                       <X size={12} />
                     </button>

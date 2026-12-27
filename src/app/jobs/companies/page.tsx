@@ -21,7 +21,7 @@ const Page = async ({ searchParams }: PageProps) => {
     <div className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
         href="/jobs"
-        className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+        className="text-sm text-brand hover:underline dark:text-brand-hover"
       >
         ← К вакансиям
       </Link>
@@ -58,7 +58,7 @@ const Page = async ({ searchParams }: PageProps) => {
               className={cn(
                 'rounded-full border px-3 py-1 text-sm',
                 query.toLowerCase() === skill.toLowerCase()
-                  ? 'border-sky-600 bg-sky-600 text-white'
+                  ? 'border-brand bg-brand text-white'
                   : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
               )}
             >
@@ -113,7 +113,7 @@ const Page = async ({ searchParams }: PageProps) => {
                       href={lead.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-sky-600 hover:underline dark:text-sky-400"
+                      className="text-sm text-brand hover:underline dark:text-brand-hover"
                     >
                       Открыть
                     </a>

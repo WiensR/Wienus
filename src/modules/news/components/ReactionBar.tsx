@@ -10,7 +10,8 @@ type ReactionBarProps = {
   item: NewsItem;
 };
 
-const buttonClass = 'rounded-lg p-1.5 transition-colors';
+const buttonClass =
+  'inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-100';
 
 const ReactionBar = ({ item }: ReactionBarProps) => {
   const [reaction, setOptimisticReaction] = useOptimistic(item.reaction);
@@ -36,7 +37,26 @@ const ReactionBar = ({ item }: ReactionBarProps) => {
   };
 
   return (
-    <div className="flex items-center gap-1 text-black/40 dark:text-white/40">
+    <div className="flex items-center gap-1">
+      <button
+        type="button"
+        aria-label={saved ? 'Убрать из сохранённого' : 'Сохранить'}
+        aria-pressed={saved}
+        onClick={save}
+        className={cn(
+          buttonClass,
+          'hover:bg-light-raised dark:hover:bg-dark-raised',
+          saved
+            ? 'text-accent'
+            : 'text-black/45 hover:text-black dark:text-white/45 dark:hover:text-white',
+        )}
+      >
+        <Bookmark
+          size={15}
+          strokeWidth={1.5}
+          fill={saved ? 'currentColor' : 'none'}
+        />
+      </button>
       <button
         type="button"
         aria-label="Нравится"
@@ -44,11 +64,13 @@ const ReactionBar = ({ item }: ReactionBarProps) => {
         onClick={() => react('like')}
         className={cn(
           buttonClass,
-          'hover:text-green-600',
-          reaction === 'like' && 'text-green-600 dark:text-green-400',
+          'hover:bg-light-raised dark:hover:bg-dark-raised',
+          reaction === 'like'
+            ? 'text-brand dark:text-brand-hover'
+            : 'text-black/45 hover:text-black dark:text-white/45 dark:hover:text-white',
         )}
       >
-        <ThumbsUp size={16} />
+        <ThumbsUp size={15} strokeWidth={1.5} />
       </button>
       <button
         type="button"
@@ -57,24 +79,13 @@ const ReactionBar = ({ item }: ReactionBarProps) => {
         onClick={() => react('dislike')}
         className={cn(
           buttonClass,
-          'hover:text-red-500',
-          reaction === 'dislike' && 'text-red-500 dark:text-red-400',
+          'hover:bg-light-raised dark:hover:bg-dark-raised',
+          reaction === 'dislike'
+            ? 'text-red-500 dark:text-red-400'
+            : 'text-black/45 hover:text-black dark:text-white/45 dark:hover:text-white',
         )}
       >
-        <ThumbsDown size={16} />
-      </button>
-      <button
-        type="button"
-        aria-label="Сохранить"
-        aria-pressed={saved}
-        onClick={save}
-        className={cn(
-          buttonClass,
-          'hover:text-sky-600',
-          saved && 'text-sky-600 dark:text-sky-400',
-        )}
-      >
-        <Bookmark size={16} fill={saved ? 'currentColor' : 'none'} />
+        <ThumbsDown size={15} strokeWidth={1.5} />
       </button>
     </div>
   );

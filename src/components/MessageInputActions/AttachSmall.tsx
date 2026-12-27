@@ -75,7 +75,7 @@ const AttachSmall = () => {
 
   return loading ? (
     <div className="flex flex-row items-center justify-between space-x-1 p-1 ">
-      <LoaderCircle size={20} className="text-sky-500 animate-spin" />
+      <LoaderCircle size={20} className="text-brand animate-spin" />
     </div>
   ) : files.length > 0 ? (
     <Popover className="max-w-[15rem] md:max-w-md lg:max-w-lg">
@@ -83,9 +83,9 @@ const AttachSmall = () => {
         <>
           <PopoverButton
             type="button"
-            className="flex flex-row items-center justify-between space-x-1 p-1 text-black/50 dark:text-white/50 rounded-xl hover:bg-light-secondary dark:hover:bg-dark-secondary active:scale-95 transition duration-200 hover:text-black dark:hover:text-white"
+            className="flex flex-row items-center justify-between space-x-1 p-1 text-black/50 dark:text-white/50 rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised active:scale-95 transition duration-200 hover:text-black dark:hover:text-white"
           >
-            <File size={20} className="text-sky-500" />
+            <File size={20} className="text-brand" />
           </PopoverButton>
           <AnimatePresence>
             {open && (
@@ -169,7 +169,7 @@ const AttachSmall = () => {
     <button
       type="button"
       onClick={() => fileInputRef.current.click()}
-      className="flex flex-row items-center space-x-1 text-black/50 dark:text-white/50 rounded-xl hover:bg-light-secondary dark:hover:bg-dark-secondary transition duration-200 hover:text-black dark:hover:text-white p-1"
+      className="flex flex-row items-center space-x-1 text-black/50 dark:text-white/50 rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised transition duration-200 hover:text-black dark:hover:text-white p-1"
     >
       <input
         type="file"

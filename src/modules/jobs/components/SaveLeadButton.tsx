@@ -42,7 +42,7 @@ const SaveLeadButton = ({
       type="button"
       onClick={save}
       disabled={pending || saved}
-      className="text-sm text-sky-600 hover:underline disabled:opacity-60 dark:text-sky-400"
+      className="text-sm text-brand hover:underline disabled:opacity-60 dark:text-brand-hover"
     >
       {saved ? 'Сохранено' : pending ? 'Сохраняю…' : 'Сохранить'}
     </button>

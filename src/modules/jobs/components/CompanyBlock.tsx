@@ -46,7 +46,7 @@ const CompanyBlock = ({ company, initial }: CompanyBlockProps) => {
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sky-600 hover:underline dark:text-sky-400"
+                  className="text-brand hover:underline dark:text-brand-hover"
                 >
                   {source.title}
                 </a>
@@ -59,7 +59,7 @@ const CompanyBlock = ({ company, initial }: CompanyBlockProps) => {
           type="button"
           onClick={handleClick}
           disabled={pending}
-          className="mt-2 text-sky-600 hover:underline disabled:opacity-60 dark:text-sky-400"
+          className="mt-2 text-brand hover:underline disabled:opacity-60 dark:text-brand-hover"
         >
           {pending ? 'Ищу…' : 'Найти в интернете'}
         </button>

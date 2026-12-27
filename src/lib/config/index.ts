@@ -23,40 +23,44 @@ class ConfigManager {
   uiConfigSections: UIConfigSections = {
     preferences: [
       {
-        name: 'Theme',
+        name: 'Тема оформления',
         key: 'theme',
         type: 'select',
         options: [
           {
-            name: 'Light',
-            value: 'light',
+            name: 'Системная',
+            value: 'system',
           },
           {
-            name: 'Dark',
+            name: 'Тёмная',
             value: 'dark',
+          },
+          {
+            name: 'Светлая',
+            value: 'light',
           },
         ],
         required: false,
-        description: 'Choose between light and dark layouts for the app.',
+        description: 'Оформление интерфейса: тёмная, светлая или как в системе.',
         default: 'dark',
         scope: 'client',
       },
       {
-        name: 'Measurement Unit',
+        name: 'Единицы измерения',
         key: 'measureUnit',
         type: 'select',
         options: [
           {
-            name: 'Imperial',
+            name: 'Имперские',
             value: 'Imperial',
           },
           {
-            name: 'Metric',
+            name: 'Метрические',
             value: 'Metric',
           },
         ],
         required: false,
-        description: 'Choose between Metric  and Imperial measurement unit.',
+        description: 'Метрические или имперские единицы измерения.',
         default: 'Metric',
         scope: 'client',
       },

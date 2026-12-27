@@ -40,7 +40,7 @@ const ScoreAllButton = ({ vacancies }: ScoreAllButtonProps) => {
     <button
       type="button"
       onClick={progress ? stop : handleStart}
-      className="rounded-lg px-3 py-2 text-sm text-sky-600 hover:bg-light-200 dark:text-sky-400 dark:hover:bg-dark-200"
+      className="rounded-lg px-3 py-2 text-sm text-brand hover:bg-light-200 dark:text-brand-hover dark:hover:bg-dark-200"
     >
       {progress
         ? `Оцениваю ${progress.current} из ${progress.total}. Остановить`

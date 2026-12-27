@@ -1,101 +1,104 @@
+'use client';
+
 import { cn } from '@/lib/utils';
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import TextareaAutosize from 'react-textarea-autosize';
 import AttachSmall from './MessageInputActions/AttachSmall';
+import SourceChips from './MessageInputActions/SourceChips';
 import { useChat } from '@/lib/hooks/useChat';
 
 const MessageInput = () => {
   const { loading, sendMessage } = useChat();
-
-  const [copilotEnabled, setCopilotEnabled] = useState(false);
   const [message, setMessage] = useState('');
   const [textareaRows, setTextareaRows] = useState(1);
   const [mode, setMode] = useState<'multi' | 'single'>('single');
 
   useEffect(() => {
-    if (textareaRows >= 2 && message && mode === 'single') {
-      setMode('multi');
-    } else if (!message && mode === 'multi') {
-      setMode('single');
-    }
+    if (textareaRows >= 2 && message && mode === 'single') setMode('multi');
+    else if (!message && mode === 'multi') setMode('single');
   }, [textareaRows, mode, message]);
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const activeElement = document.activeElement;
-
+      const el = document.activeElement;
       const isInputFocused =
-        activeElement?.tagName === 'INPUT' ||
-        activeElement?.tagName === 'TEXTAREA' ||
-        activeElement?.hasAttribute('contenteditable');
-
+        el?.tagName === 'INPUT' ||
+        el?.tagName === 'TEXTAREA' ||
+        el?.hasAttribute('contenteditable');
       if (e.key === '/' && !isInputFocused) {
         e.preventDefault();
         inputRef.current?.focus();
       }
     };
-
     document.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const submit = () => {
+    const text = message.trim();
+    if (!text || loading) return;
+    sendMessage(text);
+    setMessage('');
+  };
+
   return (
-    <form
-      onSubmit={(e) => {
-        if (loading) return;
-        e.preventDefault();
-        sendMessage(message);
-        setMessage('');
-      }}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' && !e.shiftKey && !loading) {
+    <div className="flex w-full flex-col gap-3">
+      <SourceChips />
+
+      <form
+        onSubmit={(e) => {
           e.preventDefault();
-          sendMessage(message);
-          setMessage('');
-        }
-      }}
-      className={cn(
-        'relative bg-light-secondary dark:bg-dark-secondary p-4 flex items-center overflow-visible border border-light-200 dark:border-dark-200 shadow-sm shadow-light-200/10 dark:shadow-black/20 transition-all duration-200 focus-within:border-light-300 dark:focus-within:border-dark-300',
-        mode === 'multi' ? 'flex-col rounded-2xl' : 'flex-row rounded-full',
-      )}
-    >
-      {mode === 'single' && <AttachSmall />}
-      <TextareaAutosize
-        ref={inputRef}
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        onHeightChange={(height, props) => {
-          setTextareaRows(Math.ceil(height / props.rowHeight));
+          submit();
         }}
-        className="transition bg-transparent dark:placeholder:text-white/50 placeholder:text-sm text-sm dark:text-white resize-none focus:outline-none w-full px-2 max-h-24 lg:max-h-36 xl:max-h-48 flex-grow flex-shrink"
-        placeholder="Ask a follow-up"
-      />
-      {mode === 'single' && (
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey && !loading) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+        className={cn(
+          'relative flex items-center overflow-visible border border-light-200 bg-light-secondary p-3 transition-colors duration-100 focus-within:border-brand dark:border-dark-200 dark:bg-dark-secondary dark:focus-within:border-brand-hover',
+          mode === 'multi'
+            ? 'flex-col items-stretch gap-2 rounded-2xl'
+            : 'flex-row gap-2 rounded-2xl',
+        )}
+      >
+        {mode === 'single' && <AttachSmall />}
+        <TextareaAutosize
+          ref={inputRef}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          onHeightChange={(height, props) => {
+            setTextareaRows(Math.ceil(height / props.rowHeight));
+          }}
+          className="max-h-24 w-full flex-grow flex-shrink resize-none bg-transparent px-1 text-sm text-black placeholder:text-black/40 focus:outline-none dark:text-white dark:placeholder:text-white/40 lg:max-h-36 xl:max-h-48"
+          placeholder="Спросите что угодно…"
+        />
+
         <button
+          type="submit"
+          aria-label="Отправить сообщение"
           disabled={message.trim().length === 0 || loading}
-          className="bg-[#24A0ED] text-white disabled:text-black/50 dark:disabled:text-white/50 hover:bg-opacity-85 transition duration-100 disabled:bg-[#e0e0dc79] dark:disabled:bg-[#ececec21] rounded-full p-2"
+          className={cn(
+            'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-100',
+            message.trim().length === 0 || loading
+              ? 'cursor-not-allowed bg-light-raised text-black/30 dark:bg-dark-raised dark:text-white/30'
+              : 'bg-brand text-white hover:bg-brand-hover dark:text-dark-primary',
+          )}
         >
-          <ArrowUp className="bg-background" size={17} />
+          <ArrowUp size={16} strokeWidth={1.75} />
         </button>
-      )}
-      {mode === 'multi' && (
-        <div className="flex flex-row items-center justify-between w-full pt-2">
-          <AttachSmall />
-          <button
-            disabled={message.trim().length === 0 || loading}
-            className="bg-[#24A0ED] text-white disabled:text-black/50 dark:disabled:text-white/50 hover:bg-opacity-85 transition duration-100 disabled:bg-[#e0e0dc79] dark:disabled:bg-[#ececec21] rounded-full p-2"
-          >
-            <ArrowUp className="bg-background" size={17} />
-          </button>
-        </div>
-      )}
-    </form>
+
+        {mode === 'multi' && (
+          <div className="flex items-center justify-start pt-1">
+            <AttachSmall />
+          </div>
+        )}
+      </form>
+    </div>
   );
 };
 

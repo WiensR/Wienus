@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import type { Metadata } from 'next';
-import { Montserrat } from 'next/font/google';
+import { Inter, Playfair_Display, Lora } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import Sidebar from '@/components/Sidebar';
@@ -12,16 +12,29 @@ import SetupWizard from '@/components/Setup/SetupWizard';
 import { ChatProvider } from '@/lib/hooks/useChat';
 import { getNavCounts } from '@/modules/core/navCounts';
 
-const montserrat = Montserrat({
-  weight: ['300', '400', '500', '700'],
-  subsets: ['latin'],
+const inter = Inter({
+  subsets: ['latin', 'cyrillic'],
   display: 'swap',
-  fallback: ['Arial', 'sans-serif'],
+  variable: '--font-inter',
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['500', '600'],
+  display: 'swap',
+  variable: '--font-playfair',
+});
+
+const lora = Lora({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-lora',
 });
 
 export const metadata: Metadata = {
-  title: 'Vane - Direct your curiosity',
-  description: 'Vane is an AI powered answering engine.',
+  title: 'Wienus',
+  description: 'Wienus — личный ИИ-кабинет: чат, исследования, вакансии и новости.',
 };
 
 export default function RootLayout({
@@ -34,8 +47,12 @@ export default function RootLayout({
   const navCounts = setupComplete ? getNavCounts() : undefined;
 
   return (
-    <html className="h-full" lang="en" suppressHydrationWarning>
-      <body className={cn('h-full antialiased', montserrat.className)}>
+    <html
+      className={cn('h-full', inter.variable, playfair.variable, lora.variable)}
+      lang="ru"
+      suppressHydrationWarning
+    >
+      <body className={cn('h-full font-sans antialiased', inter.className)}>
         <ThemeProvider>
           {setupComplete ? (
             <ChatProvider>
@@ -45,7 +62,7 @@ export default function RootLayout({
                   unstyled: true,
                   classNames: {
                     toast:
-                      'bg-light-secondary dark:bg-dark-secondary dark:text-white/70 text-black-70 rounded-lg p-4 flex flex-row items-center space-x-2',
+                      'bg-light-secondary dark:bg-dark-secondary dark:text-white/70 text-black/70 rounded-lg border border-light-200 dark:border-dark-200 p-4 flex flex-row items-center space-x-2',
                   },
                 }}
               />

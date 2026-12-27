@@ -21,7 +21,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #e8edf1 transparent; /* light-200 */
+    scrollbar-color: #d0dde1 transparent; /* light border */
   }
 
   *::-webkit-scrollbar {
@@ -34,49 +34,63 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #e8edf1; /* light-200 */
+    background: #d0dde1; /* light border */
     border-radius: 3px;
     transition: background 0.2s ease;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: #d0d7de; /* light-300 */
-  }
-
-  @media (prefers-color-scheme: dark) {
-    * {
-      scrollbar-color: #21262d transparent; /* dark-200 */
-    }
-
-    *::-webkit-scrollbar-thumb {
-      background: #21262d; /* dark-200 */
-    }
-
-    *::-webkit-scrollbar-thumb:hover {
-      background: #30363d; /* dark-300 */
-    }
+    background: #b5c6cc; /* light border strong */
   }
 
   :root.dark *,
   html.dark *,
   body.dark * {
-    scrollbar-color: #21262d transparent; /* dark-200 */
+    scrollbar-color: #26363c transparent; /* dark border */
   }
 
   :root.dark *::-webkit-scrollbar-thumb,
   html.dark *::-webkit-scrollbar-thumb,
   body.dark *::-webkit-scrollbar-thumb {
-    background: #21262d; /* dark-200 */
+    background: #26363c; /* dark border */
   }
 
   :root.dark *::-webkit-scrollbar-thumb:hover,
   html.dark *::-webkit-scrollbar-thumb:hover,
   body.dark *::-webkit-scrollbar-thumb:hover {
-    background: #30363d; /* dark-300 */
+    background: #3a4e55; /* dark border strong */
   }
 
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Зернистый фон + мягкие бирюзово-оранжевые подсветки (макет Main theme). */
+  .app-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 22% 28%, rgba(16, 53, 53, 0.45) 0%, transparent 55%),
+      radial-gradient(circle at 82% 78%, rgba(59, 29, 10, 0.38) 0%, transparent 50%);
+    background-color: #0a1214;
+  }
+
+  html:not(.dark) .app-backdrop {
+    background-image:
+      radial-gradient(circle at 22% 28%, rgba(0, 107, 95, 0.07) 0%, transparent 55%),
+      radial-gradient(circle at 82% 78%, rgba(157, 67, 0, 0.07) 0%, transparent 50%);
+    background-color: #f5f8f9;
+  }
+
+  .app-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.11;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 

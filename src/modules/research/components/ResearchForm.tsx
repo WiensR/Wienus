@@ -42,46 +42,55 @@ const ResearchForm = () => {
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-2">
-      <div className="flex flex-wrap gap-2">
-        {researchModes.map((value) => (
-          <label
-            key={value}
-            className={
-              value === mode
-                ? 'cursor-pointer rounded-lg border border-sky-600 bg-sky-600 px-3 py-1.5 text-sm text-white'
-                : 'cursor-pointer rounded-lg border border-light-200 px-3 py-1.5 text-sm text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200'
-            }
-          >
-            <input
-              type="radio"
-              name="mode"
-              value={value}
-              checked={value === mode}
-              onChange={() => setMode(value)}
-              className="sr-only"
-            />
-            {MODES[value].label}
+    <form
+      onSubmit={submit}
+      className="flex flex-col gap-4 rounded-xl border border-light-200 bg-light-secondary p-4 dark:border-dark-200 dark:bg-dark-secondary"
+    >
+      <label className="flex flex-col gap-2">
+        <span className="text-[13px] font-medium text-black/60 dark:text-white/60">
+          Вопрос для исследования
+        </span>
+        <textarea
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          rows={3}
+          placeholder="Например: как устроен рынок труда frontend-разработчиков в России в 2026 году?"
+          className="w-full resize-none rounded-lg border border-light-200 bg-light-primary px-3 py-2.5 text-sm text-black placeholder:text-black/40 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40 dark:focus:border-brand-hover dark:focus:ring-brand-hover"
+        />
+      </label>
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="inline-flex items-center gap-2">
+            <span className="text-xs text-black/60 dark:text-white/60">
+              Глубина
+            </span>
+            <select
+              value={mode}
+              onChange={(e) => setMode(e.target.value as ResearchMode)}
+              className="h-8 rounded-md border border-light-200 bg-light-primary pl-3 pr-8 text-[13px] text-black focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:focus:border-brand-hover dark:focus:ring-brand-hover"
+            >
+              {researchModes.map((value) => (
+                <option key={value} value={value}>
+                  {MODES[value].label}
+                </option>
+              ))}
+            </select>
           </label>
-        ))}
+        </div>
+
+        <button
+          type="submit"
+          disabled={pending || question.trim().length < 10}
+          className="inline-flex h-9 items-center justify-center rounded-lg bg-accent px-4 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {pending ? 'Запускаю…' : 'Запустить исследование'}
+        </button>
       </div>
-      <p className="text-xs text-black/50 dark:text-white/50">
+
+      <p className="text-xs text-black/45 dark:text-white/45">
         {MODES[mode].hint}
       </p>
-      <textarea
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-        rows={3}
-        placeholder="Вопрос для отчёта: например, «как устроен рынок труда frontend-разработчиков в России в 2026»"
-        className="w-full rounded-lg border border-light-200 bg-white px-3 py-2 text-sm text-black placeholder:text-black/40 focus:outline-none dark:border-dark-200 dark:bg-dark-200 dark:text-white dark:placeholder:text-white/40"
-      />
-      <button
-        type="submit"
-        disabled={pending || question.trim().length < 10}
-        className="self-start rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
-      >
-        {pending ? 'Запускаю…' : 'Запустить исследование'}
-      </button>
     </form>
   );
 };

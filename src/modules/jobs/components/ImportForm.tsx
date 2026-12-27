@@ -82,7 +82,7 @@ const ImportForm = ({ onImported }: ImportFormProps) => {
         <button
           type="submit"
           disabled={isPending}
-          className="flex items-center gap-2 rounded-lg bg-sky-600 px-3 py-2 text-sm text-white hover:bg-sky-700 disabled:opacity-60"
+          className="flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm text-white hover:bg-brand-hover disabled:opacity-60"
         >
           {isPending && <Loader2 size={16} className="animate-spin" />}
           {isPending ? 'Разбираю…' : 'Разобрать и сохранить'}

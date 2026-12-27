@@ -19,7 +19,7 @@ type ModelSettingsFormProps = {
 };
 
 const selectClass =
-  'mt-1 w-full rounded-lg border border-light-200 bg-white px-2 py-1.5 text-sm text-black dark:border-dark-200 dark:bg-dark-200 dark:text-white';
+  'mt-1.5 h-9 w-full rounded-lg border border-light-200 bg-light-primary px-3 text-[13px] text-black transition-colors focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:focus:border-brand-hover';
 
 const toValue = (model: ModelRef | null) =>
   model ? `${model.providerId}::${model.key}` : '';
@@ -58,7 +58,7 @@ const ModelSettingsForm = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <label className="block text-sm text-black/70 dark:text-white/70">
+      <label className="block text-xs text-black/60 dark:text-white/60">
         Модель чата (дайджесты, оценка вакансий)
         <select
           value={chatValue}
@@ -81,7 +81,7 @@ const ModelSettingsForm = ({
         </select>
       </label>
 
-      <label className="block text-sm text-black/70 dark:text-white/70">
+      <label className="block text-xs text-black/60 dark:text-white/60">
         Модель эмбеддингов (ранжирование новостей)
         <select
           value={embeddingValue}
@@ -108,7 +108,7 @@ const ModelSettingsForm = ({
         type="button"
         onClick={submit}
         disabled={pending}
-        className="self-start rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+        className="inline-flex h-9 items-center self-start rounded-lg bg-brand px-4 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-brand-hover disabled:opacity-60 dark:text-dark-primary"
       >
         {pending ? 'Сохраняю…' : 'Сохранить'}
       </button>

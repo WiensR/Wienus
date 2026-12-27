@@ -22,32 +22,32 @@ import Personalization from './Sections/Personalization';
 const sections = [
   {
     key: 'preferences',
-    name: 'Preferences',
-    description: 'Customize your application preferences.',
+    name: 'Оформление',
+    description: 'Тема, плотность интерфейса и прочие предпочтения.',
     icon: Sliders,
     component: Preferences,
     dataAdd: 'preferences',
   },
   {
     key: 'personalization',
-    name: 'Personalization',
-    description: 'Customize the behavior and tone of the model.',
+    name: 'Персонализация',
+    description: 'Поведение и тон модели в ответах.',
     icon: ToggleRight,
     component: Personalization,
     dataAdd: 'personalization',
   },
   {
     key: 'models',
-    name: 'Models',
-    description: 'Connect to AI services and manage connections.',
+    name: 'Провайдеры и модели',
+    description: 'Локальные и облачные подключения для чата и исследований.',
     icon: BrainCog,
     component: Models,
     dataAdd: 'modelProviders',
   },
   {
     key: 'search',
-    name: 'Search',
-    description: 'Manage search settings.',
+    name: 'Поиск',
+    description: 'Поисковые системы, глубина и параметры выдачи.',
     icon: Search,
     component: SearchSection,
     dataAdd: 'search',
@@ -57,18 +57,30 @@ const sections = [
 const SettingsDialogue = ({
   isOpen,
   setIsOpen,
+  initialSection,
 }: {
   isOpen: boolean;
   setIsOpen: (active: boolean) => void;
+  initialSection?: string;
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [config, setConfig] = useState<any>(null);
-  const [activeSection, setActiveSection] = useState<string>(sections[0].key);
+  const [activeSection, setActiveSection] = useState<string>(
+    initialSection && sections.some((s) => s.key === initialSection)
+      ? initialSection
+      : sections[0].key,
+  );
   const [selectedSection, setSelectedSection] = useState(sections[0]);
 
   useEffect(() => {
     setSelectedSection(sections.find((s) => s.key === activeSection)!);
   }, [activeSection]);
+
+  useEffect(() => {
+    if (isOpen && initialSection && sections.some((s) => s.key === initialSection)) {
+      setActiveSection(initialSection);
+    }
+  }, [isOpen, initialSection]);
 
   useEffect(() => {
     if (isOpen) {
@@ -107,27 +119,28 @@ const SettingsDialogue = ({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.1 }}
-        className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/30 backdrop-blur-sm h-screen"
+        className="fixed inset-0 flex h-screen w-screen items-center justify-center bg-black/50 p-4"
       >
-        <DialogPanel className="space-y-4 border border-light-200 dark:border-dark-200 bg-light-primary dark:bg-dark-primary backdrop-blur-lg rounded-xl h-[calc(100vh-2%)] w-[calc(100vw-2%)] md:h-[calc(100vh-7%)] md:w-[calc(100vw-7%)] lg:h-[calc(100vh-20%)] lg:w-[calc(100vw-30%)] overflow-hidden flex flex-col">
+        <DialogPanel className="flex h-[calc(100vh-2%)] w-[calc(100vw-2%)] flex-col space-y-4 overflow-hidden rounded-2xl border border-light-200 bg-light-primary dark:border-dark-200 dark:bg-dark-primary md:h-[calc(100vh-7%)] md:w-[calc(100vw-7%)] lg:h-[calc(100vh-16%)] lg:w-[calc(100vw-30%)]">
           {isLoading ? (
             <div className="flex items-center justify-center h-full w-full">
               <Loader />
             </div>
           ) : (
             <div className="flex flex-1 inset-0 h-full overflow-hidden">
-              <div className="hidden lg:flex flex-col justify-between w-[240px] border-r border-white-200 dark:border-dark-200 h-full px-3 pt-3 overflow-y-auto">
+              <div className="hidden h-full w-[240px] flex-col justify-between overflow-y-auto border-r border-light-200 px-3 pt-3 dark:border-dark-200 lg:flex">
                 <div className="flex flex-col">
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="group flex flex-row items-center hover:bg-light-200 hover:dark:bg-dark-200 p-2 rounded-lg"
+                    className="group flex flex-row items-center rounded-lg p-2 transition-colors duration-100 hover:bg-light-raised dark:hover:bg-dark-raised"
                   >
                     <ChevronLeft
                       size={18}
-                      className="text-black/50 dark:text-white/50 group-hover:text-black/70 group-hover:dark:text-white/70"
+                      strokeWidth={1.5}
+                      className="text-black/50 dark:text-white/50 group-hover:text-black/80 group-hover:dark:text-white/80"
                     />
-                    <p className="text-black/50 dark:text-white/50 group-hover:text-black/70 group-hover:dark:text-white/70 text-[14px]">
-                      Back
+                    <p className="text-[14px] text-black/50 dark:text-white/50 group-hover:text-black/80 group-hover:dark:text-white/80">
+                      Назад
                     </p>
                   </button>
 
@@ -136,10 +149,10 @@ const SettingsDialogue = ({
                       <button
                         key={section.dataAdd}
                         className={cn(
-                          `flex flex-row items-center space-x-2 px-2 py-1.5 rounded-lg w-full text-sm hover:bg-light-200 hover:dark:bg-dark-200 transition duration-200 active:scale-95`,
+                          'flex w-full flex-row items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors duration-100',
                           activeSection === section.key
-                            ? 'bg-light-200 dark:bg-dark-200 text-black/90 dark:text-white/90'
-                            : ' text-black/70 dark:text-white/70',
+                            ? 'border-l-2 border-brand bg-light-raised font-medium text-black dark:border-brand-hover dark:bg-dark-raised dark:text-white'
+                            : 'border-l-2 border-transparent text-black/60 hover:bg-light-raised hover:text-black dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white',
                         )}
                         onClick={() => setActiveSection(section.key)}
                       >
@@ -150,8 +163,8 @@ const SettingsDialogue = ({
                   </div>
                 </div>
                 <div className="flex flex-col space-y-1 py-[18px] px-2">
-                  <p className="text-xs text-black/70 dark:text-white/70">
-                    Version: {process.env.NEXT_PUBLIC_VERSION}
+                  <p className="font-mono text-[11px] text-black/40 dark:text-white/40">
+                    версия {process.env.NEXT_PUBLIC_VERSION}
                   </p>
                   <a
                     href="https://github.com/itzcrazykns/vane"
@@ -168,7 +181,7 @@ const SettingsDialogue = ({
                 <div className="flex flex-row lg:hidden w-full justify-between px-[20px] my-4 flex-shrink-0">
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="group flex flex-row items-center hover:bg-light-200 hover:dark:bg-dark-200 rounded-lg mr-[40%]"
+                    className="group mr-[40%] flex flex-row items-center rounded-lg hover:bg-light-raised dark:hover:bg-dark-raised"
                   >
                     <ArrowLeft
                       size={18}
@@ -192,12 +205,12 @@ const SettingsDialogue = ({
                 </div>
                 {selectedSection.component && (
                   <div className="flex flex-1 flex-col overflow-hidden">
-                    <div className="border-b border-light-200/60 px-6 pb-6 lg:pt-6 dark:border-dark-200/60 flex-shrink-0">
-                      <div className="flex flex-col">
-                        <h4 className="font-medium text-black dark:text-white text-sm lg:text-sm">
+                    <div className="flex-shrink-0 border-b border-light-200 px-6 pb-5 lg:pt-6 dark:border-dark-200">
+                      <div className="flex flex-col gap-0.5">
+                        <h4 className="text-[17px] font-semibold text-black dark:text-white">
                           {selectedSection.name}
                         </h4>
-                        <p className="text-[11px] lg:text-xs text-black/50 dark:text-white/50">
+                        <p className="text-xs text-black/50 dark:text-white/50">
                           {selectedSection.description}
                         </p>
                       </div>

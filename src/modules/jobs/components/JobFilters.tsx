@@ -4,7 +4,7 @@ import type { JobFilter } from '../types';
 const FILTERS: { value: JobFilter; label: string }[] = [
   { value: 'all', label: 'Все' },
   { value: 'unread', label: 'Непрочитанные' },
-  { value: 'like', label: 'Понравились' },
+  { value: 'like', label: 'Лайкнутые' },
   { value: 'not_fit', label: 'Не подходят' },
   { value: 'active', label: 'В работе' },
 ];
@@ -12,11 +12,12 @@ const FILTERS: { value: JobFilter; label: string }[] = [
 type JobFiltersProps = {
   value: JobFilter;
   onChange: (value: JobFilter) => void;
+  counts?: Record<JobFilter, number>;
 };
 
-const JobFilters = ({ value, onChange }: JobFiltersProps) => {
+const JobFilters = ({ value, onChange, counts }: JobFiltersProps) => {
   return (
-    <div className="flex flex-wrap gap-2 lg:flex-col">
+    <div className="flex flex-col gap-1.5">
       {FILTERS.map((f) => (
         <button
           key={f.value}
@@ -24,12 +25,18 @@ const JobFilters = ({ value, onChange }: JobFiltersProps) => {
           aria-pressed={f.value === value}
           onClick={() => onChange(f.value)}
           className={cn(
-            'rounded-lg px-3 py-1.5 text-left text-sm transition-colors text-black/70 dark:text-white/70 hover:bg-light-200 dark:hover:bg-dark-200',
-            f.value === value &&
-              'bg-light-200 dark:bg-dark-200 text-black dark:text-white',
+            'flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100',
+            f.value === value
+              ? 'bg-brand-tintLight text-brand-onTintLight dark:bg-brand-tintDark dark:text-brand-onTintDark'
+              : 'text-black/60 hover:bg-light-raised hover:text-black dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white',
           )}
         >
-          {f.label}
+          <span>{f.label}</span>
+          {counts && (
+            <span className="font-mono text-[11px] tabular-nums opacity-70">
+              {counts[f.value] ?? 0}
+            </span>
+          )}
         </button>
       ))}
     </div>
