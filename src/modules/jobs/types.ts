@@ -90,7 +90,7 @@ export type SkillsResult =
 
 export type { SaveResult } from '@/modules/core/types';
 
-export const sourceKinds = ['telegram', 'rss', 'manual'] as const;
+export const sourceKinds = ['telegram', 'rss', 'email', 'manual'] as const;
 export type SourceKind = (typeof sourceKinds)[number];
 
 export type CollectResult =

@@ -3,7 +3,14 @@ import type { SourceKind } from '../types';
 
 type ParsedSource = { kind: SourceKind; url: string; title: string };
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const parseSource = (raw: string): ParsedSource | null => {
+  const trimmed = raw.trim();
+  if (EMAIL.test(trimmed)) {
+    return { kind: 'email', url: trimmed.toLowerCase(), title: 'Почта hh.ru' };
+  }
+
   const url = toUrl(raw);
   if (!url) return null;
 

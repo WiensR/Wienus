@@ -6,6 +6,7 @@ import { jobSources, vacancies } from '../db/schema';
 import type { CollectResult, SourceKind } from '../types';
 import { rssAdapter } from './adapters/rss';
 import { telegramAdapter } from './adapters/telegram';
+import { emailAdapter } from './adapters/email';
 import type { Adapter, NewPost } from './adapters/types';
 import { createVacancy } from './createVacancy';
 import { isSameText } from './isSameText';
@@ -16,6 +17,7 @@ const MIN_LENGTH = 100;
 const ADAPTERS: Record<SourceKind, Adapter | null> = {
   telegram: telegramAdapter,
   rss: rssAdapter,
+  email: emailAdapter,
   manual: null,
 };
 

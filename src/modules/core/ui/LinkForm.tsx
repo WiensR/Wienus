@@ -39,7 +39,7 @@ const LinkForm = ({ saveAction }: LinkFormProps) => {
         <input
           name="link"
           aria-label="Ссылка или канал"
-          placeholder="@канал или ссылка"
+          placeholder="@канал, ссылка или почта"
           className={fieldClass}
         />
         <input

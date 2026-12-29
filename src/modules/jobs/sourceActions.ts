@@ -8,6 +8,7 @@ import { modelRefSchema } from '@/modules/core/llm';
 import { saveJobSettings } from './db/queries';
 import { jobSources } from './db/schema';
 import { collectChannel } from './pipeline/collectChannel';
+import { isMailConfigured } from '@/modules/core/mail';
 import { parseSource } from './pipeline/parseSource';
 import type { CollectResult, SaveResult } from './types';
 
@@ -32,6 +33,14 @@ export const addSource = async (form: FormData): Promise<SaveResult> => {
 
   const source = parseSource(parsed.data.link);
   if (!source) return { ok: false, error: 'Не похоже на ссылку или канал' };
+
+  if (source.kind === 'email' && !isMailConfigured()) {
+    return {
+      ok: false,
+      error:
+        'Почта не настроена: заполни IMAP_HOST, IMAP_PORT, IMAP_USER, IMAP_PASS в .env',
+    };
+  }
 
   const { changes } = workspaceDb
     .insert(jobSources)
