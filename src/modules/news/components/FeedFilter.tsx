@@ -41,8 +41,8 @@ const FeedFilter = ({
             className={cn(
               'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors duration-100',
               active
-                ? 'border-brand bg-brand text-white dark:border-brand dark:text-dark-primary'
-                : 'border-light-200 bg-light-secondary text-black/60 hover:border-brand hover:text-black dark:border-dark-200 dark:bg-dark-secondary dark:text-white/60 dark:hover:border-brand-hover dark:hover:text-white',
+                ? 'border-brand bg-brand text-brand-fg'
+                : 'border-light-200 bg-light-secondary text-ink-secondary hover:border-brand hover:text-ink dark:border-dark-200 dark:bg-dark-secondary ',
             )}
           >
             {title}
@@ -50,7 +50,7 @@ const FeedFilter = ({
               <span
                 className={cn(
                   'font-mono text-[11px] tabular-nums',
-                  active ? 'opacity-80' : 'text-accent',
+                  active ? 'opacity-80' : 'text-ink-muted',
                 )}
               >
                 {count}

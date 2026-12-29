@@ -2,13 +2,18 @@
 
 import { Wind } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { getApproxLocation } from '@/lib/actions';
+
+const MOSCOW = {
+  latitude: 55.7558,
+  longitude: 37.6173,
+  city: 'Москва',
+};
 
 const WeatherWidget = () => {
   const [data, setData] = useState({
     temperature: 0,
     condition: '',
-    location: '',
+    location: MOSCOW.city,
     humidity: 0,
     windSpeed: 0,
     icon: '',
@@ -18,80 +23,35 @@ const WeatherWidget = () => {
 
   const [loading, setLoading] = useState(true);
 
-  const getLocation = async (
-    callback: (location: {
-      latitude: number;
-      longitude: number;
-      city: string;
-    }) => void,
-  ) => {
-    if (navigator.geolocation) {
-      const result = await navigator.permissions.query({
-        name: 'geolocation',
-      });
-
-      if (result.state === 'granted') {
-        navigator.geolocation.getCurrentPosition(async (position) => {
-          const res = await fetch(
-            `https://api-bdc.io/data/reverse-geocode-client?latitude=${position.coords.latitude}&longitude=${position.coords.longitude}&localityLanguage=en`,
-            {
-              method: 'GET',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-            },
-          );
-
-          const data = await res.json();
-
-          callback({
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            city: data.locality,
-          });
-        });
-      } else if (result.state === 'prompt') {
-        callback(await getApproxLocation());
-        navigator.geolocation.getCurrentPosition((position) => {});
-      } else if (result.state === 'denied') {
-        callback(await getApproxLocation());
-      }
-    } else {
-      callback(await getApproxLocation());
-    }
-  };
-
   const updateWeather = async () => {
-    getLocation(async (location) => {
-      const res = await fetch(`/api/weather`, {
-        method: 'POST',
-        body: JSON.stringify({
-          lat: location.latitude,
-          lng: location.longitude,
-          measureUnit: localStorage.getItem('measureUnit') ?? 'Metric',
-        }),
-      });
-
-      const data = await res.json();
-
-      if (res.status !== 200) {
-        console.error('Error fetching weather data');
-        setLoading(false);
-        return;
-      }
-
-      setData({
-        temperature: data.temperature,
-        condition: data.condition,
-        location: location.city,
-        humidity: data.humidity,
-        windSpeed: data.windSpeed,
-        icon: data.icon,
-        temperatureUnit: data.temperatureUnit,
-        windSpeedUnit: data.windSpeedUnit,
-      });
-      setLoading(false);
+    const res = await fetch(`/api/weather`, {
+      method: 'POST',
+      body: JSON.stringify({
+        lat: MOSCOW.latitude,
+        lng: MOSCOW.longitude,
+        measureUnit: localStorage.getItem('measureUnit') ?? 'Metric',
+      }),
     });
+
+    const data = await res.json();
+
+    if (res.status !== 200) {
+      console.error('Error fetching weather data');
+      setLoading(false);
+      return;
+    }
+
+    setData({
+      temperature: data.temperature,
+      condition: data.condition,
+      location: MOSCOW.city,
+      humidity: data.humidity,
+      windSpeed: data.windSpeed,
+      icon: data.icon,
+      temperatureUnit: data.temperatureUnit,
+      windSpeedUnit: data.windSpeedUnit,
+    });
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -101,22 +61,22 @@ const WeatherWidget = () => {
   }, []);
 
   return (
-    <div className="bg-light-secondary dark:bg-dark-secondary rounded-2xl border border-light-200 dark:border-dark-200 shadow-sm shadow-light-200/10 dark:shadow-black/25 flex flex-row items-center w-full h-24 min-h-[96px] max-h-[96px] px-3 py-2 gap-3">
+    <div className="bg-light-secondary dark:bg-dark-secondary rounded-2xl border border-light-200 dark:border-dark-200 shadow-sm flex flex-row items-center w-full h-24 min-h-[96px] max-h-[96px] px-3 py-2 gap-3">
       {loading ? (
         <>
           <div className="flex flex-col items-center justify-center w-16 min-w-16 max-w-16 h-full animate-pulse">
-            <div className="h-10 w-10 rounded-full bg-light-200 dark:bg-dark-200 mb-2" />
-            <div className="h-4 w-10 rounded bg-light-200 dark:bg-dark-200" />
+            <div className="h-10 w-10 rounded-full bg-light-raised dark:bg-dark-raised mb-2" />
+            <div className="h-4 w-10 rounded bg-light-raised dark:bg-dark-raised" />
           </div>
           <div className="flex flex-col justify-between flex-1 h-full py-1 animate-pulse">
             <div className="flex flex-row items-center justify-between">
-              <div className="h-3 w-20 rounded bg-light-200 dark:bg-dark-200" />
-              <div className="h-3 w-12 rounded bg-light-200 dark:bg-dark-200" />
+              <div className="h-3 w-20 rounded bg-light-raised dark:bg-dark-raised" />
+              <div className="h-3 w-12 rounded bg-light-raised dark:bg-dark-raised" />
             </div>
-            <div className="h-3 w-16 rounded bg-light-200 dark:bg-dark-200 mt-1" />
+            <div className="h-3 w-16 rounded bg-light-raised dark:bg-dark-raised mt-1" />
             <div className="flex flex-row justify-between w-full mt-auto pt-1 border-t border-light-200 dark:border-dark-200">
-              <div className="h-3 w-16 rounded bg-light-200 dark:bg-dark-200" />
-              <div className="h-3 w-8 rounded bg-light-200 dark:bg-dark-200" />
+              <div className="h-3 w-16 rounded bg-light-raised dark:bg-dark-raised" />
+              <div className="h-3 w-8 rounded bg-light-raised dark:bg-dark-raised" />
             </div>
           </div>
         </>
@@ -128,28 +88,26 @@ const WeatherWidget = () => {
               alt={data.condition}
               className="h-10 w-auto"
             />
-            <span className="text-base font-semibold text-black dark:text-white">
+            <span className="text-base font-semibold text-ink">
               {data.temperature}°{data.temperatureUnit}
             </span>
           </div>
           <div className="flex flex-col justify-between flex-1 h-full py-2">
             <div className="flex flex-row items-center justify-between">
-              <span className="text-sm font-semibold text-black dark:text-white">
+              <span className="text-sm font-semibold text-ink">
                 {data.location}
               </span>
-              <span className="flex items-center text-xs text-black/60 dark:text-white/60 font-medium">
+              <span className="flex items-center text-xs text-ink-secondary font-medium">
                 <Wind className="w-3 h-3 mr-1" />
                 {data.windSpeed} {data.windSpeedUnit}
               </span>
             </div>
-            <span className="text-xs text-black/50 dark:text-white/50 italic">
+            <span className="text-xs text-ink-secondary italic">
               {data.condition}
             </span>
-            <div className="flex flex-row justify-between w-full mt-auto pt-2 border-t border-light-200/50 dark:border-dark-200/50 text-xs text-black/50 dark:text-white/50 font-medium">
+            <div className="flex flex-row justify-between w-full mt-auto pt-2 border-t border-light-200/50 dark:border-dark-200/50 text-xs text-ink-secondary font-medium">
               <span>Humidity {data.humidity}%</span>
-              <span className="font-semibold text-black/70 dark:text-white/70">
-                Now
-              </span>
+              <span className="font-semibold text-ink">Now</span>
             </div>
           </div>
         </>

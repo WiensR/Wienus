@@ -240,7 +240,7 @@ const TermSelectionArea = ({ children }: { children: ReactNode }) => {
               <div
                 data-term-card
                 style={{ left: card.x, top: card.y - 6 }}
-                className={`absolute z-50 block w-72 max-w-[80vw] -translate-x-1/2 -translate-y-full rounded-lg border border-light-200 bg-white p-3 text-xs leading-5 font-normal whitespace-normal text-black shadow-lg transition-all duration-200 ease-out dark:border-dark-200 dark:bg-dark-200 dark:text-white ${
+                className={`absolute z-50 block w-72 max-w-[80vw] -translate-x-1/2 -translate-y-full rounded-2xl border border-light-200 bg-light-popover p-3 text-xs leading-5 font-normal whitespace-normal text-ink shadow-lg transition-all duration-200 ease-out dark:border-dark-200 dark:bg-dark-popover ${
                   visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
                 }`}
               >

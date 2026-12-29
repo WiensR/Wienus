@@ -44,9 +44,11 @@ const freshnessScore = (publishedAt: string) => {
 };
 
 const scoreTone = (value: number) => {
-  if (value >= 70) return 'text-brand-onTintDark bg-brand-tintDark dark:bg-brand-tintDark';
-  if (value >= 40) return 'text-accent-onTintDark bg-accent-tintDark';
-  return 'text-black/50 bg-light-raised dark:text-white/50 dark:bg-dark-raised';
+  if (value >= 70)
+    return 'bg-brand-tintLight text-brand-onTintLight dark:bg-brand-tintDark dark:text-brand-onTintDark';
+  if (value >= 40)
+    return 'bg-accent-tintLight text-accent-onTintLight dark:bg-accent-tintDark dark:text-accent-onTintDark';
+  return 'text-ink-secondary bg-light-raised dark:bg-dark-raised';
 };
 
 const ScoreBadge = ({ label, value }: { label: string; value: number }) => (
@@ -92,9 +94,9 @@ const JobCard = ({
     <article
       ref={cardRef}
       className={cn(
-        'relative scroll-mt-6 scroll-mb-24 rounded-xl border p-4 transition-colors duration-100 lg:scroll-mb-6',
+        'relative scroll-mt-6 scroll-mb-24 rounded-xl border p-4 transition-[transform,border-color,background-color] duration-150 ease-out motion-safe:hover:-translate-y-0.5 lg:scroll-mb-6',
         selected
-          ? 'border-l-2 border-l-brand border-light-200 bg-light-raised dark:border-dark-200 dark:border-l-brand-hover dark:bg-dark-raised'
+          ? 'border-l-2 border-l-brand border-light-200 bg-light-raised dark:border-dark-200  dark:bg-dark-raised'
           : 'border-light-200 bg-light-secondary hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised',
         state.reaction === 'not_fit' && 'opacity-50',
       )}
@@ -102,7 +104,7 @@ const JobCard = ({
       <div className="flex items-start justify-between gap-2">
         <h3
           className={cn(
-            'min-w-0 truncate text-[15px] leading-6 text-black dark:text-white',
+            'min-w-0 truncate text-[15px] leading-6 text-ink',
             state.isRead ? 'font-medium' : 'font-semibold',
           )}
         >
@@ -116,15 +118,15 @@ const JobCard = ({
         </h3>
         <span
           className={cn(
-            'shrink-0 text-xs text-black/45 dark:text-white/45',
-            isStale && 'text-accent-onTintDark dark:text-accent-onTintDark',
+            'shrink-0 text-xs text-ink-muted',
+            isStale && 'text-accent-onTintLight dark:text-accent-onTintDark',
           )}
         >
           {label}
         </span>
       </div>
 
-      <p className="mt-1 truncate text-xs text-black/55 dark:text-white/55">
+      <p className="mt-1 truncate text-xs text-ink-secondary">
         {company} · {formatSalary(currency, salaryFrom, salaryTo)}
       </p>
 
@@ -134,7 +136,7 @@ const JobCard = ({
         <ScoreBadge label="fresh" value={fresh} />
 
         {state.stage !== 'none' && (
-          <span className="inline-flex h-5 items-center rounded-full border border-brand px-2 text-[11px] text-brand dark:border-brand-hover dark:text-brand-hover">
+          <span className="inline-flex h-5 items-center rounded-full border border-brand px-2 text-[11px] text-brand">
             {stageLabels[state.stage]}
           </span>
         )}
@@ -146,8 +148,8 @@ const JobCard = ({
             aria-pressed={state.reaction === 'like'}
             onClick={() => onReact('like')}
             className={cn(
-              'rounded-md p-1.5 text-black/35 transition-colors duration-100 hover:text-brand dark:text-white/35 dark:hover:text-brand-hover',
-              state.reaction === 'like' && 'text-brand dark:text-brand-hover',
+              'rounded-lg p-1.5 text-ink-muted transition-colors duration-100 hover:text-brand ',
+              state.reaction === 'like' && 'text-brand ',
             )}
           >
             <ThumbsUp size={15} strokeWidth={1.5} />
@@ -158,13 +160,13 @@ const JobCard = ({
             aria-pressed={state.reaction === 'not_fit'}
             onClick={() => onReact('not_fit')}
             className={cn(
-              'rounded-md p-1.5 text-black/35 transition-colors duration-100 hover:text-red-500 dark:text-white/35 dark:hover:text-red-400',
+              'rounded-lg p-1.5 text-ink-muted transition-colors duration-100 hover:text-red-500 dark:hover:text-red-400',
               state.reaction === 'not_fit' && 'text-red-500 dark:text-red-400',
             )}
           >
             <X size={15} strokeWidth={1.5} />
           </button>
-          <span className="ml-1 inline-flex h-5 items-center rounded-full border border-light-200 bg-light-primary px-2 text-[11px] text-black/50 dark:border-dark-200 dark:bg-dark-primary dark:text-white/50">
+          <span className="ml-1 inline-flex h-5 items-center rounded-full border border-light-200 bg-light-primary px-2 text-[11px] text-ink-secondary dark:border-dark-200 dark:bg-dark-primary">
             {source}
           </span>
         </div>

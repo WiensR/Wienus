@@ -44,12 +44,12 @@ const CodeBlock = ({
         {copied ? (
           <CheckIcon
             size={16}
-            className="absolute top-2 right-2 text-black/70 dark:text-white/70"
+            className="absolute top-2 right-2 text-ink"
           />
         ) : (
           <CopyIcon
             size={16}
-            className="absolute top-2 right-2 transition duration-200 text-black/70 dark:text-white/70 hover:text-gray-800/70 hover:dark:text-gray-300/70"
+            className="absolute top-2 right-2 transition duration-200 text-ink transition-colors duration-100 hover:text-brand"
           />
         )}
       </button>

@@ -18,7 +18,7 @@ const SubmitButton = ({ pendingText, children, className }: SubmitButtonProps) =
       type="submit"
       disabled={pending}
       className={cn(
-        'rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200',
+        'rounded-lg border border-light-200 px-3 py-2 text-sm text-ink hover:bg-light-raised disabled:opacity-60 dark:border-dark-200 dark:hover:bg-dark-raised',
         className,
       )}
     >

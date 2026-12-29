@@ -38,8 +38,8 @@ const SourceChips = () => {
             className={cn(
               'inline-flex h-7 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors duration-100',
               active
-                ? 'border-brand bg-brand-tintLight text-brand-onTintLight dark:border-brand dark:bg-brand-tintDark dark:text-brand-onTintDark'
-                : 'border-light-200 bg-light-secondary text-black/60 hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:text-white/60 dark:hover:bg-dark-raised',
+                ? 'border-brand bg-brand-tintLight text-brand-onTintLight dark:bg-brand-tintDark dark:text-brand-onTintDark'
+                : 'border-light-200 bg-light-secondary text-ink-secondary hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised',
             )}
           >
             <Icon size={14} strokeWidth={1.5} />
@@ -48,7 +48,7 @@ const SourceChips = () => {
         );
       })}
       {!anyActive && (
-        <span className="text-xs text-black/40 dark:text-white/40">
+        <span className="text-xs text-ink-muted">
           поиск выключен
         </span>
       )}

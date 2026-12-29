@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { addWatch } from '../market/actions';
 
 const fieldClass =
-  'min-w-0 flex-1 rounded-lg border border-light-200 bg-white px-3 py-2 text-sm dark:border-dark-200 dark:bg-dark-200 dark:text-white';
+  'min-w-0 flex-1 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-sm text-ink dark:border-dark-200 dark:bg-dark-secondary';
 
 const WatchForm = () => {
   const [pending, startTransition] = useTransition();
@@ -47,7 +47,7 @@ const WatchForm = () => {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+        className="rounded-lg border border-light-200 px-3 py-2 text-sm text-ink hover:bg-light-raised disabled:opacity-60 dark:border-dark-200 dark:hover:bg-dark-raised"
       >
         {pending ? 'Считаю…' : 'Добавить'}
       </button>

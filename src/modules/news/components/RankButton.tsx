@@ -25,7 +25,7 @@ const RankButton = () => {
       type="button"
       onClick={handleClick}
       disabled={pending}
-      className="h-9 rounded-lg px-3 text-[13px] text-brand transition-colors duration-100 hover:bg-light-raised disabled:opacity-60 dark:text-brand-hover dark:hover:bg-dark-raised"
+      className="h-9 rounded-lg px-3 text-[13px] text-brand transition-colors duration-100 hover:bg-light-raised disabled:opacity-60 dark:hover:bg-dark-raised"
     >
       {pending ? 'Считаю…' : 'Подобрать по интересам'}
     </button>

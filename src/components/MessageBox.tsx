@@ -108,7 +108,7 @@ const MessageBox = ({
     <div className="space-y-6">
       <div className="flex w-full justify-end pt-4 break-words">
         <div className="max-w-[70%] rounded-xl border border-light-200 bg-light-raised px-4 py-3 dark:border-dark-200 dark:bg-dark-raised">
-          <p className="text-sm leading-6 text-black dark:text-white">
+          <p className="text-sm leading-6 text-ink">
             {section.message.query}
           </p>
         </div>
@@ -123,14 +123,14 @@ const MessageBox = ({
             <div className="flex flex-col space-y-2 border-t border-light-200 pt-4 dark:border-dark-200">
               <div className="flex flex-row items-center gap-2">
                 <BookCopy
-                  className="text-brand dark:text-brand-hover"
+                  className="text-brand"
                   size={16}
                   strokeWidth={1.5}
                 />
-                <h3 className="text-sm font-medium text-black/80 dark:text-white/80">
+                <h3 className="text-sm font-medium text-ink">
                   Источники
                 </h3>
-                <span className="rounded-full bg-accent-tintDark px-2 py-0.5 font-mono text-[11px] text-accent-onTintDark dark:bg-accent-tintDark">
+                <span className="rounded-full bg-accent-tintLight px-2 py-0.5 font-mono text-[11px] tabular-nums text-accent-onTintLight dark:bg-accent-tintDark dark:text-accent-onTintDark">
                   {sources.length}
                 </span>
               </div>
@@ -160,8 +160,8 @@ const MessageBox = ({
               (b) => b.type === 'research' && b.data.subSteps.length > 0,
             ) && (
               <div className="flex items-center gap-2 p-3 rounded-lg bg-light-secondary dark:bg-dark-secondary border border-light-200 dark:border-dark-200">
-                <Disc3 className="w-4 h-4 animate-spin text-brand dark:text-brand-hover" />
-                <span className="text-sm text-black/70 dark:text-white/70">
+                <Disc3 className="w-4 h-4 animate-spin text-brand" />
+                <span className="text-sm text-ink">
                   Думаю…
                 </span>
               </div>
@@ -174,13 +174,13 @@ const MessageBox = ({
               <div className="flex flex-row items-center gap-2">
                 <Disc3
                   className={cn(
-                    'text-brand dark:text-brand-hover',
+                    'text-brand ',
                     isLast && loading ? 'animate-spin' : 'animate-none',
                   )}
                   size={16}
                   strokeWidth={1.5}
                 />
-                <h3 className="text-sm font-medium text-black/80 dark:text-white/80">
+                <h3 className="text-sm font-medium text-ink">
                   Ответ
                 </h3>
               </div>
@@ -192,7 +192,7 @@ const MessageBox = ({
                   <Markdown
                     className={cn(
                       'prose prose-h1:mb-3 prose-h2:mb-2 prose-h2:mt-6 prose-h2:font-semibold prose-h3:mt-4 prose-h3:mb-1.5 prose-h3:font-semibold dark:prose-invert prose-p:leading-7 prose-pre:p-0 font-normal',
-                      'max-w-none break-words text-black dark:text-white',
+                      'max-w-none break-words text-ink',
                       'selection:bg-brand/30',
                     )}
                     options={markdownOverrides}
@@ -202,7 +202,7 @@ const MessageBox = ({
                 </TermSelectionArea>
 
                 {loading && isLast ? null : (
-                  <div className="flex flex-row items-center justify-between w-full text-black dark:text-white py-4">
+                  <div className="flex flex-row items-center justify-between w-full text-ink py-4">
                     <div className="flex flex-row items-center -ml-2">
                       <Rewrite
                         rewrite={rewrite}
@@ -219,7 +219,7 @@ const MessageBox = ({
                             start();
                           }
                         }}
-                        className="p-2 text-black/70 dark:text-white/70 rounded-full hover:bg-light-raised dark:hover:bg-dark-raised transition duration-200 hover:text-black dark:hover:text-white"
+                        className="p-2 text-ink rounded-full hover:bg-light-raised dark:hover:bg-dark-raised transition duration-200 hover:text-ink"
                       >
                         {speechStatus === 'started' ? (
                           <StopCircle size={16} />
@@ -239,10 +239,10 @@ const MessageBox = ({
                     <div className="mt-6">
                       <div className="flex flex-row items-center space-x-2 mb-4">
                         <Layers3
-                          className="text-brand dark:text-brand-hover"
+                          className="text-brand"
                           size={16}
                         />
-                        <h3 className="text-sm font-medium text-black/80 dark:text-white/80">
+                        <h3 className="text-sm font-medium text-ink">
                           Спросить ещё
                         </h3>
                       </div>
@@ -250,7 +250,7 @@ const MessageBox = ({
                         {section.suggestions.map(
                           (suggestion: string, i: number) => (
                             <div key={i}>
-                              <div className="h-px bg-light-200/40 dark:bg-dark-200/40" />
+                              <div className="h-px bg-light-200/60 dark:bg-dark-200/60" />
                               <button
                                 onClick={() => sendMessage(suggestion)}
                                 className="group w-full py-4 text-left transition-colors duration-200"
@@ -261,13 +261,13 @@ const MessageBox = ({
                                       size={15}
                                       className="group-hover:text-brand-hover transition-colors duration-200 flex-shrink-0"
                                     />
-                                    <p className="text-sm text-black/70 dark:text-white/70 group-hover:text-brand-hover transition-colors duration-200 leading-relaxed">
+                                    <p className="text-sm text-ink group-hover:text-brand-hover transition-colors duration-200 leading-relaxed">
                                       {suggestion}
                                     </p>
                                   </div>
                                   <Plus
                                     size={16}
-                                    className="text-black/40 dark:text-white/40 group-hover:text-brand-hover transition-colors duration-200 flex-shrink-0"
+                                    className="text-ink-muted group-hover:text-brand-hover transition-colors duration-200 flex-shrink-0"
                                   />
                                 </div>
                               </button>

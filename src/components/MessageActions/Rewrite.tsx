@@ -10,7 +10,7 @@ const Rewrite = ({
   return (
     <button
       onClick={() => rewrite(messageId)}
-      className="p-2 text-black/70 dark:text-white/70 rounded-full hover:bg-light-secondary dark:hover:bg-dark-secondary transition duration-200 hover:text-black dark:hover:text-white flex flex-row items-center space-x-1"
+      className="p-2 text-ink rounded-full hover:bg-light-raised dark:hover:bg-dark-raised transition-colors duration-100 hover:text-ink flex flex-row items-center space-x-1"
     >
       <Repeat size={16} />
     </button>

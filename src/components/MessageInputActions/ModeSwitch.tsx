@@ -30,12 +30,12 @@ const ModeSwitch = ({ className }: { className?: string }) => {
             aria-pressed={active}
             onClick={() => setOptimizationMode(mode.key)}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-[12px] transition-colors duration-100',
+              'inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-[12px] transition-colors duration-100',
               active
                 ? mode.key === 'quality'
-                  ? 'border border-accent/40 bg-accent-tintDark font-medium text-accent-onTintDark'
+                  ? 'border border-accent/40 bg-accent-tintLight font-medium text-accent-onTintLight dark:bg-accent-tintDark dark:text-accent-onTintDark'
                   : 'bg-brand-tintLight font-medium text-brand-onTintLight dark:bg-brand-tintDark dark:text-brand-onTintDark'
-                : 'text-black/55 hover:text-black/80 dark:text-white/55 dark:hover:text-white/80',
+                : 'text-ink-secondary hover:text-ink',
             )}
           >
             {mode.key === 'quality' && (

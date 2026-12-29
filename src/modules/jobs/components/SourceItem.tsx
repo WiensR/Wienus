@@ -3,7 +3,7 @@ import { getFreshness } from '../../core/freshness';
 import { deleteSource, markSourceChecked } from '../sourceActions';
 import type { JobSource } from '../types';
 
-const linkButton = 'text-black/60 hover:underline dark:text-white/60';
+const linkButton = 'text-ink-secondary hover:underline';
 
 type SourceItemProps = {
   source: JobSource;
@@ -15,14 +15,14 @@ const SourceItem = ({ source }: SourceItemProps) => (
       href={source.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="mr-auto font-medium text-black hover:underline dark:text-white"
+      className="mr-auto font-medium text-ink hover:underline"
     >
       {source.title}
     </a>
 
     <span
       className={cn(
-        'text-xs text-black/50 dark:text-white/50',
+        'text-xs text-ink-secondary',
         source.isDue && 'text-yellow-700 dark:text-yellow-400',
       )}
     >

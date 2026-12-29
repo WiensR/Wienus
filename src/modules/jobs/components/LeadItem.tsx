@@ -45,7 +45,7 @@ const LeadItem = ({ lead }: { lead: Lead }) => {
   return (
     <li className="rounded-xl border border-light-200 p-3 dark:border-dark-200">
       <div className="flex items-baseline gap-2">
-        <p className="text-sm font-medium text-black dark:text-white">
+        <p className="text-sm font-medium text-ink">
           {lead.domain}
         </p>
         {lead.fit !== null && (
@@ -54,14 +54,14 @@ const LeadItem = ({ lead }: { lead: Lead }) => {
           </span>
         )}
       </div>
-      <p className="text-xs text-black/50 dark:text-white/50">{lead.title}</p>
+      <p className="text-xs text-ink-secondary">{lead.title}</p>
       {lead.snippet && (
-        <p className="mt-1 text-sm text-black/70 dark:text-white/70">
+        <p className="mt-1 text-sm text-ink">
           {lead.snippet}
         </p>
       )}
       {lead.fitNote && (
-        <p className="mt-2 text-sm text-black/80 dark:text-white/80">
+        <p className="mt-2 text-sm text-ink">
           {lead.fitNote}
         </p>
       )}
@@ -70,7 +70,7 @@ const LeadItem = ({ lead }: { lead: Lead }) => {
           href={lead.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-brand hover:underline dark:text-brand-hover"
+          className="text-sm text-brand hover:underline"
         >
           Открыть
         </a>
@@ -78,7 +78,7 @@ const LeadItem = ({ lead }: { lead: Lead }) => {
           type="button"
           onClick={score}
           disabled={pending || scoring}
-          className="text-sm text-brand hover:underline disabled:opacity-60 dark:text-brand-hover"
+          className="text-sm text-brand hover:underline disabled:opacity-60"
         >
           {scoring
             ? 'Оцениваю…'

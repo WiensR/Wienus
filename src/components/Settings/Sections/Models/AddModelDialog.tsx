@@ -75,7 +75,7 @@ const AddModel = ({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-brand transition-colors duration-100 hover:bg-brand-tintLight hover:text-brand-onTintLight dark:text-brand-hover dark:hover:bg-brand-tintDark dark:hover:text-brand-onTintDark"
+        className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-xs text-brand transition-colors duration-100 hover:bg-brand-tintLight hover:text-brand-onTintLight dark:hover:bg-brand-tintDark dark:hover:text-brand-onTintDark"
       >
         <Plus size={12} />
         <span>Добавить</span>
@@ -95,9 +95,9 @@ const AddModel = ({
               transition={{ duration: 0.1 }}
               className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/50"
             >
-              <DialogPanel className="mx-4 flex max-h-[85vh] w-full flex-col rounded-2xl border border-light-200 bg-light-primary lg:w-[600px] dark:border-dark-200 dark:bg-dark-primary">
+              <DialogPanel className="mx-4 flex max-h-[85vh] w-full flex-col rounded-2xl border border-light-200 bg-light-secondary lg:w-[600px] dark:border-dark-200 dark:bg-dark-secondary">
                 <div className="px-6 pt-6 pb-4">
-                  <h3 className="font-semibold text-black dark:text-white">
+                  <h3 className="font-semibold text-ink">
                     Новая {type === 'chat' ? 'языковая' : 'embedding-'}модель
                   </h3>
                 </div>
@@ -109,26 +109,26 @@ const AddModel = ({
                   >
                     <div className="flex flex-col space-y-4 flex-1">
                       <div className="flex flex-col items-start space-y-2">
-                        <label className="text-xs text-black/70 dark:text-white/70">
+                        <label className="text-xs text-ink">
                           Название модели*
                         </label>
                         <input
                           value={modelName}
                           onChange={(e) => setModelName(e.target.value)}
-                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary dark:bg-dark-primary px-3 py-2 text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary dark:bg-dark-primary px-3 py-2 text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60"
                           placeholder="Например, GPT-4"
                           type="text"
                           required
                         />
                       </div>
                       <div className="flex flex-col items-start space-y-2">
-                        <label className="text-xs text-black/70 dark:text-white/70">
+                        <label className="text-xs text-ink">
                           Ключ модели*
                         </label>
                         <input
                           value={modelKey}
                           onChange={(e) => setModelKey(e.target.value)}
-                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary dark:bg-dark-primary px-3 py-2 text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary dark:bg-dark-primary px-3 py-2 text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60"
                           placeholder="Например, gpt-4"
                           type="text"
                           required
@@ -140,7 +140,7 @@ const AddModel = ({
                       <button
                         type="submit"
                         disabled={loading}
-                        className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-brand-hover disabled:opacity-60 dark:text-dark-primary"
+                        className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13px] font-medium text-brand-fg transition-colors duration-100 hover:bg-brand-hover disabled:opacity-60"
                       >
                         {loading ? (
                           <Loader2 className="animate-spin" size={16} />

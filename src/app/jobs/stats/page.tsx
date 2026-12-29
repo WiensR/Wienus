@@ -43,16 +43,16 @@ const Bar = ({
   max: number;
 }) => (
   <div className="flex items-center gap-3 text-sm">
-    <span className="w-28 shrink-0 truncate text-black/70 dark:text-white/70">
+    <span className="w-28 shrink-0 truncate text-ink">
       {label}
     </span>
-    <div className="h-2 flex-1 rounded bg-light-200 dark:bg-dark-200">
+    <div className="h-2 flex-1 rounded bg-light-raised dark:bg-dark-raised">
       <div
-        className="h-2 rounded bg-brand dark:bg-brand-hover"
+        className="h-2 rounded bg-brand"
         style={{ width: barWidth(value, max) }}
       />
     </div>
-    <span className="w-8 text-right tabular-nums text-black/60 dark:text-white/60">
+    <span className="w-8 text-right tabular-nums text-ink-secondary">
       {value}
     </span>
   </div>
@@ -129,11 +129,11 @@ const Page = async ({ searchParams }: PageProps) => {
     <div className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
         href="/jobs"
-        className="text-sm text-brand hover:underline dark:text-brand-hover"
+        className="text-sm text-brand hover:underline"
       >
         ← К вакансиям
       </Link>
-      <h1 className="mt-2 mb-4 text-2xl font-medium text-black dark:text-white">
+      <h1 className="mt-2 mb-4 text-2xl font-medium text-ink">
         Статистика вакансий
       </h1>
 
@@ -143,11 +143,11 @@ const Page = async ({ searchParams }: PageProps) => {
           name="q"
           defaultValue={query}
           placeholder="Специальность, например frontend"
-          className="min-w-0 flex-1 rounded-lg border border-light-200 bg-white px-3 py-2 text-sm dark:border-dark-200 dark:bg-dark-200 dark:text-white"
+          className="min-w-0 flex-1 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-sm text-ink dark:border-dark-200 dark:bg-dark-secondary"
         />
         <button
           type="submit"
-          className="rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+          className="rounded-lg border border-light-200 px-3 py-2 text-sm text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised"
         >
           Показать
         </button>
@@ -160,8 +160,8 @@ const Page = async ({ searchParams }: PageProps) => {
             className={cn(
               'rounded-full border px-3 py-1 text-sm',
               query === ''
-                ? 'border-brand bg-brand text-white'
-                : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
+                ? 'border-brand bg-brand text-brand-fg'
+                : 'border-light-200 text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised',
             )}
           >
             Все
@@ -173,8 +173,8 @@ const Page = async ({ searchParams }: PageProps) => {
               className={cn(
                 'rounded-full border px-3 py-1 text-sm',
                 query.toLowerCase() === skill.toLowerCase()
-                  ? 'border-brand bg-brand text-white'
-                  : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
+                  ? 'border-brand bg-brand text-brand-fg'
+                  : 'border-light-200 text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised',
               )}
             >
               {skill}
@@ -183,7 +183,7 @@ const Page = async ({ searchParams }: PageProps) => {
         </div>
       )}
 
-      <h2 className="mb-3 text-sm font-medium text-black/70 dark:text-white/70">
+      <h2 className="mb-3 text-sm font-medium text-ink">
         Вакансии по дням (30 дней, всего{' '}
         {series.reduce((s, d) => s + d.total, 0)})
       </h2>
@@ -192,13 +192,13 @@ const Page = async ({ searchParams }: PageProps) => {
           <div
             key={day}
             title={`${day}: ${total}`}
-            className="flex-1 rounded-t bg-brand/80 dark:bg-brand-hover/80"
+            className="flex-1 rounded-t bg-brand/80"
             style={{ height: barWidth(total, maxDaily) }}
           />
         ))}
       </div>
 
-      <h2 className="mb-3 text-sm font-medium text-black/70 dark:text-white/70">
+      <h2 className="mb-3 text-sm font-medium text-ink">
         Соответствие
       </h2>
       <div className="mb-8 flex flex-col gap-2">
@@ -207,7 +207,7 @@ const Page = async ({ searchParams }: PageProps) => {
         ))}
       </div>
 
-      <h2 className="mb-3 text-sm font-medium text-black/70 dark:text-white/70">
+      <h2 className="mb-3 text-sm font-medium text-ink">
         Источники
       </h2>
       <div className="mb-8 flex flex-col gap-2">
@@ -223,7 +223,7 @@ const Page = async ({ searchParams }: PageProps) => {
 
       {stages.length > 0 && (
         <>
-          <h2 className="mb-3 text-sm font-medium text-black/70 dark:text-white/70">
+          <h2 className="mb-3 text-sm font-medium text-ink">
             Воронка
           </h2>
           <div className="flex flex-col gap-2">
@@ -241,7 +241,7 @@ const Page = async ({ searchParams }: PageProps) => {
 
       {salaries.length > 0 && (
         <>
-          <h2 className="mt-8 mb-3 text-sm font-medium text-black/70 dark:text-white/70">
+          <h2 className="mt-8 mb-3 text-sm font-medium text-ink">
             Зарплаты (медиана вилок)
           </h2>
           <div className="flex flex-col gap-2">
@@ -250,13 +250,13 @@ const Page = async ({ searchParams }: PageProps) => {
                 key={s.currency}
                 className="flex items-baseline gap-3 text-sm"
               >
-                <span className="font-medium text-black dark:text-white">
+                <span className="font-medium text-ink">
                   {money(s.median, s.currency)}
                 </span>
-                <span className="text-black/60 dark:text-white/60">
+                <span className="text-ink-secondary">
                   {money(s.low, s.currency)} — {money(s.high, s.currency)}
                 </span>
-                <span className="ml-auto text-xs text-black/50 dark:text-white/50">
+                <span className="ml-auto text-xs text-ink-secondary">
                   {s.count} вакансий с вилкой
                 </span>
               </div>
@@ -264,7 +264,7 @@ const Page = async ({ searchParams }: PageProps) => {
           </div>
 
           {profile.salaryFrom && rub && (
-            <p className="mt-3 text-sm text-black/60 dark:text-white/60">
+            <p className="mt-3 text-sm text-ink-secondary">
               Твой ориентир — {money(profile.salaryFrom, 'RUB')}. Медиана по RUB
               — {money(rub.median, 'RUB')} (
               {profile.salaryFrom >= rub.median ? 'выше на ' : 'ниже на '}

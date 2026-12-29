@@ -27,7 +27,7 @@ const AutoCollect = ({ initialEnabled }: AutoCollectProps) => {
   };
 
   return (
-    <label className="mt-4 flex items-center gap-2 text-sm text-black/80 dark:text-white/80">
+    <label className="mt-4 flex items-center gap-2 text-sm text-ink">
       <input
         type="checkbox"
         checked={isEnabled}

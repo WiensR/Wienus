@@ -54,7 +54,7 @@ const SettingsTabs = ({
   return (
     <div className="flex flex-col lg:flex-row lg:gap-0">
       <aside className="flex shrink-0 flex-col gap-4 border-b border-light-200 pb-4 dark:border-dark-200 lg:w-60 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-4">
-        <h1 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-black dark:text-white">
+        <h1 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-ink">
           Настройки
         </h1>
 
@@ -71,8 +71,8 @@ const SettingsTabs = ({
                 className={cn(
                   'flex items-center gap-2.5 rounded-lg border-l-2 px-3 py-2 text-left text-[13px] transition-colors duration-100',
                   isActive
-                    ? 'border-brand bg-light-raised font-medium text-black dark:border-brand-hover dark:bg-dark-raised dark:text-white'
-                    : 'border-transparent text-black/60 hover:bg-light-raised hover:text-black dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white',
+                    ? 'border-brand bg-light-raised font-medium text-ink  dark:bg-dark-raised'
+                    : 'border-transparent text-ink-secondary hover:bg-light-raised hover:text-ink dark:hover:bg-dark-raised',
                 )}
               >
                 <Icon size={15} strokeWidth={1.5} />
@@ -83,7 +83,7 @@ const SettingsTabs = ({
         </nav>
 
         <div className="flex flex-col gap-1 lg:mt-4">
-          <p className="px-3 pb-1 text-[11px] uppercase tracking-wider text-black/35 dark:text-white/35">
+          <p className="px-3 pb-1 text-[11px] uppercase tracking-wider text-ink-muted">
             Vane
           </p>
           {vaneSections.map((section) => {
@@ -96,7 +96,7 @@ const SettingsTabs = ({
                   setDialogSection(section.id);
                   setDialogOpen(true);
                 }}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] text-black/60 transition-colors duration-100 hover:bg-light-raised hover:text-black dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[13px] text-ink-secondary transition-colors duration-100 hover:bg-light-raised hover:text-ink dark:hover:bg-dark-raised"
               >
                 <Icon size={15} strokeWidth={1.5} />
                 {section.label}

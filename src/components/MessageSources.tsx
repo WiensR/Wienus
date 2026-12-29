@@ -22,7 +22,7 @@ const Favicon = ({ url }: { url: string }) => {
   if (url.includes('file_id://') || url === 'File') {
     return (
       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded bg-light-raised dark:bg-dark-raised">
-        <File size={11} className="text-black/50 dark:text-white/50" />
+        <File size={11} className="text-ink-secondary" />
       </span>
     );
   }
@@ -51,13 +51,13 @@ const MessageSources = ({ sources }: { sources: Chunk[] }) => {
           href={source.metadata.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand dark:hover:bg-dark-raised"
+          className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised"
         >
-          <span className="w-4 shrink-0 text-right font-mono text-[11px] tabular-nums text-black/35 dark:text-white/35">
+          <span className="w-4 shrink-0 text-right font-mono text-[11px] tabular-nums text-ink-muted">
             {i + 1}.
           </span>
           <Favicon url={source.metadata.url} />
-          <span className="truncate text-xs text-brand hover:underline dark:text-brand-hover">
+          <span className="truncate text-xs text-brand hover:underline">
             {source.metadata.title || domain(source.metadata.url)}
           </span>
         </a>
@@ -67,12 +67,12 @@ const MessageSources = ({ sources }: { sources: Chunk[] }) => {
         <button
           type="button"
           onClick={() => setIsDialogOpen(true)}
-          className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-left transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand dark:hover:bg-dark-raised"
+          className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-left transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised"
         >
-          <span className="w-4 shrink-0 text-right font-mono text-[11px] text-black/35 dark:text-white/35">
+          <span className="w-4 shrink-0 text-right font-mono text-[11px] text-ink-muted">
             +{sources.length - 4}
           </span>
-          <span className="truncate text-xs text-black/60 dark:text-white/60">
+          <span className="truncate text-xs text-ink-secondary">
             ещё источники
           </span>
         </button>
@@ -91,8 +91,8 @@ const MessageSources = ({ sources }: { sources: Chunk[] }) => {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <DialogPanel className="w-full max-w-lg transform rounded-2xl border border-light-200 bg-light-primary p-6 text-left align-middle shadow-lg transition-all dark:border-dark-200 dark:bg-dark-primary">
-                  <DialogTitle className="text-lg font-semibold text-black dark:text-white">
+                <DialogPanel className="w-full max-w-lg transform rounded-2xl border border-light-200 bg-light-secondary p-6 text-left align-middle shadow-lg transition-all dark:border-dark-200 dark:bg-dark-secondary">
+                  <DialogTitle className="text-lg font-semibold text-ink">
                     Источники
                   </DialogTitle>
                   <div className="mt-3 grid max-h-[380px] grid-cols-1 gap-2 overflow-auto pr-1">
@@ -102,23 +102,23 @@ const MessageSources = ({ sources }: { sources: Chunk[] }) => {
                         href={source.metadata.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand dark:hover:bg-dark-raised"
+                        className="flex items-center gap-2 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised"
                       >
-                        <span className="w-5 shrink-0 text-right font-mono text-[11px] tabular-nums text-black/35 dark:text-white/35">
+                        <span className="w-5 shrink-0 text-right font-mono text-[11px] tabular-nums text-ink-muted">
                           {i + 1}.
                         </span>
                         <Favicon url={source.metadata.url} />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-xs text-brand dark:text-brand-hover">
+                          <p className="truncate text-xs text-brand">
                             {source.metadata.title || source.metadata.url}
                           </p>
-                          <p className="truncate text-[11px] text-black/45 dark:text-white/45">
+                          <p className="truncate text-[11px] text-ink-muted">
                             {domain(source.metadata.url)}
                           </p>
                         </div>
                         <ExternalLink
                           size={13}
-                          className="shrink-0 text-black/30 dark:text-white/30"
+                          className="shrink-0 text-ink-muted"
                         />
                       </a>
                     ))}

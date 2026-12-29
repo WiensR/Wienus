@@ -27,16 +27,16 @@ const Bar = ({
   peak: number;
 }) => (
   <div className="flex items-center gap-3 text-sm">
-    <span className="w-20 shrink-0 text-black/60 dark:text-white/60">
+    <span className="w-20 shrink-0 text-ink-secondary">
       {label}
     </span>
-    <div className="h-2 flex-1 rounded bg-light-200 dark:bg-dark-200">
+    <div className="h-2 flex-1 rounded bg-light-raised dark:bg-dark-raised">
       <div
-        className="h-2 rounded bg-brand dark:bg-brand-hover"
+        className="h-2 rounded bg-brand"
         style={{ width: `${(value / peak) * 100}%` }}
       />
     </div>
-    <span className="w-10 text-right tabular-nums text-black/70 dark:text-white/70">
+    <span className="w-10 text-right tabular-nums text-ink">
       {value}
     </span>
   </div>
@@ -54,14 +54,14 @@ const Page = async ({ searchParams }: PageProps) => {
     <div className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
         href="/jobs"
-        className="text-sm text-brand hover:underline dark:text-brand-hover"
+        className="text-sm text-brand hover:underline"
       >
         ← К вакансиям
       </Link>
-      <h1 className="mt-2 mb-2 text-2xl font-medium text-black dark:text-white">
+      <h1 className="mt-2 mb-2 text-2xl font-medium text-ink">
         Рынок вакансий
       </h1>
-      <p className="mb-6 text-sm text-black/50 dark:text-white/50">
+      <p className="mb-6 text-sm text-ink-secondary">
         Счётчики вакансий по профессии из открытых источников. Одна точка в
         день, поэтому первые недели график короткий.
       </p>
@@ -77,8 +77,8 @@ const Page = async ({ searchParams }: PageProps) => {
               className={cn(
                 'rounded-full border px-3 py-1 text-sm',
                 watch.id === active?.id
-                  ? 'border-brand bg-brand text-white'
-                  : 'border-light-200 text-black/70 hover:bg-light-200 dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-200',
+                  ? 'border-brand bg-brand text-brand-fg'
+                  : 'border-light-200 text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised',
               )}
             >
               {watch.label}
@@ -88,7 +88,7 @@ const Page = async ({ searchParams }: PageProps) => {
       )}
 
       {!active && (
-        <p className="text-sm text-black/60 dark:text-white/60">
+        <p className="text-sm text-ink-secondary">
           Пока ничего не отслеживается. Добавь профессию выше.
         </p>
       )}
@@ -123,10 +123,10 @@ const Page = async ({ searchParams }: PageProps) => {
               key={source.id}
               className="mb-8 rounded-xl border border-light-200 p-4 dark:border-dark-200"
             >
-              <h2 className="font-medium text-black dark:text-white">
+              <h2 className="font-medium text-ink">
                 {source.title}
               </h2>
-              <p className="text-sm text-black/60 dark:text-white/60">
+              <p className="text-sm text-ink-secondary">
                 {last
                   ? `${last.total} вакансий (${last.day})`
                   : 'данных пока нет'}
@@ -140,8 +140,8 @@ const Page = async ({ searchParams }: PageProps) => {
                     className={cn(
                       'flex-1 rounded-t',
                       total === null
-                        ? 'bg-light-200 dark:bg-dark-200'
-                        : 'bg-brand/80 dark:bg-brand-hover/80',
+                        ? 'bg-light-raised dark:bg-dark-raised'
+                        : 'bg-brand/80 /80',
                     )}
                     style={{ height: `${((total ?? 0) / peak) * 100}%` }}
                   />
@@ -164,7 +164,7 @@ const Page = async ({ searchParams }: PageProps) => {
           );
         })}
 
-      <p className="mt-8 text-xs text-black/40 dark:text-white/40">
+      <p className="mt-8 text-xs text-ink-muted">
         Источники: открытые данные «Работа в России» (trudvsem.ru) и Remotive
         (remotive.com).
       </p>

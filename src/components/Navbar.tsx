@@ -242,16 +242,16 @@ const Navbar = () => {
               href="/"
               className="lg:hidden mr-3 p-2 -ml-2 rounded-lg transition-colors duration-100 hover:bg-light-raised dark:hover:bg-dark-raised"
             >
-              <Edit size={18} className="text-black/70 dark:text-white/70" />
+              <Edit size={18} className="text-ink" />
             </a>
-            <div className="hidden lg:flex items-center gap-2 text-black/45 dark:text-white/45 min-w-0">
+            <div className="hidden lg:flex items-center gap-2 text-ink-muted min-w-0">
               <Clock size={14} />
               <span className="text-xs whitespace-nowrap">{timeAgo} ago</span>
             </div>
           </div>
 
           <div className="flex-1 mx-4 min-w-0">
-            <h1 className="text-center text-sm font-medium text-black/80 dark:text-white/90 truncate">
+            <h1 className="text-center text-sm font-medium text-ink truncate">
               {title || 'New Conversation'}
             </h1>
           </div>
@@ -259,7 +259,7 @@ const Navbar = () => {
           <div className="flex items-center gap-1 min-w-0">
             <Popover className="relative">
               <PopoverButton className="rounded-lg p-2 transition-colors duration-100 hover:bg-light-raised dark:hover:bg-dark-raised">
-                <Share size={16} className="text-black/60 dark:text-white/60" />
+                <Share size={16} className="text-ink-secondary" />
               </PopoverButton>
               <Transition
                 as={Fragment}
@@ -270,10 +270,10 @@ const Navbar = () => {
                 leaveFrom="opacity-100 translate-y-0"
                 leaveTo="opacity-0 translate-y-1"
               >
-                <PopoverPanel className="absolute right-0 z-50 mt-2 w-64 origin-top-right rounded-xl border border-light-200 bg-light-primary shadow-lg dark:border-dark-200 dark:bg-dark-primary">
+                <PopoverPanel className="absolute right-0 z-50 mt-2 w-64 origin-top-right rounded-2xl border border-light-200 bg-light-popover shadow-lg dark:border-dark-200 dark:bg-dark-popover">
                   <div className="p-3">
                     <div className="mb-2">
-                      <p className="text-[11px] font-medium uppercase tracking-wider text-black/40 dark:text-white/40">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
                         Экспорт чата
                       </p>
                     </div>
@@ -284,10 +284,10 @@ const Navbar = () => {
                       >
                         <FileText size={16} className="text-brand" />
                         <div>
-                          <p className="text-sm font-medium text-black dark:text-white">
+                          <p className="text-sm font-medium text-ink">
                             Markdown
                           </p>
-                          <p className="text-xs text-black/50 dark:text-white/50">
+                          <p className="text-xs text-ink-secondary">
                             файл .md
                           </p>
                         </div>
@@ -298,10 +298,10 @@ const Navbar = () => {
                       >
                         <FileDown size={16} className="text-brand" />
                         <div>
-                          <p className="text-sm font-medium text-black dark:text-white">
+                          <p className="text-sm font-medium text-ink">
                             PDF
                           </p>
-                          <p className="text-xs text-black/50 dark:text-white/50">
+                          <p className="text-xs text-ink-secondary">
                             документ PDF
                           </p>
                         </div>

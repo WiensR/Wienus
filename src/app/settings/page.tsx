@@ -13,17 +13,17 @@ const Page = async () => {
   const modelsPane = (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h2 className="text-[17px] font-semibold text-black dark:text-white">
+        <h2 className="text-[17px] font-semibold text-ink">
           Модели кабинета
         </h2>
-        <p className="text-sm text-black/50 dark:text-white/50">
+        <p className="text-sm text-ink-secondary">
           Эти модели используют шедулеры и кнопки «Собрать дайджест», «Оценить
           все» и другие. Модель чата Vane настраивается отдельно.
         </p>
       </header>
 
       {providers.length === 0 ? (
-        <div className="rounded-xl border border-light-200 bg-light-secondary p-4 text-sm text-black/60 dark:border-dark-200 dark:bg-dark-secondary dark:text-white/60">
+        <div className="rounded-xl border border-light-200 bg-light-secondary p-4 text-sm text-ink-secondary dark:border-dark-200 dark:bg-dark-secondary">
           Провайдеры не подключены. Добавьте их в разделе «Провайдеры и модели»
           слева.
         </div>
@@ -42,10 +42,10 @@ const Page = async () => {
   const telegramPane = (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h2 className="text-[17px] font-semibold text-black dark:text-white">
+        <h2 className="text-[17px] font-semibold text-ink">
           Уведомления в Telegram
         </h2>
-        <p className="text-sm text-black/50 dark:text-white/50">
+        <p className="text-sm text-ink-secondary">
           Бот пришлёт новые вакансии с оценкой от 70 и напомнит, если пора
           связаться. Создайте бота у @BotFather, вставьте токен, напишите боту
           /start и нажмите «Узнать chat id».
@@ -64,10 +64,10 @@ const Page = async () => {
   const backupPane = (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h2 className="text-[17px] font-semibold text-black dark:text-white">
+        <h2 className="text-[17px] font-semibold text-ink">
           Резервная копия
         </h2>
-        <p className="text-sm text-black/50 dark:text-white/50">
+        <p className="text-sm text-ink-secondary">
           JSON со всеми данными кабинета: источники, вакансии, воронка, новости,
           дайджесты, компании, рынок. Векторы эмбеддингов не выгружаются — они
           пересчитаются сами при следующем ранжировании.
@@ -76,7 +76,7 @@ const Page = async () => {
 
       <a
         href="/api/export"
-        className="inline-flex h-9 w-fit items-center rounded-lg border border-light-200 px-4 text-[13px] font-medium text-black/80 transition-colors duration-100 hover:bg-light-raised dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-raised"
+        className="inline-flex h-9 w-fit items-center rounded-lg border border-light-200 px-4 text-[13px] font-medium text-ink transition-colors duration-100 hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised"
       >
         Скачать JSON
       </a>

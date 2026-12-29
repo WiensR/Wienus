@@ -74,7 +74,7 @@ const AttachSmall = () => {
   };
 
   return loading ? (
-    <div className="flex flex-row items-center justify-between space-x-1 p-1 ">
+    <div className="flex flex-row items-center justify-between space-x-1 p-1">
       <LoaderCircle size={20} className="text-brand animate-spin" />
     </div>
   ) : files.length > 0 ? (
@@ -83,7 +83,7 @@ const AttachSmall = () => {
         <>
           <PopoverButton
             type="button"
-            className="flex flex-row items-center justify-between space-x-1 p-1 text-black/50 dark:text-white/50 rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised active:scale-95 transition duration-200 hover:text-black dark:hover:text-white"
+            className="flex flex-row items-center justify-between space-x-1 p-1 text-ink-secondary rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised active:scale-95 transition duration-200 hover:text-ink"
           >
             <File size={20} className="text-brand" />
           </PopoverButton>
@@ -98,17 +98,17 @@ const AttachSmall = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.1, ease: 'easeOut' }}
-                  className="origin-bottom-left bg-light-primary dark:bg-dark-primary border rounded-md border-light-200 dark:border-dark-200 w-full max-h-[200px] md:max-h-none overflow-y-auto flex flex-col"
+                  className="origin-bottom-left bg-light-popover dark:bg-dark-popover border rounded-2xl border-light-200 dark:border-dark-200 w-full max-h-[200px] md:max-h-none overflow-y-auto flex flex-col shadow-lg"
                 >
                   <div className="flex flex-row items-center justify-between px-3 py-2">
-                    <h4 className="text-black/70 dark:text-white/70 font-medium text-sm">
+                    <h4 className="text-ink font-medium text-sm">
                       Attached files
                     </h4>
                     <div className="flex flex-row items-center space-x-4">
                       <button
                         type="button"
                         onClick={() => fileInputRef.current.click()}
-                        className="flex flex-row items-center space-x-1 text-black/70 dark:text-white/70 hover:text-black hover:dark:text-white transition duration-200"
+                        className="flex flex-row items-center space-x-1 text-ink transition duration-200"
                       >
                         <input
                           type="file"
@@ -126,27 +126,27 @@ const AttachSmall = () => {
                           setFiles([]);
                           setFileIds([]);
                         }}
-                        className="flex flex-row items-center space-x-1 text-black/70 dark:text-white/70 hover:text-black hover:dark:text-white transition duration-200"
+                        className="flex flex-row items-center space-x-1 text-ink transition duration-200"
                       >
                         <Trash size={13} />
                         <p className="text-xs">Clear</p>
                       </button>
                     </div>
                   </div>
-                  <div className="h-[0.5px] mx-2 bg-white/10" />
+                  <div className="h-[0.5px] mx-2 bg-light-raised dark:bg-dark-raised" />
                   <div className="flex flex-col items-center">
                     {files.map((file, i) => (
                       <div
                         key={i}
                         className="flex flex-row items-center justify-start w-full space-x-3 p-3"
                       >
-                        <div className="bg-light-100 dark:bg-dark-100 flex items-center justify-center w-9 h-9 rounded-md">
+                        <div className="bg-light-raised dark:bg-dark-raised flex items-center justify-center w-9 h-9 rounded-lg">
                           <File
                             size={16}
-                            className="text-black/70 dark:text-white/70"
+                            className="text-ink"
                           />
                         </div>
-                        <p className="text-black/70 dark:text-white/70 text-xs">
+                        <p className="text-ink text-xs">
                           {file.fileName.length > 25
                             ? file.fileName
                                 .replace(/\.\w+$/, '')
@@ -169,7 +169,7 @@ const AttachSmall = () => {
     <button
       type="button"
       onClick={() => fileInputRef.current.click()}
-      className="flex flex-row items-center space-x-1 text-black/50 dark:text-white/50 rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised transition duration-200 hover:text-black dark:hover:text-white p-1"
+      className="flex flex-row items-center space-x-1 text-ink-secondary rounded-xl hover:bg-light-raised dark:hover:bg-dark-raised transition duration-200 hover:text-ink p-1"
     >
       <input
         type="file"

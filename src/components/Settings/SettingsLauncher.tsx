@@ -17,7 +17,7 @@ const SettingsLauncher = ({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm font-medium text-white transition-colors duration-100 hover:bg-brand-hover dark:text-dark-primary"
+        className="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm font-medium text-brand-fg transition-colors duration-100 hover:bg-brand-hover"
       >
         <Settings2 size={16} strokeWidth={1.5} />
         {label}

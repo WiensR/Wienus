@@ -62,7 +62,7 @@ const EmptyChat = () => {
       </div>
 
       <section className="my-auto flex flex-col items-center justify-center gap-6 py-12">
-        <h1 className="text-center text-[28px] font-semibold leading-9 tracking-[-0.4px] text-black dark:text-white">
+        <h1 className="text-center text-[28px] font-semibold leading-9 tracking-[-0.4px] text-ink">
           Чем помочь?
         </h1>
 
@@ -72,14 +72,14 @@ const EmptyChat = () => {
               key={text}
               type="button"
               onClick={() => sendMessage(text)}
-              className="inline-flex items-center gap-3 rounded-lg border border-light-200 bg-light-secondary px-4 py-3 text-left transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand dark:hover:bg-dark-raised"
+              className="inline-flex items-center gap-3 rounded-lg border border-light-200 bg-light-secondary px-4 py-3 text-left transition-colors duration-100 hover:border-brand hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised"
             >
               <Icon
                 size={16}
                 strokeWidth={1.5}
-                className="shrink-0 text-brand dark:text-brand-hover"
+                className="shrink-0 text-brand"
               />
-              <span className="text-sm font-medium text-black dark:text-white">
+              <span className="text-sm font-medium text-ink">
                 {text}
               </span>
             </button>

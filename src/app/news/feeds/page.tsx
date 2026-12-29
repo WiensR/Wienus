@@ -6,7 +6,7 @@ import TopicForm from '@/modules/news/components/TopicForm';
 import { getFeeds } from '@/modules/news/db/queries';
 
 const headingClass =
-  'mb-2 mt-6 text-[13px] font-medium uppercase tracking-wider text-black/45 dark:text-white/45';
+  'mb-2 mt-6 text-[13px] font-medium uppercase tracking-wider text-ink-muted';
 
 const Page = () => {
   const feeds = getFeeds();
@@ -15,11 +15,11 @@ const Page = () => {
     <div className="mx-auto w-full max-w-[760px] pt-6 pb-24">
       <Link
         href="/news"
-        className="text-[13px] text-brand transition-colors duration-100 hover:text-brand-hover dark:text-brand-hover"
+        className="text-[13px] text-brand transition-colors duration-100 hover:text-brand-hover"
       >
         ← К новостям
       </Link>
-      <h1 className="mt-2 text-[20px] font-semibold leading-7 tracking-[-0.2px] text-black dark:text-white">
+      <h1 className="mt-2 text-[20px] font-semibold leading-7 tracking-[-0.2px] text-ink">
         Подписки
       </h1>
 

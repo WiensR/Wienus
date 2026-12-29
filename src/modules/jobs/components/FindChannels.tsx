@@ -57,10 +57,10 @@ const FindChannels = () => {
 
   return (
     <section className="mt-8">
-      <h2 className="font-medium text-black dark:text-white">
+      <h2 className="font-medium text-ink">
         Найти Telegram-каналы
       </h2>
-      <p className="mb-3 text-xs text-black/50 dark:text-white/50">
+      <p className="mb-3 text-xs text-ink-secondary">
         Поиск по вебу: «вакансии frontend», «vue удалённо» и т.п. Найденное
         можно сразу добавить к отслеживаемым.
       </p>
@@ -70,12 +70,12 @@ const FindChannels = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Что искать в каналах"
-          className="min-w-0 flex-1 rounded-lg border border-light-200 bg-white px-3 py-2 text-sm text-black placeholder:text-black/40 dark:border-dark-200 dark:bg-dark-200 dark:text-white"
+          className="min-w-0 flex-1 rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-sm text-ink placeholder:text-ink-muted dark:border-dark-200 dark:bg-dark-secondary"
         />
         <button
           type="submit"
           disabled={pending || query.trim().length < 2}
-          className="rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+          className="rounded-lg border border-light-200 px-3 py-2 text-sm text-ink hover:bg-light-raised disabled:opacity-60 dark:border-dark-200 dark:hover:bg-dark-raised"
         >
           {pending ? 'Ищу…' : 'Найти'}
         </button>
@@ -88,20 +88,20 @@ const FindChannels = () => {
               key={channel.url}
               className="rounded-xl border border-light-200 p-3 dark:border-dark-200"
             >
-              <p className="text-sm font-medium text-black dark:text-white">
+              <p className="text-sm font-medium text-ink">
                 {channel.title}
               </p>
-              <p className="text-xs text-black/50 dark:text-white/50">
+              <p className="text-xs text-ink-secondary">
                 {channel.url}
               </p>
               {channel.snippet && (
-                <p className="mt-1 text-sm text-black/70 dark:text-white/70">
+                <p className="mt-1 text-sm text-ink">
                   {channel.snippet}
                 </p>
               )}
               <div className="mt-2">
                 {channel.already ? (
-                  <span className="text-xs text-black/50 dark:text-white/50">
+                  <span className="text-xs text-ink-secondary">
                     уже в источниках
                   </span>
                 ) : (
@@ -109,7 +109,7 @@ const FindChannels = () => {
                     type="button"
                     onClick={() => add(channel)}
                     disabled={adding === channel.username}
-                    className="rounded-lg border border-light-200 px-3 py-1.5 text-sm text-brand hover:bg-light-200 disabled:opacity-60 dark:border-dark-200 dark:text-brand-hover dark:hover:bg-dark-200"
+                    className="rounded-lg border border-light-200 px-3 py-1.5 text-sm text-brand hover:bg-light-raised disabled:opacity-60 dark:border-dark-200 dark:hover:bg-dark-raised"
                   >
                     {adding === channel.username
                       ? 'Добавляю…'

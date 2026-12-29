@@ -281,7 +281,7 @@ const Stock = (props: StockWidgetProps) => {
   if (props.error) {
     return (
       <div className="rounded-lg bg-light-secondary dark:bg-dark-secondary border border-light-200 dark:border-dark-200 p-4">
-        <p className="text-sm text-black dark:text-white">
+        <p className="text-sm text-ink">
           Error: {props.error}
         </p>
       </div>
@@ -304,11 +304,11 @@ const Stock = (props: StockWidgetProps) => {
                   }}
                 />
               )}
-              <h3 className="text-2xl font-bold text-black dark:text-white">
+              <h3 className="text-2xl font-bold text-ink">
                 {props.symbol}
               </h3>
               {props.exchange && (
-                <span className="px-2 py-0.5 text-xs font-medium rounded bg-light-100 dark:bg-dark-100 text-black/60 dark:text-white/60">
+                <span className="px-2 py-0.5 text-xs font-medium rounded bg-light-raised dark:bg-dark-raised text-ink-secondary">
                   {props.exchange}
                 </span>
               )}
@@ -337,14 +337,14 @@ const Stock = (props: StockWidgetProps) => {
                 </div>
               )}
             </div>
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-ink-secondary">
               {props.longName || props.shortName}
             </p>
           </div>
 
           <div className="text-right">
             <div className="flex items-baseline gap-2 mb-1">
-              <span className="text-3xl font-medium text-black dark:text-white">
+              <span className="text-3xl font-medium text-ink">
                 {props.currency === 'USD' ? '$' : ''}
                 {formatNumber(displayPrice)}
               </span>
@@ -386,8 +386,8 @@ const Stock = (props: StockWidgetProps) => {
                       disabled={!props.chartData?.[timeframe]}
                       className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${
                         selectedTimeframe === timeframe
-                          ? 'bg-black/10 dark:bg-white/10 text-black dark:text-white'
-                          : 'text-black/50 dark:text-white/50 hover:text-black/80 dark:hover:text-white/80'
+                          ? 'bg-light-raised dark:bg-dark-raised text-ink'
+                          : 'text-ink-secondary hover:text-ink'
                       } disabled:opacity-30 disabled:cursor-not-allowed`}
                     >
                       {timeframe}
@@ -398,7 +398,7 @@ const Stock = (props: StockWidgetProps) => {
 
               {props.comparisonData && props.comparisonData.length > 0 && (
                 <div className="flex items-center gap-3 ml-auto">
-                  <span className="text-xs text-black/50 dark:text-white/50">
+                  <span className="text-xs text-ink-secondary">
                     {props.symbol}
                   </span>
                   {props.comparisonData.map((comp, index) => {
@@ -412,7 +412,7 @@ const Stock = (props: StockWidgetProps) => {
                           className="w-2 h-2 rounded-full"
                           style={{ backgroundColor: colors[index] }}
                         />
-                        <span className="text-xs text-black/70 dark:text-white/70">
+                        <span className="text-xs text-ink">
                           {comp.ticker}
                         </span>
                       </div>
@@ -428,78 +428,78 @@ const Stock = (props: StockWidgetProps) => {
 
             <div className="grid grid-cols-3 border-t border-light-200 dark:border-dark-200">
               <div className="flex justify-between p-3 border-r border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   Prev Close
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   ${formatNumber(props.regularMarketPreviousClose)}
                 </span>
               </div>
               <div className="flex justify-between p-3 border-r border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   52W Range
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   ${formatNumber(props.fiftyTwoWeekLow, 2)}-$
                   {formatNumber(props.fiftyTwoWeekHigh, 2)}
                 </span>
               </div>
               <div className="flex justify-between p-3">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   Market Cap
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   {formatLargeNumber(props.marketCap)}
                 </span>
               </div>
               <div className="flex justify-between p-3 border-t border-r border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   Open
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   ${formatNumber(props.regularMarketOpen)}
                 </span>
               </div>
               <div className="flex justify-between p-3 border-t border-r border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   P/E Ratio
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   {props.trailingPE ? formatNumber(props.trailingPE, 2) : 'N/A'}
                 </span>
               </div>
               <div className="flex justify-between p-3 border-t border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   Dividend Yield
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   {props.dividendYield
                     ? `${formatNumber(props.dividendYield * 100, 2)}%`
                     : 'N/A'}
                 </span>
               </div>
               <div className="flex justify-between p-3 border-t border-r border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   Day Range
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   ${formatNumber(props.regularMarketDayLow, 2)}-$
                   {formatNumber(props.regularMarketDayHigh, 2)}
                 </span>
               </div>
               <div className="flex justify-between p-3 border-t border-r border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   Volume
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   {formatLargeNumber(props.regularMarketVolume)}
                 </span>
               </div>
               <div className="flex justify-between p-3 border-t border-light-200 dark:border-dark-200">
-                <span className="text-xs text-black/50 dark:text-white/50">
+                <span className="text-xs text-ink-secondary">
                   EPS
                 </span>
-                <span className="text-xs text-black dark:text-white font-medium">
+                <span className="text-xs text-ink font-medium">
                   $
                   {props.earningsPerShare
                     ? formatNumber(props.earningsPerShare, 2)

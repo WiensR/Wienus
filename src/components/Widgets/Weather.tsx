@@ -290,8 +290,8 @@ const Weather = ({
 
   if (!current || !daily || !daily.time || daily.time.length === 0) {
     return (
-      <div className="relative overflow-hidden rounded-lg shadow-md bg-gray-200 dark:bg-gray-800">
-        <div className="p-4 text-black dark:text-white">
+      <div className="relative overflow-hidden rounded-lg shadow-md bg-light-raised dark:bg-dark-raised">
+        <div className="p-4 text-ink">
           <p className="text-sm">Weather data unavailable for {location}</p>
         </div>
       </div>
@@ -307,7 +307,7 @@ const Weather = ({
         }}
       />
 
-      <div className="relative p-4 text-gray-800 dark:text-white">
+      <div className="relative p-4 text-ink">
         <div className="flex items-start justify-between mb-3">
           <div className="flex items-center gap-3">
             <img
@@ -335,9 +335,9 @@ const Weather = ({
           </div>
         </div>
 
-        <div className="mb-3 pb-3 border-b border-gray-800/20 dark:border-white/20">
+        <div className="mb-3 pb-3 border-b border-ink/20">
           <h3 className="text-base font-semibold drop-shadow-md">{location}</h3>
-          <p className="text-xs text-gray-700 dark:text-white/80 drop-shadow mt-0.5">
+          <p className="text-xs text-ink-secondary drop-shadow mt-0.5">
             {new Date(current.time).toLocaleString('en-US', {
               weekday: 'short',
               hour: 'numeric',
@@ -346,11 +346,11 @@ const Weather = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-6 gap-2 mb-3 pb-3 border-b border-gray-800/20 dark:border-white/20">
+        <div className="grid grid-cols-6 gap-2 mb-3 pb-3 border-b border-ink/20">
           {forecast.map((day, idx) => (
             <div
               key={idx}
-              className="flex flex-col items-center bg-gray-800/10 dark:bg-white/10 backdrop-blur-sm rounded-md p-2"
+              className="flex flex-col items-center bg-ink/10 backdrop-blur-sm rounded-lg p-2"
             >
               <p className="text-xs font-medium mb-1">{day.day}</p>
               <img
@@ -360,14 +360,14 @@ const Weather = ({
               />
               <div className="flex items-center gap-1 text-xs">
                 <span className="font-semibold">{day.high}°</span>
-                <span className="text-gray-600 dark:text-white/60">
+                <span className="text-ink-secondary">
                   {day.low}°
                 </span>
               </div>
               {day.precipitation > 0 && (
                 <div className="flex items-center gap-0.5 mt-1">
-                  <Droplets className="w-3 h-3 text-gray-600 dark:text-white/70" />
-                  <span className="text-[10px] text-gray-600 dark:text-white/70">
+                  <Droplets className="w-3 h-3 text-ink-secondary" />
+                  <span className="text-[10px] text-ink-secondary">
                     {day.precipitation}%
                   </span>
                 </div>
@@ -377,10 +377,10 @@ const Weather = ({
         </div>
 
         <div className="grid grid-cols-3 gap-2 text-xs">
-          <div className="flex items-center gap-2 bg-gray-800/10 dark:bg-white/10 backdrop-blur-sm rounded-md p-2">
-            <Wind className="w-4 h-4 text-gray-700 dark:text-white/80 flex-shrink-0" />
+          <div className="flex items-center gap-2 bg-ink/10 backdrop-blur-sm rounded-lg p-2">
+            <Wind className="w-4 h-4 text-ink-secondary flex-shrink-0" />
             <div>
-              <p className="text-[10px] text-gray-600 dark:text-white/70">
+              <p className="text-[10px] text-ink-secondary">
                 Wind
               </p>
               <p className="font-semibold">
@@ -389,10 +389,10 @@ const Weather = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-gray-800/10 dark:bg-white/10 backdrop-blur-sm rounded-md p-2">
-            <Droplets className="w-4 h-4 text-gray-700 dark:text-white/80 flex-shrink-0" />
+          <div className="flex items-center gap-2 bg-ink/10 backdrop-blur-sm rounded-lg p-2">
+            <Droplets className="w-4 h-4 text-ink-secondary flex-shrink-0" />
             <div>
-              <p className="text-[10px] text-gray-600 dark:text-white/70">
+              <p className="text-[10px] text-ink-secondary">
                 Humidity
               </p>
               <p className="font-semibold">
@@ -401,10 +401,10 @@ const Weather = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-gray-800/10 dark:bg-white/10 backdrop-blur-sm rounded-md p-2">
-            <Gauge className="w-4 h-4 text-gray-700 dark:text-white/80 flex-shrink-0" />
+          <div className="flex items-center gap-2 bg-ink/10 backdrop-blur-sm rounded-lg p-2">
+            <Gauge className="w-4 h-4 text-ink-secondary flex-shrink-0" />
             <div>
-              <p className="text-[10px] text-gray-600 dark:text-white/70">
+              <p className="text-[10px] text-ink-secondary">
                 Feels Like
               </p>
               <p className="font-semibold">

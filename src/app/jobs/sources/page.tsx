@@ -35,11 +35,11 @@ const Page = () => {
     <div className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
         href="/jobs"
-        className="text-sm text-brand hover:underline dark:text-brand-hover"
+        className="text-sm text-brand hover:underline"
       >
         ← К вакансиям
       </Link>
-      <h1 className="mt-2 mb-6 text-2xl font-medium text-black dark:text-white">
+      <h1 className="mt-2 mb-6 text-2xl font-medium text-ink">
         Источники
       </h1>
 
@@ -51,7 +51,7 @@ const Page = () => {
 
       <AutoCollect initialEnabled={autoCollect} />
       {lastRunAt && (
-        <p className="mt-1 text-xs text-black/50 dark:text-white/50">
+        <p className="mt-1 text-xs text-ink-secondary">
           Последний сбор по расписанию{' '}
           {new Date(lastRunAt).toLocaleString('ru-RU')}, {lastRunInfo}
         </p>
@@ -62,10 +62,10 @@ const Page = () => {
 
         return (
           <section key={group.kind} className="mt-8">
-            <h2 className="font-medium text-black dark:text-white">
+            <h2 className="font-medium text-ink">
               {group.title} ({items.length})
             </h2>
-            <p className="mb-3 text-xs text-black/50 dark:text-white/50">
+            <p className="mb-3 text-xs text-ink-secondary">
               {group.hint}
             </p>
             <ul className="flex flex-col gap-2">

@@ -41,28 +41,28 @@ const MatchBlock = ({ vacancy }: MatchBlockProps) => {
   return (
     <div className="mt-4 rounded-lg bg-light-secondary p-3 text-sm dark:bg-dark-secondary">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-medium text-black dark:text-white">
+        <span className="font-medium text-ink">
           {match === null ? 'Ещё не оценена' : `Совпадение ${match}%`}
         </span>
         <button
           type="button"
           onClick={handleScore}
           disabled={isPending}
-          className="text-brand hover:underline disabled:opacity-60 dark:text-brand-hover"
+          className="text-brand hover:underline disabled:opacity-60"
         >
           {isPending ? 'Оцениваю…' : match === null ? 'Оценить' : 'Пересчитать'}
         </button>
       </div>
 
       {matchDetails && (
-        <ul className="mt-3 flex flex-col gap-1.5 text-black/80 dark:text-white/80">
+        <ul className="mt-3 flex flex-col gap-1.5 text-ink">
           {matchDetails.requirements.map((r, i) => (
             <li key={i} className="flex items-start gap-2">
               <span className="mt-0.5 shrink-0">{FIT_ICONS[r.fit]}</span>
               <span>
                 {r.name}
                 {!r.important && (
-                  <span className="text-black/50 dark:text-white/50">
+                  <span className="text-ink-secondary">
                     {' '}
                     (плюсом)
                   </span>

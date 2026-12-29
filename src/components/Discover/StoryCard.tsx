@@ -17,7 +17,7 @@ type Props = {
 };
 
 const StoryCard = ({ item, saved, onToggleSave }: Props) => (
-  <article className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-light-200 bg-light-secondary transition-colors duration-100 hover:border-brand dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand-hover">
+  <article className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-light-200 bg-light-secondary transition-[transform,border-color] duration-150 ease-out hover:border-brand motion-safe:hover:-translate-y-0.5 dark:border-dark-200 dark:bg-dark-secondary">
     <Link href={discoverHref(item.url)} target="_blank" className="group block">
       <div className="aspect-video w-full overflow-hidden border-b border-light-200 bg-light-raised dark:border-dark-200 dark:bg-dark-raised">
         <img
@@ -28,16 +28,16 @@ const StoryCard = ({ item, saved, onToggleSave }: Props) => (
         />
       </div>
       <div className="flex flex-col gap-2 p-4">
-        <h3 className="font-editorial text-[15px] font-semibold leading-[22px] text-black text-balance line-clamp-3 group-hover:text-brand dark:text-white dark:group-hover:text-brand-hover">
+        <h3 className="font-editorial text-[15px] font-semibold leading-[22px] text-ink text-balance line-clamp-3 group-hover:text-brand">
           {item.title}
         </h3>
-        <p className="font-editorialBody text-sm leading-[22px] text-black/60 text-pretty line-clamp-3 dark:text-white/60">
+        <p className="font-editorialBody text-sm leading-[22px] text-ink-secondary text-pretty line-clamp-3">
           {item.content}
         </p>
       </div>
     </Link>
     <div className="flex items-center justify-between gap-3 px-4 pb-4">
-      <span className="text-xs text-black/45 dark:text-white/45">
+      <span className="text-xs text-ink-muted">
         {discoverHost(item.url)}
       </span>
       <div className="flex items-center gap-1">
@@ -47,8 +47,8 @@ const StoryCard = ({ item, saved, onToggleSave }: Props) => (
           aria-pressed={saved}
           onClick={() => onToggleSave(item)}
           className={cn(
-            'inline-flex h-8 w-8 items-center justify-center rounded border border-light-200 text-black/50 transition-colors duration-100 hover:border-brand hover:text-black dark:border-dark-200 dark:text-white/50 dark:hover:border-brand-hover dark:hover:text-white',
-            saved && 'border-brand text-brand dark:border-brand-hover dark:text-brand-hover',
+            'inline-flex h-8 w-8 items-center justify-center rounded border border-light-200 text-ink-secondary transition-colors duration-100 hover:border-brand hover:text-ink dark:border-dark-200 ',
+            saved && 'border-brand text-brand  ',
           )}
         >
           <Bookmark size={15} strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} />
@@ -56,7 +56,7 @@ const StoryCard = ({ item, saved, onToggleSave }: Props) => (
         <Link
           href={discoverHref(item.url)}
           target="_blank"
-          className="inline-flex h-8 items-center rounded px-2 text-[13px] font-medium text-brand transition-colors duration-100 hover:text-brand-hover dark:text-brand-hover"
+          className="inline-flex h-8 items-center rounded px-2 text-[13px] font-medium text-brand transition-colors duration-100 hover:text-brand-hover"
         >
           Исследовать →
         </Link>

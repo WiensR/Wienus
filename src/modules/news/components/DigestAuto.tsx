@@ -21,12 +21,12 @@ const DigestAuto = ({ initialEnabled }: { initialEnabled: boolean }) => {
   };
 
   return (
-    <label className="mt-4 flex items-center gap-2 text-sm text-black/80 dark:text-white/80">
+    <label className="mt-4 flex items-center gap-2 text-sm text-ink">
       <input
         type="checkbox"
         checked={isEnabled}
         onChange={(e) => handleChange(e.target.checked)}
-        className="accent-brand dark:accent-brand-hover"
+        className="accent-brand"
       />
       Собирать дайджест раз в день, пока Vane запущен
     </label>

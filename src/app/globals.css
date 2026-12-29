@@ -11,6 +11,36 @@
 }
 
 @layer base {
+  /* Токены, которые меняются темой. Tailwind читает их через rgb(var(--x) / <alpha-value>).
+     Тёмная — значения из макета Main theme, светлая — из Light theme. */
+  :root {
+    --brand: 20 184 166;         /* #14B8A6 — teal 500 */
+    --brand-hover: 45 212 191;   /* #2DD4BF — teal 400 */
+    --brand-fg: 10 18 20;        /* текст/иконка на заливке brand в тёмной */
+    --accent: 249 115 22;        /* #F97316 */
+    --accent-hover: 234 88 12;   /* #EA580C */
+    --accent-fg: 10 18 20;       /* текст на заливке accent в тёмной */
+    --ink: 234 242 242;          /* #EAF2F2 — primary text */
+    --ink-secondary: 159 180 184;/* #9FB4B8 — secondary text */
+    --ink-muted: 126 147 151;    /* #7E9397 — muted text (AA на raised) */
+    --danger: 248 113 113;       /* #F87171 */
+    --danger-fg: 10 18 20;       /* текст на заливке danger в тёмной */
+  }
+
+  html:not(.dark) {
+    --brand: 0 107 95;           /* #006B5F — teal 700: 6.4:1 на белом */
+    --brand-hover: 0 80 72;      /* #005048 */
+    --brand-fg: 255 255 255;
+    --accent: 157 67 0;          /* #9D4300 — 6.5:1 на белом */
+    --accent-hover: 120 50 0;    /* #783200 */
+    --accent-fg: 255 255 255;
+    --ink: 14 26 29;             /* #0E1A1D */
+    --ink-secondary: 67 89 95;   /* #43595F */
+    --ink-muted: 90 112 118;     /* #5A7076 */
+    --danger: 185 28 28;         /* #B91C1C — 6.5:1 на белом */
+    --danger-fg: 255 255 255;
+  }
+
   .overflow-hidden-scrollable {
     -ms-overflow-style: none;
   }
@@ -64,25 +94,57 @@
   html {
     scroll-behavior: smooth;
   }
+
+  body {
+    color: rgb(var(--ink));
+    background-color: #f5f8f9;
+  }
+
+  html.dark body {
+    background-color: #0a1214;
+  }
+}
+
+@property --glow-teal {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(16, 53, 53, 0.45);
+}
+
+@property --glow-orange {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(59, 29, 10, 0.38);
 }
 
 @layer components {
-  /* Зернистый фон + мягкие бирюзово-оранжевые подсветки (макет Main theme). */
+  /* Зернистый фон + мягкие бирюзово-оранжевые подсветки (макет Main theme).
+     Цвета градиентов — через @property-переменные, чтобы они перетекали
+     при смене темы (обычные background-image не анимируются). */
   .app-backdrop {
+    --glow-teal: rgba(16, 53, 53, 0.45);
+    --glow-orange: rgba(59, 29, 10, 0.38);
     position: fixed;
     inset: 0;
     z-index: 0;
     background-image:
-      radial-gradient(circle at 22% 28%, rgba(16, 53, 53, 0.45) 0%, transparent 55%),
-      radial-gradient(circle at 82% 78%, rgba(59, 29, 10, 0.38) 0%, transparent 50%);
+      radial-gradient(circle at 22% 28%, var(--glow-teal) 0%, transparent 55%),
+      radial-gradient(circle at 82% 78%, var(--glow-orange) 0%, transparent 50%);
     background-color: #0a1214;
+    transition:
+      background-color 240ms ease,
+      --glow-teal 240ms ease,
+      --glow-orange 240ms ease;
   }
 
   html:not(.dark) .app-backdrop {
-    background-image:
-      radial-gradient(circle at 22% 28%, rgba(0, 107, 95, 0.07) 0%, transparent 55%),
-      radial-gradient(circle at 82% 78%, rgba(157, 67, 0, 0.07) 0%, transparent 50%);
+    --glow-teal: rgba(20, 184, 166, 0.09);
+    --glow-orange: rgba(249, 115, 22, 0.07);
     background-color: #f5f8f9;
+  }
+
+  html:not(.dark) .app-backdrop::after {
+    opacity: 0.045;
   }
 
   .app-backdrop::after {
@@ -104,10 +166,70 @@
   }
 }
 
-@media screen and (-webkit-min-device-pixel-ratio: 0) {
-  select,
-  textarea,
-  input {
-    font-size: 16px !important;
+@layer base {
+  /* Единый видимый фокус для клавиатуры во всём приложении. */
+  :where(a, button, input, select, textarea, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+}
+
+/* iOS Safari зумит страницу при фокусе в поле с мелким шрифтом. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    select,
+    textarea,
+    input {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Единый видимый фокус для клавиатуры. Стоит вне @layer и с !important,
+   чтобы перекрывать утилиты focus:outline-none в компонентах. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role='button']:focus-visible,
+[role='tab']:focus-visible {
+  outline: 2px solid rgb(var(--brand)) !important;
+  outline-offset: 2px;
+}
+
+/* Поля ввода получают фокус через border + ring в своих классах. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Плавная смена темы: класс вешается на <html> на время переключения,
+   чтобы цвета, рамки, тени и иконки перетекали, а не щёлкали. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    fill 240ms ease,
+    stroke 240ms ease,
+    outline-color 240ms ease,
+    box-shadow 240ms ease,
+    opacity 240ms ease,
+    --glow-teal 240ms ease,
+    --glow-orange 240ms ease !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition: none !important;
   }
 }

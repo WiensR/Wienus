@@ -60,7 +60,7 @@ const MessageInput = () => {
           }
         }}
         className={cn(
-          'relative flex items-center overflow-visible border border-light-200 bg-light-secondary p-3 transition-colors duration-100 focus-within:border-brand dark:border-dark-200 dark:bg-dark-secondary dark:focus-within:border-brand-hover',
+          'relative flex items-center overflow-visible border border-light-200 bg-light-secondary p-3 transition-colors duration-100 focus-within:border-brand dark:border-dark-200 dark:bg-dark-secondary',
           mode === 'multi'
             ? 'flex-col items-stretch gap-2 rounded-2xl'
             : 'flex-row gap-2 rounded-2xl',
@@ -74,7 +74,7 @@ const MessageInput = () => {
           onHeightChange={(height, props) => {
             setTextareaRows(Math.ceil(height / props.rowHeight));
           }}
-          className="max-h-24 w-full flex-grow flex-shrink resize-none bg-transparent px-1 text-sm text-black placeholder:text-black/40 focus:outline-none dark:text-white dark:placeholder:text-white/40 lg:max-h-36 xl:max-h-48"
+          className="max-h-24 w-full flex-grow flex-shrink resize-none bg-transparent px-1 text-sm text-ink placeholder:text-ink-muted focus:outline-none lg:max-h-36 xl:max-h-48"
           placeholder="Спросите что угодно…"
         />
 
@@ -85,8 +85,8 @@ const MessageInput = () => {
           className={cn(
             'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-100',
             message.trim().length === 0 || loading
-              ? 'cursor-not-allowed bg-light-raised text-black/30 dark:bg-dark-raised dark:text-white/30'
-              : 'bg-brand text-white hover:bg-brand-hover dark:text-dark-primary',
+              ? 'cursor-not-allowed bg-light-raised text-ink-muted dark:bg-dark-raised'
+              : 'bg-brand text-brand-fg hover:bg-brand-hover',
           )}
         >
           <ArrowUp size={16} strokeWidth={1.75} />

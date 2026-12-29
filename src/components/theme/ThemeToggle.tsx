@@ -4,6 +4,7 @@ import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { withThemeTransition } from '@/lib/themeTransition';
 
 const ThemeToggle = ({
   compact = false,
@@ -19,7 +20,8 @@ const ThemeToggle = ({
 
   const isDark = !mounted || resolvedTheme !== 'light';
 
-  const toggle = () => setTheme(isDark ? 'light' : 'dark');
+  const toggle = () =>
+    withThemeTransition(() => setTheme(isDark ? 'light' : 'dark'));
 
   if (compact) {
     return (
@@ -29,7 +31,7 @@ const ThemeToggle = ({
         aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
         title={isDark ? 'Светлая тема' : 'Тёмная тема'}
         className={cn(
-          'flex h-9 w-9 items-center justify-center rounded-lg border border-light-200 text-black/60 transition-colors duration-100 hover:bg-light-raised hover:text-black dark:border-dark-200 dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white',
+          'flex h-9 w-9 items-center justify-center rounded-lg border border-light-200 text-ink-secondary transition-colors duration-100 hover:bg-light-raised hover:text-ink dark:border-dark-200 dark:hover:bg-dark-raised',
           className,
         )}
       >
@@ -49,7 +51,7 @@ const ThemeToggle = ({
       aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
       title={isDark ? 'Светлая тема' : 'Тёмная тема'}
       className={cn(
-        'flex w-full flex-col items-center justify-center gap-1 rounded-lg border border-transparent py-2 text-black/60 transition-colors duration-100 hover:bg-light-raised hover:text-black dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white',
+        'flex w-full flex-col items-center justify-center gap-1 rounded-lg border border-transparent py-2 text-ink-secondary transition-colors duration-100 hover:bg-light-raised hover:text-ink dark:hover:bg-dark-raised',
         className,
       )}
     >

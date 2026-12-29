@@ -278,7 +278,7 @@ const JobsView = ({
   });
 
   const selectClass =
-    'h-9 w-full rounded-lg border border-light-200 bg-light-secondary px-3 text-sm text-black focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary dark:text-white dark:focus:border-brand-hover dark:focus:ring-brand-hover';
+    'h-9 w-full rounded-lg border border-light-200 bg-light-secondary px-3 text-sm text-ink focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary  ';
 
   return (
     <div className="-mx-4 flex min-h-screen flex-col divide-y divide-light-200 lg:-mx-6 lg:flex-row lg:divide-x lg:divide-y-0 dark:divide-dark-200">
@@ -286,7 +286,7 @@ const JobsView = ({
       <aside className="flex w-full shrink-0 flex-col justify-between gap-6 p-4 pb-6 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:overflow-y-auto lg:pb-4">
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <h2 className="text-[13px] font-medium text-black/55 dark:text-white/55">
+            <h2 className="text-[13px] font-medium text-ink-secondary">
               Статус
             </h2>
             <JobFilters
@@ -299,10 +299,10 @@ const JobsView = ({
           <div className="flex flex-col gap-4">
             <label className="flex flex-col gap-2">
               <span className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-black/55 dark:text-white/55">
+                <span className="text-[13px] font-medium text-ink-secondary">
                   Match ≥
                 </span>
-                <span className="font-mono text-[11px] tabular-nums text-brand dark:text-brand-hover">
+                <span className="font-mono text-[11px] tabular-nums text-brand">
                   {minMatch}
                 </span>
               </span>
@@ -313,16 +313,16 @@ const JobsView = ({
                 step={10}
                 value={minMatch}
                 onChange={(e) => setMinMatch(Number(e.target.value))}
-                className="w-full accent-brand dark:accent-brand-hover"
+                className="w-full accent-brand"
               />
             </label>
 
             <label className="flex flex-col gap-2">
               <span className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-black/55 dark:text-white/55">
+                <span className="text-[13px] font-medium text-ink-secondary">
                   Trust ≥
                 </span>
-                <span className="font-mono text-[11px] tabular-nums text-brand dark:text-brand-hover">
+                <span className="font-mono text-[11px] tabular-nums text-brand">
                   {minTrust}
                 </span>
               </span>
@@ -333,13 +333,13 @@ const JobsView = ({
                 step={10}
                 value={minTrust}
                 onChange={(e) => setMinTrust(Number(e.target.value))}
-                className="w-full accent-brand dark:accent-brand-hover"
+                className="w-full accent-brand"
               />
             </label>
           </div>
 
           <label className="flex flex-col gap-2">
-            <span className="text-[13px] font-medium text-black/55 dark:text-white/55">
+            <span className="text-[13px] font-medium text-ink-secondary">
               Свежие за
             </span>
             <select
@@ -357,10 +357,10 @@ const JobsView = ({
 
           <label className="flex flex-col gap-2">
             <span className="flex items-center justify-between">
-              <span className="text-[13px] font-medium text-black/55 dark:text-white/55">
+              <span className="text-[13px] font-medium text-ink-secondary">
                 Зарплата от
               </span>
-              <span className="font-mono text-[11px] tabular-nums text-brand dark:text-brand-hover">
+              <span className="font-mono text-[11px] tabular-nums text-brand">
                 {minSalary === 0
                   ? '0'
                   : `${Math.round(minSalary / 1000)} тыс.`}
@@ -373,7 +373,7 @@ const JobsView = ({
               step={50000}
               value={minSalary}
               onChange={(e) => setMinSalary(Number(e.target.value))}
-              className="w-full accent-brand dark:accent-brand-hover"
+              className="w-full accent-brand"
             />
           </label>
 
@@ -389,11 +389,11 @@ const JobsView = ({
               <Link
                 key={item.href}
                 href={item.href}
-                className="flex items-center justify-between rounded-md px-2 py-1.5 text-[13px] text-black/60 transition-colors duration-100 hover:bg-light-raised hover:text-black dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white"
+                className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[13px] text-ink-secondary transition-colors duration-100 hover:bg-light-raised hover:text-ink dark:hover:bg-dark-raised"
               >
                 {item.label}
                 {!!item.badge && (
-                  <span className="rounded-full bg-accent-tintDark px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-accent-onTintDark">
+                  <span className="rounded-full bg-brand-tintLight px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-brand-onTintLight dark:bg-brand-tintDark dark:text-brand-onTintDark">
                     {item.badge}
                   </span>
                 )}
@@ -405,7 +405,7 @@ const JobsView = ({
         <button
           type="button"
           onClick={resetFilters}
-          className="text-left text-xs text-black/40 transition-colors duration-100 hover:text-black dark:text-white/40 dark:hover:text-white"
+          className="text-left text-xs text-ink-muted transition-colors duration-100 hover:text-ink"
         >
           Сбросить фильтры
         </button>
@@ -414,14 +414,14 @@ const JobsView = ({
       {/* Центральная колонка — список */}
       <section className="flex min-w-0 flex-1 flex-col gap-4 p-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-[20px] font-semibold leading-7 tabular-nums text-black dark:text-white">
+          <h1 className="text-[20px] font-semibold leading-7 tabular-nums text-ink">
             {visible.length} {plural(visible.length)}
           </h1>
           <select
             aria-label="Сортировка"
             value={sort}
             onChange={(e) => setSort(e.target.value as 'date' | 'match')}
-            className="h-8 rounded-lg border border-light-200 bg-light-secondary pl-3 pr-8 text-[13px] text-black focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary dark:text-white"
+            className="h-8 rounded-lg border border-light-200 bg-light-secondary pl-3 pr-8 text-[13px] text-ink focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary"
           >
             <option value="date">Сначала новые</option>
             <option value="match">Сначала подходящие</option>
@@ -433,7 +433,7 @@ const JobsView = ({
             <Search
               size={15}
               strokeWidth={1.5}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/35 dark:text-white/35"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted"
             />
             <input
               value={query}
@@ -442,7 +442,7 @@ const JobsView = ({
                 setSemanticHits(null);
               }}
               placeholder="Поиск: название, компания, описание"
-              className="h-9 w-full rounded-lg border border-light-200 bg-light-secondary pl-9 pr-3 text-sm text-black placeholder:text-black/40 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary dark:text-white dark:placeholder:text-white/40 dark:focus:border-brand-hover dark:focus:ring-brand-hover"
+              className="h-9 w-full rounded-lg border border-light-200 bg-light-secondary pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary"
             />
           </div>
           <button
@@ -454,8 +454,8 @@ const JobsView = ({
             className={cn(
               'h-9 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-100 disabled:opacity-50',
               semanticHits
-                ? 'border-brand bg-brand text-white dark:text-dark-primary'
-                : 'border-light-200 text-black/70 hover:bg-light-raised dark:border-dark-200 dark:text-white/70 dark:hover:bg-dark-raised',
+                ? 'border-brand bg-brand text-brand-fg'
+                : 'border-light-200 text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised',
             )}
           >
             {semanticPending ? 'Ищу…' : semanticHits ? 'Сбросить' : 'По смыслу'}
@@ -477,7 +477,7 @@ const JobsView = ({
             />
           ))}
           {visible.length === 0 && (
-            <p className="py-16 text-center text-sm text-black/45 dark:text-white/45">
+            <p className="py-16 text-center text-sm text-ink-muted">
               Здесь пока пусто
             </p>
           )}
@@ -490,11 +490,11 @@ const JobsView = ({
           <>
             <div className="flex flex-col gap-5 overflow-y-auto p-5">
               <header className="flex flex-col gap-2">
-                <h2 className="text-balance text-[18px] font-semibold leading-6 text-black dark:text-white">
+                <h2 className="text-balance text-[18px] font-semibold leading-6 text-ink">
                   {selected.title}
                 </h2>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm text-black/60 dark:text-white/60">
+                  <span className="text-sm text-ink-secondary">
                     {selected.company}
                   </span>
                   {selected.url && (
@@ -502,13 +502,13 @@ const JobsView = ({
                       href={selected.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-brand transition-colors duration-100 hover:text-brand-hover dark:text-brand-hover"
+                      className="text-xs text-brand transition-colors duration-100 hover:text-brand-hover"
                     >
                       оригинал ↗
                     </a>
                   )}
                 </div>
-                <div className="rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-sm tabular-nums text-black dark:border-dark-200 dark:bg-dark-secondary dark:text-white">
+                <div className="rounded-lg border border-light-200 bg-light-secondary px-3 py-2 text-sm tabular-nums text-ink dark:border-dark-200 dark:bg-dark-secondary">
                   {[
                     selected.salaryFrom || selected.salaryTo
                       ? `${
@@ -531,10 +531,10 @@ const JobsView = ({
 
               {selected.description && (
                 <section className="flex flex-col gap-2">
-                  <h3 className="text-[13px] font-medium text-black dark:text-white">
+                  <h3 className="text-[13px] font-medium text-ink">
                     Описание
                   </h3>
-                  <p className="whitespace-pre-line text-sm leading-6 text-black/60 text-pretty dark:text-white/60">
+                  <p className="whitespace-pre-line text-sm leading-6 text-ink-secondary text-pretty">
                     {selected.description}
                   </p>
                 </section>
@@ -557,7 +557,7 @@ const JobsView = ({
               <button
                 type="button"
                 onClick={() => handleDelete(selected.id)}
-                className="self-start text-xs text-black/35 transition-colors duration-100 hover:text-red-500 dark:text-white/35 dark:hover:text-red-400"
+                className="self-start text-xs text-ink-muted transition-colors duration-100 hover:text-red-500 dark:hover:text-red-400"
               >
                 Удалить
               </button>
@@ -574,7 +574,7 @@ const JobsView = ({
                       getState(selected.id).nextStepAt,
                     )
                   }
-                  className="h-9 flex-1 rounded-lg bg-accent px-3 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-accent/90"
+                  className="h-9 flex-1 rounded-lg bg-brand px-3 text-[13px] font-medium text-brand-fg transition-colors duration-100 hover:bg-brand-hover"
                 >
                   Откликнулся
                 </button>
@@ -584,8 +584,8 @@ const JobsView = ({
                   className={cn(
                     'h-9 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-100',
                     getState(selected.id).reaction === 'like'
-                      ? 'border-brand text-brand dark:border-brand-hover dark:text-brand-hover'
-                      : 'border-light-200 text-black/80 hover:bg-light-raised dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-raised',
+                      ? 'border-brand text-brand  '
+                      : 'border-light-200 text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised',
                   )}
                 >
                   Лайк
@@ -597,7 +597,7 @@ const JobsView = ({
                     'h-9 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-100',
                     getState(selected.id).reaction === 'not_fit'
                       ? 'border-red-500 text-red-500 dark:border-red-400 dark:text-red-400'
-                      : 'border-light-200 text-black/60 hover:bg-light-raised dark:border-dark-200 dark:text-white/60 dark:hover:bg-dark-raised',
+                      : 'border-light-200 text-ink-secondary hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised',
                   )}
                 >
                   Не подходит
@@ -607,17 +607,17 @@ const JobsView = ({
                 href={askHref(selected)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit text-[13px] font-medium text-brand transition-colors duration-100 hover:text-brand-hover dark:text-brand-hover"
+                className="w-fit text-[13px] font-medium text-brand transition-colors duration-100 hover:text-brand-hover"
               >
                 Спросить ИИ про вакансию
               </Link>
-              <p className="text-xs text-black/40 dark:text-white/40">
+              <p className="text-xs text-ink-muted">
                 j/k — переход, l — лайк, x — не подходит, a — откликнулся
               </p>
             </footer>
           </>
         ) : (
-          <p className="p-5 text-sm text-black/45 dark:text-white/45">
+          <p className="p-5 text-sm text-ink-muted">
             Выбери вакансию из списка
           </p>
         )}

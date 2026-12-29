@@ -16,16 +16,16 @@ const StageBlock = ({ stage, nextStepAt, onChange }: StageBlockProps) => {
 
   return (
     <div className="mt-4 rounded-lg border border-light-200 p-3 dark:border-dark-200">
-      <p className="text-xs font-medium text-black/60 dark:text-white/60">
+      <p className="text-xs font-medium text-ink-secondary">
         Отклик
       </p>
 
-      <label className="mt-2 block text-xs text-black/50 dark:text-white/50">
+      <label className="mt-2 block text-xs text-ink-secondary">
         Этап
         <select
           value={stage}
           onChange={(e) => onChange(e.target.value as JobStage, nextStepAt)}
-          className="mt-1 w-full rounded-lg border border-light-200 bg-white px-2 py-1.5 text-sm text-black dark:border-dark-200 dark:bg-dark-200 dark:text-white"
+          className="mt-1 w-full rounded-lg border border-light-200 bg-light-secondary px-2 py-1.5 text-sm text-ink dark:border-dark-200 dark:bg-dark-secondary"
         >
           {jobStages.map((value) => (
             <option key={value} value={value}>
@@ -35,7 +35,7 @@ const StageBlock = ({ stage, nextStepAt, onChange }: StageBlockProps) => {
         </select>
       </label>
 
-      <label className="mt-3 block text-xs text-black/50 dark:text-white/50">
+      <label className="mt-3 block text-xs text-ink-secondary">
         Следующий шаг{' '}
         {overdue && (
           <span className="text-yellow-700 dark:text-yellow-400">· пора</span>
@@ -45,7 +45,7 @@ const StageBlock = ({ stage, nextStepAt, onChange }: StageBlockProps) => {
           value={nextStepAt ?? ''}
           onChange={(e) => onChange(stage, e.target.value || null)}
           className={cn(
-            'mt-1 w-full rounded-lg border border-light-200 bg-white px-2 py-1.5 text-sm text-black dark:border-dark-200 dark:bg-dark-200 dark:text-white',
+            'mt-1 w-full rounded-lg border border-light-200 bg-light-secondary px-2 py-1.5 text-sm text-ink dark:border-dark-200 dark:bg-dark-secondary',
             overdue && 'border-yellow-600 dark:border-yellow-400',
           )}
         />

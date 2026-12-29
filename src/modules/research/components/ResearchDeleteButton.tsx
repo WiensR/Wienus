@@ -29,7 +29,7 @@ const ResearchDeleteButton = ({ id }: { id: string }) => {
       onClick={handleClick}
       disabled={pending}
       aria-label="Удалить отчёт"
-      className="inline-flex items-center gap-1.5 text-xs text-black/40 transition-colors duration-100 hover:text-red-500 disabled:opacity-60 dark:text-white/40 dark:hover:text-red-400"
+      className="inline-flex items-center gap-1.5 text-xs text-ink-muted transition-colors duration-100 hover:text-red-500 disabled:opacity-60 dark:hover:text-red-400"
     >
       <Trash2 size={13} strokeWidth={1.5} />
       {pending ? 'Удаляю…' : 'Удалить'}

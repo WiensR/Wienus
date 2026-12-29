@@ -22,12 +22,12 @@ type FieldProps = {
 
 const Field = ({ label, hint, children }: FieldProps) => (
   <label className="flex flex-col gap-1.5">
-    <span className="text-sm font-medium text-black dark:text-white">
+    <span className="text-sm font-medium text-ink">
       {label}
     </span>
     {children}
     {hint && (
-      <span className="text-xs text-black/50 dark:text-white/50">{hint}</span>
+      <span className="text-xs text-ink-secondary">{hint}</span>
     )}
   </label>
 );
@@ -95,11 +95,11 @@ const ProfileForm = ({ profile }: ProfileFormProps) => {
     <form onSubmit={handleSubmit} className="mx-auto max-w-2xl pt-6 pb-24">
       <Link
         href="/jobs"
-        className="text-sm text-brand hover:underline dark:text-brand-hover"
+        className="text-sm text-brand hover:underline"
       >
         ← К вакансиям
       </Link>
-      <h1 className="mt-2 mb-6 text-2xl font-medium text-black dark:text-white">
+      <h1 className="mt-2 mb-6 text-2xl font-medium text-ink">
         Мой профиль
       </h1>
 
@@ -121,7 +121,7 @@ const ProfileForm = ({ profile }: ProfileFormProps) => {
         <button
           type="button"
           onClick={handleExtract}
-          className="-mt-2 self-start rounded-lg border border-light-200 px-3 py-1.5 text-sm text-black/80 hover:bg-light-200 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+          className="-mt-2 self-start rounded-lg border border-light-200 px-3 py-1.5 text-sm text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised"
         >
           {pending === 'extract' ? 'Читаю резюме…' : 'Достать из резюме'}
         </button>
@@ -144,7 +144,7 @@ const ProfileForm = ({ profile }: ProfileFormProps) => {
           {FORMATS.map((f) => (
             <label
               key={f.value}
-              className="flex items-center gap-2 text-sm text-black/80 dark:text-white/80"
+              className="flex items-center gap-2 text-sm text-ink"
             >
               <input
                 type="checkbox"
@@ -185,7 +185,7 @@ const ProfileForm = ({ profile }: ProfileFormProps) => {
 
         <button
           type="submit"
-          className="self-start rounded-lg bg-brand px-4 py-2 text-sm text-white hover:bg-brand-hover"
+          className="self-start rounded-lg bg-brand px-4 py-2 text-sm text-brand-fg hover:bg-brand-hover"
         >
           {pending === 'save' ? 'Сохраняю…' : 'Сохранить'}
         </button>

@@ -38,7 +38,7 @@ const Copy = ({
         setCopied(true);
         setTimeout(() => setCopied(false), 1000);
       }}
-      className="p-2 text-black/70 dark:text-white/70 rounded-full hover:bg-light-secondary dark:hover:bg-dark-secondary transition duration-200 hover:text-black dark:hover:text-white"
+      className="p-2 text-ink rounded-full hover:bg-light-raised dark:hover:bg-dark-raised transition-colors duration-100 hover:text-ink"
     >
       {copied ? <Check size={16} /> : <ClipboardList size={16} />}
     </button>

@@ -21,7 +21,7 @@ const Models = ({
   return (
     <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
       <div className="flex flex-col gap-y-4">
-        <h3 className="text-xs uppercase tracking-wider text-black/45 dark:text-white/45">
+        <h3 className="text-xs uppercase tracking-wider text-ink-muted">
           Модели по умолчанию
         </h3>
         <ModelSelect
@@ -39,7 +39,7 @@ const Models = ({
       </div>
       <div className="border-t border-light-200 dark:border-dark-200" />
       <div className="flex flex-row items-center justify-between">
-        <p className="text-xs uppercase tracking-wider text-black/45 dark:text-white/45">
+        <p className="text-xs uppercase tracking-wider text-ink-muted">
           Подключения
         </p>
         <AddProvider modelProviders={fields} setProviders={setProviders} />
@@ -54,10 +54,10 @@ const Models = ({
                 className="text-brand-onTintLight dark:text-brand-onTintDark"
               />
             </div>
-            <p className="mb-1 text-sm font-medium text-black/80 dark:text-white/80">
+            <p className="mb-1 text-sm font-medium text-ink">
               Подключений пока нет
             </p>
-            <p className="mb-4 max-w-sm text-center text-xs text-black/50 dark:text-white/50">
+            <p className="mb-4 max-w-sm text-center text-xs text-ink-secondary">
               Добавьте первое подключение: OpenAI, Anthropic, Ollama и другие.
             </p>
           </div>

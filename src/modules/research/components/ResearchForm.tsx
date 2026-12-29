@@ -47,7 +47,7 @@ const ResearchForm = () => {
       className="flex flex-col gap-4 rounded-xl border border-light-200 bg-light-secondary p-4 dark:border-dark-200 dark:bg-dark-secondary"
     >
       <label className="flex flex-col gap-2">
-        <span className="text-[13px] font-medium text-black/60 dark:text-white/60">
+        <span className="text-[13px] font-medium text-ink-secondary">
           Вопрос для исследования
         </span>
         <textarea
@@ -55,20 +55,20 @@ const ResearchForm = () => {
           onChange={(e) => setQuestion(e.target.value)}
           rows={3}
           placeholder="Например: как устроен рынок труда frontend-разработчиков в России в 2026 году?"
-          className="w-full resize-none rounded-lg border border-light-200 bg-light-primary px-3 py-2.5 text-sm text-black placeholder:text-black/40 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40 dark:focus:border-brand-hover dark:focus:ring-brand-hover"
+          className="w-full resize-none rounded-lg border border-light-200 bg-light-primary px-3 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary"
         />
       </label>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-4">
           <label className="inline-flex items-center gap-2">
-            <span className="text-xs text-black/60 dark:text-white/60">
+            <span className="text-xs text-ink-secondary">
               Глубина
             </span>
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as ResearchMode)}
-              className="h-8 rounded-md border border-light-200 bg-light-primary pl-3 pr-8 text-[13px] text-black focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:focus:border-brand-hover dark:focus:ring-brand-hover"
+              className="h-8 rounded-lg border border-light-200 bg-light-primary pl-3 pr-8 text-[13px] text-ink focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-primary"
             >
               {researchModes.map((value) => (
                 <option key={value} value={value}>
@@ -82,13 +82,13 @@ const ResearchForm = () => {
         <button
           type="submit"
           disabled={pending || question.trim().length < 10}
-          className="inline-flex h-9 items-center justify-center rounded-lg bg-accent px-4 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-[13px] font-medium text-brand-fg transition-colors duration-100 hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending ? 'Запускаю…' : 'Запустить исследование'}
         </button>
       </div>
 
-      <p className="text-xs text-black/45 dark:text-white/45">
+      <p className="text-xs text-ink-muted">
         {MODES[mode].hint}
       </p>
     </form>

@@ -84,10 +84,10 @@ const SetupConfig = ({
           <div className="flex-1 overflow-y-auto px-3 sm:px-4 md:px-6 py-4 md:py-6">
             <div className="flex flex-row justify-between items-center mb-4 md:mb-6 pb-3 md:pb-4 border-b border-light-200 dark:border-dark-200">
               <div>
-                <p className="text-xs sm:text-sm font-medium text-black dark:text-white">
+                <p className="text-xs sm:text-sm font-medium text-ink">
                   Manage Connections
                 </p>
-                <p className="text-[10px] sm:text-xs text-black/50 dark:text-white/50 mt-0.5">
+                <p className="text-[10px] sm:text-xs text-ink-secondary mt-0.5">
                   Add connections to access AI models
                 </p>
               </div>
@@ -100,16 +100,16 @@ const SetupConfig = ({
             <div className="space-y-3 md:space-y-4">
               {isLoading ? (
                 <div className="flex items-center justify-center py-8 md:py-12">
-                  <p className="text-xs sm:text-sm text-black/50 dark:text-white/50">
+                  <p className="text-xs sm:text-sm text-ink-secondary">
                     Loading providers...
                   </p>
                 </div>
               ) : visibleProviders.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-8 md:py-12 text-center">
-                  <p className="text-xs sm:text-sm font-medium text-black/70 dark:text-white/70">
+                  <p className="text-xs sm:text-sm font-medium text-ink">
                     No connections configured
                   </p>
-                  <p className="text-[10px] sm:text-xs text-black/50 dark:text-white/50 mt-1">
+                  <p className="text-[10px] sm:text-xs text-ink-secondary mt-1">
                     Click &quot;Add Connection&quot; above to get started
                   </p>
                 </div>
@@ -145,10 +145,10 @@ const SetupConfig = ({
           <div className="flex-1 overflow-y-auto px-3 sm:px-4 md:px-6 py-4 md:py-6">
             <div className="flex flex-row justify-between items-center mb-4 md:mb-6 pb-3 md:pb-4 border-b border-light-200 dark:border-dark-200">
               <div>
-                <p className="text-xs sm:text-sm font-medium text-black dark:text-white">
+                <p className="text-xs sm:text-sm font-medium text-ink">
                   Select models
                 </p>
-                <p className="text-[10px] sm:text-xs text-black/50 dark:text-white/50 mt-0.5">
+                <p className="text-[10px] sm:text-xs text-ink-secondary mt-0.5">
                   Select models which you wish to use.
                 </p>
               </div>
@@ -176,7 +176,7 @@ const SetupConfig = ({
               setSetupState(3);
             }}
             disabled={!hasProviders || isLoading}
-            className="flex flex-row items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-lg bg-[#24A0ED] text-white hover:bg-[#1e8fd1] active:scale-95 transition-all duration-200 font-medium text-xs sm:text-sm disabled:bg-light-200 dark:disabled:bg-dark-200 disabled:text-black/40 dark:disabled:text-white/40 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="flex flex-row items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-lg bg-brand text-brand-fg hover:bg-brand-hover active:scale-95 transition-all duration-200 font-medium text-xs sm:text-sm disabled:bg-light-raised dark:disabled:bg-dark-raised disabled:text-ink-muted disabled:cursor-not-allowed disabled:active:scale-100"
           >
             <span>Next</span>
             <ArrowRight className="w-4 h-4 md:w-[18px] md:h-[18px]" />
@@ -192,7 +192,7 @@ const SetupConfig = ({
             }}
             onClick={handleFinish}
             disabled={!hasProviders || isLoading || isFinishing}
-            className="flex flex-row items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-lg bg-[#24A0ED] text-white hover:bg-[#1e8fd1] active:scale-95 transition-all duration-200 font-medium text-xs sm:text-sm disabled:bg-light-200 dark:disabled:bg-dark-200 disabled:text-black/40 dark:disabled:text-white/40 disabled:cursor-not-allowed disabled:active:scale-100"
+            className="flex flex-row items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 rounded-lg bg-brand text-brand-fg hover:bg-brand-hover active:scale-95 transition-all duration-200 font-medium text-xs sm:text-sm disabled:bg-light-raised dark:disabled:bg-dark-raised disabled:text-ink-muted disabled:cursor-not-allowed disabled:active:scale-100"
           >
             <span>{isFinishing ? 'Finishing...' : 'Finish'}</span>
             <Check className="w-4 h-4 md:w-[18px] md:h-[18px]" />

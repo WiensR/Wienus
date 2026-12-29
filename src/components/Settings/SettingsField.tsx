@@ -9,6 +9,7 @@ import { useState } from 'react';
 import Select from '../ui/Select';
 import { toast } from 'sonner';
 import { useTheme } from 'next-themes';
+import { withThemeTransition } from '@/lib/themeTransition';
 import { Loader2 } from 'lucide-react';
 import { Switch } from '@headlessui/react';
 
@@ -39,7 +40,7 @@ const SettingsSelect = ({
       if (field.scope === 'client') {
         localStorage.setItem(field.key, newValue);
         if (field.key === 'theme') {
-          setTheme(newValue);
+          withThemeTransition(() => setTheme(newValue));
         }
         emitClientConfigChanged();
       } else {
@@ -71,10 +72,10 @@ const SettingsSelect = ({
     <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm font-medium text-black dark:text-white">
+          <h4 className="text-sm font-medium text-ink">
             {field.name}
           </h4>
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-ink-secondary">
             {field.description}
           </p>
         </div>
@@ -143,10 +144,10 @@ const SettingsInput = ({
     <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm font-medium text-black dark:text-white">
+          <h4 className="text-sm font-medium text-ink">
             {field.name}
           </h4>
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-ink-secondary">
             {field.description}
           </p>
         </div>
@@ -155,13 +156,13 @@ const SettingsInput = ({
             value={value ?? field.default ?? ''}
             onChange={(event) => setValue(event.target.value)}
             onBlur={(event) => handleSave(event.target.value)}
-            className="w-full rounded-lg border border-light-200 bg-light-primary px-3 py-2 pr-10 text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover dark:focus-visible:ring-brand-hover"
+            className="w-full rounded-lg border border-light-200 bg-light-primary px-3 py-2 pr-10 text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-200 dark:bg-dark-primary"
             placeholder={field.placeholder}
             type="text"
             disabled={loading}
           />
           {loading && (
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-black/40 dark:text-white/40">
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted">
               <Loader2 className="h-4 w-4 animate-spin" />
             </span>
           )}
@@ -220,10 +221,10 @@ const SettingsTextarea = ({
     <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm font-medium text-black dark:text-white">
+          <h4 className="text-sm font-medium text-ink">
             {field.name}
           </h4>
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-ink-secondary">
             {field.description}
           </p>
         </div>
@@ -232,13 +233,13 @@ const SettingsTextarea = ({
             value={value ?? field.default ?? ''}
             onChange={(event) => setValue(event.target.value)}
             onBlur={(event) => handleSave(event.target.value)}
-            className="w-full rounded-lg border border-light-200 bg-light-primary px-3 py-2 pr-10 text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-200 dark:bg-dark-primary dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover dark:focus-visible:ring-brand-hover"
+            className="w-full rounded-lg border border-light-200 bg-light-primary px-3 py-2 pr-10 text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60 dark:border-dark-200 dark:bg-dark-primary"
             placeholder={field.placeholder}
             rows={4}
             disabled={loading}
           />
           {loading && (
-            <span className="pointer-events-none absolute right-3 translate-y-3 text-black/40 dark:text-white/40">
+            <span className="pointer-events-none absolute right-3 translate-y-3 text-ink-muted">
               <Loader2 className="h-4 w-4 animate-spin" />
             </span>
           )}
@@ -299,10 +300,10 @@ const SettingsSwitch = ({
     <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="flex flex-row items-center space-x-3 lg:space-x-5 w-full justify-between">
         <div>
-          <h4 className="text-sm font-medium text-black dark:text-white">
+          <h4 className="text-sm font-medium text-ink">
             {field.name}
           </h4>
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-ink-secondary">
             {field.description}
           </p>
         </div>

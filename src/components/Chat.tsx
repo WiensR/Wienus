@@ -72,7 +72,7 @@ const Chat = () => {
               isLast={isLast}
             />
             {!isLast && (
-              <div className="h-px w-full bg-light-200 dark:bg-dark-200" />
+              <div className="h-px w-full bg-light-raised dark:bg-dark-raised" />
             )}
           </Fragment>
         );

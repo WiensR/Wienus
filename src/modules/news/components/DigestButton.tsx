@@ -25,7 +25,7 @@ const DigestButton = () => {
       type="button"
       onClick={handleClick}
       disabled={pending}
-      className="h-9 rounded-lg border border-light-200 px-3 text-[13px] text-black/80 transition-colors duration-100 hover:bg-light-raised disabled:opacity-60 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-raised"
+      className="h-9 rounded-lg border border-light-200 px-3 text-[13px] text-ink transition-colors duration-100 hover:bg-light-raised disabled:opacity-60 dark:border-dark-200 dark:hover:bg-dark-raised"
     >
       {pending ? 'Собираю…' : 'Собрать дайджест'}
     </button>

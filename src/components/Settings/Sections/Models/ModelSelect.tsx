@@ -59,10 +59,10 @@ const ModelSelect = ({
     <section className="rounded-xl border border-light-200 bg-light-secondary p-4 transition-colors dark:border-dark-200 dark:bg-dark-secondary">
       <div className="space-y-3 lg:space-y-5">
         <div>
-          <h4 className="text-sm font-medium text-black dark:text-white">
+          <h4 className="text-sm font-medium text-ink">
             {type === 'chat' ? 'Модель чата' : 'Модель эмбеддингов'}
           </h4>
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-ink-secondary">
             {type === 'chat'
               ? 'Какая модель отвечает в чате'
               : 'Какая модель считает эмбеддинги'}

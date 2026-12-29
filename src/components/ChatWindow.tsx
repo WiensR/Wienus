@@ -7,7 +7,7 @@ import NextError from 'next/error';
 import { useChat } from '@/lib/hooks/useChat';
 import SettingsButtonMobile from './Settings/SettingsButtonMobile';
 import { Block } from '@/lib/types';
-import Loader from './ui/Loader';
+import { Skeleton } from './ui/Skeleton';
 
 export interface BaseMessage {
   chatId: string;
@@ -43,7 +43,7 @@ const ChatWindow = () => {
           <SettingsButtonMobile />
         </div>
         <div className="flex flex-col items-center justify-center min-h-screen">
-          <p className="dark:text-white/70 text-black/70 text-sm">
+          <p className="text-ink text-sm">
             Failed to connect to the server. Please try again later.
           </p>
         </div>
@@ -67,8 +67,23 @@ const ChatWindow = () => {
       </div>
     )
   ) : (
-    <div className="flex items-center justify-center min-h-screen w-full">
-      <Loader />
+    <div
+      className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-1 pt-10"
+      aria-busy="true"
+      aria-label="Загрузка чата"
+    >
+      <Skeleton className="h-5 w-40" />
+      <Skeleton className="h-4 w-[70%]" />
+      <div className="mt-4 flex flex-col gap-3">
+        <Skeleton className="h-3 w-full" />
+        <Skeleton className="h-3 w-[92%]" />
+        <Skeleton className="h-3 w-[64%]" />
+      </div>
+      <div className="mt-6 flex max-w-[80%] flex-col gap-3 rounded-xl border border-light-200 bg-light-secondary p-4 dark:border-dark-200 dark:bg-dark-secondary">
+        <Skeleton className="h-3 w-24" />
+        <Skeleton className="h-3 w-full" />
+        <Skeleton className="h-3 w-[78%]" />
+      </div>
     </div>
   );
 };

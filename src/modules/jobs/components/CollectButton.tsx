@@ -39,7 +39,7 @@ const CollectButton = ({ sources }: CollectButtonProps) => {
     <button
       type="button"
       onClick={progress ? stop : handleStart}
-      className="mt-4 rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 hover:bg-light-200 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+      className="mt-4 rounded-lg border border-light-200 px-3 py-2 text-sm text-ink hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised"
     >
       {progress
         ? `Читаю источник ${progress.current} из ${progress.total}. Остановить`

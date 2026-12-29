@@ -96,7 +96,7 @@ const AddProvider = ({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-light-200 bg-light-secondary px-3 text-[13px] text-black/80 transition-colors duration-100 hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:text-white/80 dark:hover:bg-dark-raised"
+        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-light-200 bg-light-secondary px-3 text-[13px] text-ink transition-colors duration-100 hover:bg-light-raised dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised"
       >
         <Plus className="w-3.5 h-3.5 md:w-4 md:h-4" />
         <span>Добавить подключение</span>
@@ -116,10 +116,10 @@ const AddProvider = ({
               transition={{ duration: 0.1 }}
               className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/50"
             >
-              <DialogPanel className="mx-4 flex max-h-[85vh] w-full flex-col rounded-2xl border border-light-200 bg-light-primary lg:w-[600px] dark:border-dark-200 dark:bg-dark-primary">
+              <DialogPanel className="mx-4 flex max-h-[85vh] w-full flex-col rounded-2xl border border-light-200 bg-light-secondary lg:w-[600px] dark:border-dark-200 dark:bg-dark-secondary">
                 <form onSubmit={handleSubmit} className="flex flex-col flex-1">
                   <div className="px-6 pt-6 pb-4">
-                    <h3 className="font-semibold text-black dark:text-white text-sm">
+                    <h3 className="font-semibold text-ink text-sm">
                       Новое подключение
                     </h3>
                   </div>
@@ -127,7 +127,7 @@ const AddProvider = ({
                   <div className="flex-1 overflow-y-auto px-6 py-4">
                     <div className="flex flex-col space-y-4">
                       <div className="flex flex-col items-start space-y-2">
-                        <label className="text-xs text-black/60 dark:text-white/60">
+                        <label className="text-xs text-ink-secondary">
                           Тип подключения
                         </label>
                         <Select
@@ -148,13 +148,13 @@ const AddProvider = ({
                         key="name"
                         className="flex flex-col items-start space-y-2"
                       >
-                        <label className="text-xs text-black/60 dark:text-white/60">
+                        <label className="text-xs text-ink-secondary">
                           Название подключения*
                         </label>
                         <input
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60"
                           placeholder="Например, My OpenAI"
                           type="text"
                           required={true}
@@ -166,7 +166,7 @@ const AddProvider = ({
                           key={field.key}
                           className="flex flex-col items-start space-y-2"
                         >
-                          <label className="text-xs text-black/60 dark:text-white/60">
+                          <label className="text-xs text-ink-secondary">
                             {field.name}
                             {field.required && '*'}
                           </label>
@@ -178,7 +178,7 @@ const AddProvider = ({
                                 [field.key]: event.target.value,
                               }))
                             }
-                            className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                            className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60"
                             placeholder={
                               (field as StringUIConfigField).placeholder
                             }
@@ -194,7 +194,7 @@ const AddProvider = ({
                     <button
                       type="submit"
                       disabled={loading}
-                      className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13px] font-medium text-white transition-colors duration-100 hover:bg-brand-hover disabled:opacity-60 dark:text-dark-primary"
+                      className="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13px] font-medium text-brand-fg transition-colors duration-100 hover:bg-brand-hover disabled:opacity-60"
                     >
                       {loading ? (
                         <Loader2 className="animate-spin" size={16} />

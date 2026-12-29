@@ -47,7 +47,7 @@ const SetupWizard = ({
                 className="text-4xl md:text-6xl xl:text-8xl font-normal font-['Instrument_Serif'] tracking-tight"
               >
                 Welcome to
-                <span className="text-[#24A0ED] italic font-['PP_Editorial']">
+                <span className="text-brand italic font-['PP_Editorial']">
                   Vane
                 </span>
               </motion.h2>
@@ -55,7 +55,7 @@ const SetupWizard = ({
                 transition={{ delay: 0.8, duration: 0.7 }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-black/70 dark:text-white/70 text-sm md:text-lg xl:text-2xl mt-2"
+                className="text-ink text-sm md:text-lg xl:text-2xl mt-2"
               >
                 <span className="font-light">Web search,</span>{' '}
                 <span className="font-light font-['PP_Editorial'] italic">
@@ -71,7 +71,7 @@ const SetupWizard = ({
                 transition: { delay: 0.8, duration: 0.7 },
               }}
               exit={{ opacity: 0, scale: 1.1, transition: { duration: 0.6 } }}
-              className="bg-[#24A0ED] left-50 translate-x-[-50%] h-[250px] w-[250px] rounded-full relative z-40 blur-[100px]"
+              className="bg-brand left-50 translate-x-[-50%] h-[250px] w-[250px] rounded-full relative z-40 blur-[100px]"
             />
           </div>
         )}
@@ -92,7 +92,7 @@ const SetupWizard = ({
                   className="text-2xl md:text-4xl xl:text-6xl font-normal font-['Instrument_Serif'] tracking-tight"
                 >
                   Let us get
-                  <span className="text-[#24A0ED] italic font-['PP_Editorial']">
+                  <span className="text-brand italic font-['PP_Editorial']">
                     Vane
                   </span>{' '}
                   set up for you

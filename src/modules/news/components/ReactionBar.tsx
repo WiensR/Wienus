@@ -11,7 +11,7 @@ type ReactionBarProps = {
 };
 
 const buttonClass =
-  'inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-100';
+  'inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors duration-100';
 
 const ReactionBar = ({ item }: ReactionBarProps) => {
   const [reaction, setOptimisticReaction] = useOptimistic(item.reaction);
@@ -48,7 +48,7 @@ const ReactionBar = ({ item }: ReactionBarProps) => {
           'hover:bg-light-raised dark:hover:bg-dark-raised',
           saved
             ? 'text-accent'
-            : 'text-black/45 hover:text-black dark:text-white/45 dark:hover:text-white',
+            : 'text-ink-muted hover:text-ink',
         )}
       >
         <Bookmark
@@ -66,8 +66,8 @@ const ReactionBar = ({ item }: ReactionBarProps) => {
           buttonClass,
           'hover:bg-light-raised dark:hover:bg-dark-raised',
           reaction === 'like'
-            ? 'text-brand dark:text-brand-hover'
-            : 'text-black/45 hover:text-black dark:text-white/45 dark:hover:text-white',
+            ? 'text-brand '
+            : 'text-ink-muted hover:text-ink',
         )}
       >
         <ThumbsUp size={15} strokeWidth={1.5} />
@@ -82,7 +82,7 @@ const ReactionBar = ({ item }: ReactionBarProps) => {
           'hover:bg-light-raised dark:hover:bg-dark-raised',
           reaction === 'dislike'
             ? 'text-red-500 dark:text-red-400'
-            : 'text-black/45 hover:text-black dark:text-white/45 dark:hover:text-white',
+            : 'text-ink-muted hover:text-ink',
         )}
       >
         <ThumbsDown size={15} strokeWidth={1.5} />

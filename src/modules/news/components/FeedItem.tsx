@@ -12,7 +12,7 @@ const FeedItem = ({ feed }: FeedItemProps) => (
       href={feed.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="mr-auto font-medium text-black hover:underline dark:text-white"
+      className="mr-auto font-medium text-ink hover:underline"
     >
       {feed.title}
     </a>
@@ -23,7 +23,7 @@ const FeedItem = ({ feed }: FeedItemProps) => (
       </span>
     )}
     {feed.checkedAt && (
-      <span className="text-xs text-black/50 dark:text-white/50">
+      <span className="text-xs text-ink-secondary">
         Проверено: {getFreshness(feed.checkedAt).label.toLowerCase()}
       </span>
     )}
@@ -31,7 +31,7 @@ const FeedItem = ({ feed }: FeedItemProps) => (
     <form action={deleteFeed.bind(null, feed.id)}>
       <button
         type="submit"
-        className="text-black/60 hover:underline dark:text-white/60"
+        className="text-ink-secondary hover:underline"
       >
         Удалить
       </button>

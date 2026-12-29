@@ -47,7 +47,7 @@ const ImportForm = ({ onImported }: ImportFormProps) => {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 self-start rounded-lg border border-light-200 px-3 py-2 text-sm text-black/80 transition-colors hover:bg-light-200 dark:border-dark-200 dark:text-white/80 dark:hover:bg-dark-200"
+        className="flex items-center gap-2 self-start rounded-lg border border-light-200 px-3 py-2 text-sm text-ink transition-colors hover:bg-light-raised dark:border-dark-200 dark:hover:bg-dark-raised"
       >
         <Plus size={16} />
         Добавить вакансию
@@ -82,7 +82,7 @@ const ImportForm = ({ onImported }: ImportFormProps) => {
         <button
           type="submit"
           disabled={isPending}
-          className="flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm text-white hover:bg-brand-hover disabled:opacity-60"
+          className="flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-sm text-brand-fg hover:bg-brand-hover disabled:opacity-60"
         >
           {isPending && <Loader2 size={16} className="animate-spin" />}
           {isPending ? 'Разбираю…' : 'Разобрать и сохранить'}
@@ -91,7 +91,7 @@ const ImportForm = ({ onImported }: ImportFormProps) => {
           type="button"
           disabled={isPending}
           onClick={() => setIsOpen(false)}
-          className="rounded-lg px-3 py-2 text-sm text-black/60 hover:bg-light-200 dark:text-white/60 dark:hover:bg-dark-200"
+          className="rounded-lg px-3 py-2 text-sm text-ink-secondary hover:bg-light-raised dark:hover:bg-dark-raised"
         >
           Отмена
         </button>

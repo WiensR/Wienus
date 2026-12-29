@@ -30,13 +30,13 @@ const CompanyBlock = ({ company, initial }: CompanyBlockProps) => {
 
   return (
     <details className="mt-3 rounded-lg bg-light-secondary p-3 text-sm dark:bg-dark-secondary">
-      <summary className="cursor-pointer font-medium text-black dark:text-white">
+      <summary className="cursor-pointer font-medium text-ink">
         Компания {company}
       </summary>
 
       {info ? (
         <>
-          <p className="mt-2 whitespace-pre-line text-black/80 dark:text-white/80">
+          <p className="mt-2 whitespace-pre-line text-ink">
             {info.summary || 'Поиск не нашёл описаний, только ссылки.'}
           </p>
           <ul className="mt-2 flex flex-col gap-1">
@@ -46,7 +46,7 @@ const CompanyBlock = ({ company, initial }: CompanyBlockProps) => {
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand hover:underline dark:text-brand-hover"
+                  className="text-brand hover:underline"
                 >
                   {source.title}
                 </a>
@@ -59,7 +59,7 @@ const CompanyBlock = ({ company, initial }: CompanyBlockProps) => {
           type="button"
           onClick={handleClick}
           disabled={pending}
-          className="mt-2 text-brand hover:underline disabled:opacity-60 dark:text-brand-hover"
+          className="mt-2 text-brand hover:underline disabled:opacity-60"
         >
           {pending ? 'Ищу…' : 'Найти в интернете'}
         </button>

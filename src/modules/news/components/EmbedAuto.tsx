@@ -26,12 +26,12 @@ const EmbedAuto = ({ initialEnabled }: { initialEnabled: boolean }) => {
   };
 
   return (
-    <label className="flex items-center gap-2 text-xs text-black/45 dark:text-white/45">
+    <label className="flex items-center gap-2 text-xs text-ink-muted">
       <input
         type="checkbox"
         checked={isEnabled}
         onChange={(e) => handleChange(e.target.checked)}
-        className="accent-brand dark:accent-brand-hover"
+        className="accent-brand"
       />
       Считать эмбеддинги новых новостей при обновлении
     </label>

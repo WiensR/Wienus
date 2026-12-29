@@ -21,7 +21,7 @@ const TopicForm = () => {
         />
         <button
           type="submit"
-          className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm text-white hover:bg-brand-hover"
+          className="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm text-brand-fg hover:bg-brand-hover"
         >
           Следить
         </button>

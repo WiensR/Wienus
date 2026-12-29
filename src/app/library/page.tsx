@@ -19,6 +19,7 @@ import {
 } from '@/modules/discover/actions';
 import { discoverHost, discoverHref } from '@/components/Discover/types';
 import DeleteChat from '@/components/DeleteChat';
+import { SkeletonRow } from '@/components/ui/Skeleton';
 
 export interface Chat {
   id: string;
@@ -152,7 +153,7 @@ const Page = () => {
   return (
     <div className="mx-auto w-full max-w-[900px] pb-24 pt-6 lg:pb-10">
       <header className="flex flex-col gap-4">
-        <h1 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-black dark:text-white">
+        <h1 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-ink">
           Библиотека
         </h1>
 
@@ -171,12 +172,12 @@ const Page = () => {
               className={cn(
                 'inline-flex items-center gap-2 border-b-2 pb-3 text-[13px] font-medium transition-colors duration-100',
                 tab === t.id
-                  ? 'border-brand text-black dark:border-brand-hover dark:text-white'
-                  : 'border-transparent text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white',
+                  ? 'border-brand text-ink '
+                  : 'border-transparent text-ink-secondary hover:text-ink',
               )}
             >
               {t.label}
-              <span className="font-mono text-[11px] tabular-nums text-black/40 dark:text-white/40">
+              <span className="font-mono text-[11px] tabular-nums text-ink-muted">
                 {t.id === 'chats'
                   ? loading
                     ? '…'
@@ -195,7 +196,7 @@ const Page = () => {
           <Search
             size={15}
             strokeWidth={1.5}
-            className="pointer-events-none absolute left-3 text-black/35 dark:text-white/35"
+            className="pointer-events-none absolute left-3 text-ink-muted"
           />
           <input
             type="search"
@@ -203,7 +204,7 @@ const Page = () => {
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Поиск по библиотеке"
             placeholder="Поиск по чатам и источникам…"
-            className="h-9 w-full rounded-lg border border-light-200 bg-light-secondary pl-9 pr-3 text-sm text-black placeholder:text-black/40 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary dark:text-white dark:placeholder:text-white/40 dark:focus:border-brand-hover dark:focus:ring-brand-hover"
+            className="h-9 w-full rounded-lg border border-light-200 bg-light-secondary pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand dark:border-dark-200 dark:bg-dark-secondary"
           />
         </div>
 
@@ -218,8 +219,8 @@ const Page = () => {
             className={cn(
               'inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-[13px] transition-colors duration-100',
               filtersOpen || onlyWithFiles
-                ? 'border-brand bg-brand-tintLight text-brand-onTintLight dark:border-brand-hover dark:bg-brand-tintDark dark:text-brand-onTintDark'
-                : 'border-light-200 bg-light-secondary text-black/60 hover:bg-light-raised hover:text-black dark:border-dark-200 dark:bg-dark-secondary dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white',
+                ? 'border-brand bg-brand-tintLight text-brand-onTintLight  dark:bg-brand-tintDark dark:text-brand-onTintDark'
+                : 'border-light-200 bg-light-secondary text-ink-secondary hover:bg-light-raised hover:text-ink dark:border-dark-200 dark:bg-dark-secondary dark:hover:bg-dark-raised',
             )}
           >
             <SlidersHorizontal size={14} strokeWidth={1.5} />
@@ -237,8 +238,8 @@ const Page = () => {
             className={cn(
               'inline-flex h-7 items-center rounded-full border px-3 text-xs transition-colors duration-100',
               onlyWithFiles
-                ? 'border-brand bg-brand-tintLight font-medium text-brand-onTintLight dark:border-brand dark:bg-brand-tintDark dark:text-brand-onTintDark'
-                : 'border-light-200 text-black/60 hover:text-black dark:border-dark-200 dark:text-white/60 dark:hover:text-white',
+                ? 'border-brand bg-brand-tintLight font-medium text-brand-onTintLight dark:bg-brand-tintDark dark:text-brand-onTintDark'
+                : 'border-light-200 text-ink-secondary hover:text-ink dark:border-dark-200',
             )}
           >
             Только с вложениями
@@ -248,39 +249,26 @@ const Page = () => {
 
       {tab === 'chats' &&
         (loading ? (
-          <div className="flex min-h-[40vh] items-center justify-center">
-            <svg
-              aria-hidden="true"
-              className="h-8 w-8 animate-spin fill-light-secondary text-light-200 dark:fill-dark-300 dark:text-dark-200"
-              viewBox="0 0 100 101"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M100 50.5908C100.003 78.2051 78.1951 100.003 50.5908 100C22.9765 99.9972 0.997224 78.018 1 50.4037C1.00281 22.7993 22.8108 0.997224 50.4251 1C78.0395 1.00281 100.018 22.8108 100 50.4251ZM9.08164 50.594C9.06312 73.3997 27.7909 92.1272 50.5966 92.1457C73.4023 92.1642 92.1298 73.4365 92.1483 50.6308C92.1669 27.8251 73.4392 9.0973 50.6335 9.07878C27.8278 9.06026 9.10003 27.787 9.08164 50.594Z"
-                fill="currentColor"
-              />
-              <path
-                d="M93.9676 39.0409C96.393 38.4037 97.8624 35.9116 96.9801 33.5533C95.1945 28.8227 92.871 24.3692 90.0681 20.348C85.6237 14.1775 79.4473 9.36872 72.0454 6.45794C64.6435 3.54717 56.3134 2.65431 48.3133 3.89319C45.869 4.27179 44.3768 6.77534 45.014 9.20079C45.6512 11.6262 48.1343 13.0956 50.5786 12.717C56.5073 11.8281 62.5542 12.5399 68.0406 14.7911C73.527 17.0422 78.2187 20.7487 81.5841 25.4923C83.7976 28.5886 85.4467 32.059 86.4416 35.7474C87.1273 38.1189 89.5423 39.6781 91.9676 39.0409Z"
-                fill="currentFill"
-              />
-            </svg>
-          </div>
+          <div className="mt-4 divide-y divide-light-200 overflow-hidden rounded-xl border border-light-200 bg-light-secondary dark:divide-dark-200 dark:border-dark-200 dark:bg-dark-secondary">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <SkeletonRow key={i} />
+          ))}
+        </div>
         ) : visibleChats.length === 0 ? (
           <div className="flex min-h-[40vh] flex-col items-center justify-center px-2 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-light-200 bg-light-secondary dark:border-dark-200 dark:bg-dark-secondary">
-              <BookOpenText className="text-black/60 dark:text-white/60" />
+              <BookOpenText className="text-ink-secondary" />
             </div>
-            <p className="mt-3 text-sm text-black/60 dark:text-white/60">
+            <p className="mt-3 text-sm text-ink-secondary">
               {needle || onlyWithFiles
                 ? 'Ничего не нашлось.'
                 : 'Чатов пока нет.'}
             </p>
             {!needle && !onlyWithFiles && (
-              <p className="mt-1 text-sm text-black/60 dark:text-white/60">
+              <p className="mt-1 text-sm text-ink-secondary">
                 <Link
                   href="/"
-                  className="text-brand hover:underline dark:text-brand-hover"
+                  className="text-brand hover:underline"
                 >
                   Начните новый чат
                 </Link>{' '}
@@ -309,18 +297,18 @@ const Page = () => {
                     <MessageSquare
                       size={16}
                       strokeWidth={1.5}
-                      className="shrink-0 text-black/40 dark:text-white/40"
+                      className="shrink-0 text-ink-muted"
                     />
                     <div className="flex min-w-0 flex-col gap-0.5">
                       <Link
                         href={`/c/${chat.id}`}
-                        className="truncate text-sm font-medium text-black transition-colors duration-100 group-hover:text-brand dark:text-white dark:group-hover:text-brand-hover"
+                        className="truncate text-sm font-medium text-ink transition-colors duration-100 group-hover:text-brand"
                         title={chat.title}
                       >
                         {chat.title}
                       </Link>
                       {subtitle && (
-                        <span className="truncate text-xs text-black/45 dark:text-white/45">
+                        <span className="truncate text-xs text-ink-muted">
                           {subtitle}
                         </span>
                       )}
@@ -328,7 +316,7 @@ const Page = () => {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-3">
-                    <span className="hidden whitespace-nowrap text-xs text-black/40 sm:inline dark:text-white/40">
+                    <span className="hidden whitespace-nowrap text-xs text-ink-muted sm:inline">
                       {formatTimeDifference(new Date(), chat.createdAt)} назад
                     </span>
                     <DeleteChat
@@ -347,16 +335,16 @@ const Page = () => {
         (files.length === 0 ? (
           <div className="flex min-h-[40vh] flex-col items-center justify-center px-2 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-light-200 bg-light-secondary dark:border-dark-200 dark:bg-dark-secondary">
-              <FileText className="text-black/60 dark:text-white/60" />
+              <FileText className="text-ink-secondary" />
             </div>
-            <p className="mt-3 text-sm text-black/60 dark:text-white/60">
+            <p className="mt-3 text-sm text-ink-secondary">
               {needle ? 'Ничего не нашлось.' : 'Файлов пока нет.'}
             </p>
-            <p className="mt-1 text-sm text-black/60 dark:text-white/60">
+            <p className="mt-1 text-sm text-ink-secondary">
               Прикрепите файл в{' '}
               <Link
                 href="/"
-                className="text-brand hover:underline dark:text-brand-hover"
+                className="text-brand hover:underline"
               >
                 чате
               </Link>
@@ -375,18 +363,18 @@ const Page = () => {
                   <FileText
                     size={16}
                     strokeWidth={1.5}
-                    className="shrink-0 text-black/40 dark:text-white/40"
+                    className="shrink-0 text-ink-muted"
                   />
                   <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="truncate text-sm font-medium text-black group-hover:text-brand dark:text-white dark:group-hover:text-brand-hover">
+                    <span className="truncate text-sm font-medium text-ink group-hover:text-brand">
                       {file.name}
                     </span>
-                    <span className="truncate text-xs text-black/45 dark:text-white/45">
+                    <span className="truncate text-xs text-ink-muted">
                       из чата: {file.chatTitle}
                     </span>
                   </div>
                 </div>
-                <span className="hidden shrink-0 whitespace-nowrap text-xs text-black/40 sm:inline dark:text-white/40">
+                <span className="hidden shrink-0 whitespace-nowrap text-xs text-ink-muted sm:inline">
                   {formatTimeDifference(new Date(), file.createdAt)} назад
                 </span>
               </Link>
@@ -398,19 +386,19 @@ const Page = () => {
         (visibleSaved.length === 0 ? (
           <div className="flex min-h-[40vh] flex-col items-center justify-center px-2 text-center">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-light-200 bg-light-secondary dark:border-dark-200 dark:bg-dark-secondary">
-              <Bookmark className="text-black/60 dark:text-white/60" />
+              <Bookmark className="text-ink-secondary" />
             </div>
-            <p className="mt-3 text-sm text-black/60 dark:text-white/60">
+            <p className="mt-3 text-sm text-ink-secondary">
               {needle
                 ? 'Ничего не нашлось.'
                 : 'Сохранённых статей пока нет.'}
             </p>
             {!needle && (
-              <p className="mt-1 text-sm text-black/60 dark:text-white/60">
+              <p className="mt-1 text-sm text-ink-secondary">
                 Нажмите закладку на карточке в{' '}
                 <Link
                   href="/discover"
-                  className="text-brand hover:underline dark:text-brand-hover"
+                  className="text-brand hover:underline"
                 >
                   Обзоре
                 </Link>
@@ -423,7 +411,7 @@ const Page = () => {
             {visibleSaved.map((article) => (
               <article
                 key={article.url}
-                className="flex flex-col overflow-hidden rounded-xl border border-light-200 bg-light-secondary transition-colors duration-100 hover:border-brand dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand-hover"
+                className="flex flex-col overflow-hidden rounded-xl border border-light-200 bg-light-secondary transition-colors duration-100 hover:border-brand dark:border-dark-200 dark:bg-dark-secondary"
               >
                 <Link href={discoverHref(article.url)} className="group block">
                   <div className="aspect-video w-full overflow-hidden border-b border-light-200 bg-light-raised dark:border-dark-200 dark:bg-dark-raised">
@@ -435,10 +423,10 @@ const Page = () => {
                     />
                   </div>
                   <div className="flex flex-col gap-2 p-4">
-                    <h3 className="font-editorial text-[15px] font-semibold leading-[22px] text-black line-clamp-3 group-hover:text-brand dark:text-white dark:group-hover:text-brand-hover">
+                    <h3 className="font-editorial text-[15px] font-semibold leading-[22px] text-ink line-clamp-3 group-hover:text-brand">
                       {article.title}
                     </h3>
-                    <p className="font-editorialBody text-sm leading-[22px] text-black/60 line-clamp-2 dark:text-white/60">
+                    <p className="font-editorialBody text-sm leading-[22px] text-ink-secondary line-clamp-2">
                       {article.content}
                     </p>
                   </div>
@@ -448,7 +436,7 @@ const Page = () => {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-w-0 items-center gap-1.5 text-xs text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
+                    className="inline-flex min-w-0 items-center gap-1.5 text-xs text-ink-secondary hover:text-ink"
                     title="Открыть источник"
                   >
                     <ExternalLink size={13} className="shrink-0" />

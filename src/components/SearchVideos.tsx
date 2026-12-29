@@ -83,13 +83,13 @@ const Searchvideos = ({
             );
             setLoading(false);
           }}
-          className="border border-dashed border-light-200 dark:border-dark-200 hover:bg-light-200 dark:hover:bg-dark-200 active:scale-95 duration-200 transition px-4 py-2 flex flex-row items-center justify-between rounded-lg dark:text-white text-sm w-full"
+          className="border border-dashed border-light-200 dark:border-dark-200 hover:bg-light-raised dark:hover:bg-dark-raised active:scale-95 duration-200 transition px-4 py-2 flex flex-row items-center justify-between rounded-lg text-sm w-full"
         >
           <div className="flex flex-row items-center space-x-2">
             <VideoIcon size={17} />
             <p>Search videos</p>
           </div>
-          <PlusIcon className="text-[#24A0ED]" size={17} />
+          <PlusIcon className="text-brand" size={17} />
         </button>
       )}
       {loading && (
@@ -124,7 +124,7 @@ const Searchvideos = ({
                       alt={video.title}
                       className="relative h-full w-full aspect-video object-cover rounded-lg"
                     />
-                    <div className="absolute bg-white/70 dark:bg-black/70 text-black/70 dark:text-white/70 px-2 py-1 flex flex-row items-center space-x-1 bottom-1 right-1 rounded-md">
+                    <div className="absolute bg-white/70 dark:bg-black/70 text-ink px-2 py-1 flex flex-row items-center space-x-1 bottom-1 right-1 rounded-lg">
                       <PlayCircle size={15} />
                       <p className="text-xs">Video</p>
                     </div>
@@ -148,7 +148,7 @@ const Searchvideos = ({
                       alt={video.title}
                       className="relative h-full w-full aspect-video object-cover rounded-lg"
                     />
-                    <div className="absolute bg-white/70 dark:bg-black/70 text-black/70 dark:text-white/70 px-2 py-1 flex flex-row items-center space-x-1 bottom-1 right-1 rounded-md">
+                    <div className="absolute bg-white/70 dark:bg-black/70 text-ink px-2 py-1 flex flex-row items-center space-x-1 bottom-1 right-1 rounded-lg">
                       <PlayCircle size={15} />
                       <p className="text-xs">Video</p>
                     </div>
@@ -157,7 +157,7 @@ const Searchvideos = ({
             {videos.length > 4 && (
               <button
                 onClick={() => setOpen(true)}
-                className="bg-light-100 hover:bg-light-200 dark:bg-dark-100 dark:hover:bg-dark-200 transition duration-200 active:scale-95 hover:scale-[1.02] h-auto w-full rounded-lg flex flex-col justify-between text-white p-2"
+                className="bg-light-secondary hover:bg-light-raised dark:bg-dark-secondary dark:hover:bg-dark-raised transition duration-200 active:scale-95 hover:scale-[1.02] h-auto w-full rounded-lg flex flex-col justify-between text-ink p-2"
               >
                 <div className="flex flex-row items-center space-x-1">
                   {videos.slice(3, 6).map((video, i) => (
@@ -165,11 +165,11 @@ const Searchvideos = ({
                       key={i}
                       src={video.img_src}
                       alt={video.title}
-                      className="h-6 w-12 rounded-md lg:h-3 lg:w-6 lg:rounded-sm aspect-video object-cover"
+                      className="h-6 w-12 rounded-lg lg:h-3 lg:w-6 lg:rounded-sm aspect-video object-cover"
                     />
                   ))}
                 </div>
-                <p className="text-black/70 dark:text-white/70 text-xs">
+                <p className="text-ink text-xs">
                   View {videos.length - 3} more
                 </p>
               </button>

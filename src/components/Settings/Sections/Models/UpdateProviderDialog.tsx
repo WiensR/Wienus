@@ -84,11 +84,11 @@ const UpdateProvider = ({
           e.stopPropagation();
           setOpen(true);
         }}
-        className="group p-1.5 rounded-md hover:bg-light-200 hover:dark:bg-dark-200 transition-colors group"
+        className="group p-1.5 rounded-lg hover:bg-light-raised dark:hover:bg-dark-raised transition-colors group"
       >
         <Pencil
           size={14}
-          className="text-black/60 dark:text-white/60 group-hover:text-black group-hover:dark:text-white"
+          className="text-ink-secondary transition-colors duration-100 group-hover:text-ink"
         />
       </button>
       <AnimatePresence>
@@ -106,10 +106,10 @@ const UpdateProvider = ({
               transition={{ duration: 0.1 }}
               className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-black/50"
             >
-              <DialogPanel className="mx-4 flex max-h-[85vh] w-full flex-col rounded-2xl border border-light-200 bg-light-primary lg:w-[600px] dark:border-dark-200 dark:bg-dark-primary">
+              <DialogPanel className="mx-4 flex max-h-[85vh] w-full flex-col rounded-2xl border border-light-200 bg-light-secondary lg:w-[600px] dark:border-dark-200 dark:bg-dark-secondary">
                 <form onSubmit={handleSubmit} className="flex flex-col flex-1">
                   <div className="px-6 pt-6 pb-4">
-                    <h3 className="font-semibold text-black dark:text-white text-sm">
+                    <h3 className="font-semibold text-ink text-sm">
                       Изменить подключение
                     </h3>
                   </div>
@@ -120,13 +120,13 @@ const UpdateProvider = ({
                         key="name"
                         className="flex flex-col items-start space-y-2"
                       >
-                        <label className="text-xs text-black/60 dark:text-white/60">
+                        <label className="text-xs text-ink-secondary">
                           Название подключения*
                         </label>
                         <input
                           value={name}
                           onChange={(event) => setName(event.target.value)}
-                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                          className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60"
                           placeholder={'Название подключения'}
                           type="text"
                           required={true}
@@ -138,7 +138,7 @@ const UpdateProvider = ({
                           key={field.key}
                           className="flex flex-col items-start space-y-2"
                         >
-                          <label className="text-xs text-black/60 dark:text-white/60">
+                          <label className="text-xs text-ink-secondary">
                             {field.name}
                             {field.required && '*'}
                           </label>
@@ -150,7 +150,7 @@ const UpdateProvider = ({
                                 [field.key]: event.target.value,
                               }))
                             }
-                            className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-black placeholder:text-black/40 transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand dark:text-white dark:placeholder:text-white/40 dark:focus-visible:border-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+                            className="w-full rounded-lg border border-light-200 dark:border-dark-200 bg-light-primary px-3 py-2 pr-10 dark:bg-dark-primary text-[13px] text-ink placeholder:text-ink-muted transition-colors focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-60"
                             placeholder={
                               (field as StringUIConfigField).placeholder
                             }
@@ -166,7 +166,7 @@ const UpdateProvider = ({
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-4 py-2 rounded-lg text-[13px] bg-brand text-white dark:text-dark-primary font-medium disabled:opacity-85 hover:opacity-85 active:scale-95 transition duration-200"
+                      className="px-4 py-2 rounded-lg text-[13px] bg-brand text-brand-fg font-medium disabled:opacity-85 hover:opacity-85 active:scale-95 transition duration-200"
                     >
                       {loading ? (
                         <Loader2 className="animate-spin" size={16} />

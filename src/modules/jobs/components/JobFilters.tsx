@@ -28,7 +28,7 @@ const JobFilters = ({ value, onChange, counts }: JobFiltersProps) => {
             'flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors duration-100',
             f.value === value
               ? 'bg-brand-tintLight text-brand-onTintLight dark:bg-brand-tintDark dark:text-brand-onTintDark'
-              : 'text-black/60 hover:bg-light-raised hover:text-black dark:text-white/60 dark:hover:bg-dark-raised dark:hover:text-white',
+              : 'text-ink-secondary hover:bg-light-raised hover:text-ink dark:hover:bg-dark-raised',
           )}
         >
           <span>{f.label}</span>

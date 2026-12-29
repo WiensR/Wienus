@@ -21,7 +21,7 @@ type Props = {
 const HeroStory = ({ item, saved, onToggleSave, flipped = false }: Props) => (
   <article
     className={cn(
-      'grid grid-cols-1 items-center gap-6 rounded-xl border border-light-200 bg-light-secondary p-5 transition-colors duration-100 hover:border-brand dark:border-dark-200 dark:bg-dark-secondary dark:hover:border-brand-hover lg:grid-cols-12',
+      'grid grid-cols-1 items-center gap-6 rounded-xl border border-light-200 bg-light-secondary p-5 transition-[transform,border-color] duration-150 ease-out hover:border-brand motion-safe:hover:-translate-y-px dark:border-dark-200 dark:bg-dark-secondary lg:grid-cols-12',
     )}
   >
     <div
@@ -34,18 +34,18 @@ const HeroStory = ({ item, saved, onToggleSave, flipped = false }: Props) => (
         <span className="rounded-full bg-accent-tintLight px-2.5 py-0.5 text-xs text-accent-onTintLight dark:bg-accent-tintDark dark:text-accent-onTintDark">
           Выбор редакции
         </span>
-        <span className="text-xs text-black/45 dark:text-white/45">
+        <span className="text-xs text-ink-muted">
           {discoverHost(item.url)}
         </span>
       </div>
 
       <Link href={discoverHref(item.url)} target="_blank" className="group">
-        <h2 className="font-editorial text-[28px] font-semibold leading-9 tracking-[-0.4px] text-black text-balance group-hover:text-brand dark:text-white dark:group-hover:text-brand-hover">
+        <h2 className="font-editorial text-[28px] font-semibold leading-9 tracking-[-0.4px] text-ink text-balance group-hover:text-brand">
           {item.title}
         </h2>
       </Link>
 
-      <p className="font-editorialBody max-w-prose text-sm leading-[22px] text-black/60 text-pretty line-clamp-4 dark:text-white/60">
+      <p className="font-editorialBody max-w-prose text-sm leading-[22px] text-ink-secondary text-pretty line-clamp-4">
         {item.content}
       </p>
 
@@ -53,7 +53,7 @@ const HeroStory = ({ item, saved, onToggleSave, flipped = false }: Props) => (
         <Link
           href={discoverHref(item.url)}
           target="_blank"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-brand transition-colors duration-100 hover:text-brand-hover dark:text-brand-hover"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-brand transition-colors duration-100 hover:text-brand-hover"
         >
           Исследовать →
         </Link>
@@ -63,8 +63,8 @@ const HeroStory = ({ item, saved, onToggleSave, flipped = false }: Props) => (
           aria-pressed={saved}
           onClick={() => onToggleSave(item)}
           className={cn(
-            'inline-flex h-8 w-8 items-center justify-center rounded border border-light-200 bg-light-raised text-black/50 transition-colors duration-100 hover:border-brand hover:text-black dark:border-dark-200 dark:bg-dark-raised dark:text-white/50 dark:hover:border-brand-hover dark:hover:text-white',
-            saved && 'border-brand text-brand dark:border-brand-hover dark:text-brand-hover',
+            'inline-flex h-8 w-8 items-center justify-center rounded border border-light-200 bg-light-raised text-ink-secondary transition-colors duration-100 hover:border-brand hover:text-ink dark:border-dark-200 dark:bg-dark-raised ',
+            saved && 'border-brand text-brand  ',
           )}
         >
           <Bookmark size={15} strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} />
